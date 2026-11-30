@@ -24,30 +24,72 @@ function signedUSD(n: number) {
   return `${n >= 0 ? '+' : '-'}${formatUSD(Math.abs(n))}`;
 }
 
+function formatPricesAsOf(iso: string) {
+  const d = new Date(iso);
+  const now = new Date();
+  const time = d.toLocaleTimeString(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  const isToday =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (isToday) return `Prices as of ${time}`;
+  const date = d.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    ...(d.getFullYear() !== now.getFullYear() ? { year: 'numeric' } : {}),
+  });
+  return `Prices as of ${time} on ${date}`;
+}
+
 export default function HoldingsChart() {
   const [prices, setPrices] = useState<Record<string, number>>({});
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [interest, setInterest] = useState<InterestRow[] | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  // Reads our API route /api/stocks?symbols=… for current prices of the held tickers
+  async function requestPrices() {
+    const symbols = positions.map((p) => p.ticker).join(',');
+    const res = await fetch(
+      `/api/stocks?symbols=${encodeURIComponent(symbols)}`,
+      { cache: 'no-store' },
+    );
+    const data = await res.json();
+    const map: Record<string, number> = {};
+    for (const q of data.quotes as { symbol: string; price: number }[]) {
+      map[q.symbol] = q.price;
+    }
+    return { map, updatedAt: data.updatedAt as string };
+  }
+
+  async function loadPrices() {
+    if (refreshing) return;
+    setRefreshing(true);
+    try {
+      const { map, updatedAt: at } = await requestPrices();
+      setPrices(map);
+      setUpdatedAt(at);
+    } catch (err) {
+      console.error('Failed to load holding prices', err);
+    } finally {
+      setRefreshing(false);
+    }
+  }
 
   useEffect(() => {
-    // Reads our API route /api/stocks?symbols=… for current prices of the held tickers
-    async function loadPrices() {
+    async function loadPricesOnMount() {
       try {
-        const symbols = positions.map((p) => p.ticker).join(',');
-        const res = await fetch(
-          `/api/stocks?symbols=${encodeURIComponent(symbols)}`,
-        );
-        const data = await res.json();
-        const map: Record<string, number> = {};
-        for (const q of data.quotes as { symbol: string; price: number }[]) {
-          map[q.symbol] = q.price;
-        }
+        const { map, updatedAt: at } = await requestPrices();
         setPrices(map);
-        setUpdatedAt(data.updatedAt);
+        setUpdatedAt(at);
       } catch (err) {
         console.error('Failed to load holding prices', err);
       }
     }
+    loadPricesOnMount();
     // Reads Supabase table SDLT_Transactions (Action = Interest, Verified = Verified) for the limit
     async function loadInterest() {
       const { data, error } = await supabase
@@ -64,7 +106,6 @@ export default function HoldingsChart() {
         })),
       );
     }
-    loadPrices();
     loadInterest();
   }, []);
 
@@ -224,8 +265,31 @@ export default function HoldingsChart() {
 
       {updatedAt && (
         <CardFooter>
-          Prices updated {new Date(updatedAt).toLocaleTimeString()} · Limit =
-          lifetime verified SDLT interest
+          <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{formatPricesAsOf(updatedAt)}</span>
+            <button
+              type="button"
+              onClick={() => void loadPrices()}
+              disabled={refreshing}
+              title="Refresh prices"
+              className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/10 px-1.5 py-0.5 text-xs text-slate-300 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <svg
+                className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`}
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M15.312 11.424a5.5 5.5 0 0 1-9.201 2.466l-.312-.311h2.433a.75.75 0 0 0 0-1.5H4.069a.75.75 0 0 0-.75.75v4.162a.75.75 0 0 0 1.5 0v-2.43l.31.31a7 7 0 0 0 11.712-3.138.75.75 0 0 0-1.449-.39zm1.23-3.723a.75.75 0 0 0 .219-.53V3.012a.75.75 0 0 0-1.5 0V5.44l-.31-.31A7 7 0 0 0 3.239 8.273a.75.75 0 1 0 1.448.389A5.5 5.5 0 0 1 13.89 6.2l.311.31h-2.432a.75.75 0 0 0 0 1.5h4.162a.75.75 0 0 0 .53-.219z"
+                />
+              </svg>
+              Refresh
+            </button>
+            <span>· Limit = lifetime verified SDLT interest</span>
+          </span>
         </CardFooter>
       )}
     </Card>

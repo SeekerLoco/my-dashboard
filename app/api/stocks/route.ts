@@ -19,18 +19,33 @@ const SYMBOLS = [
   { symbol: 'HIMS', name: 'HIMS' },
 ];
 
-// Reads Yahoo Finance chart data for each symbol (cached 15 minutes)
+// Reads Yahoo Finance chart data for each symbol (cached 15 minutes).
+// updatedAt is the latest Yahoo meta.regularMarketTime across quotes (seconds
+// since epoch). If none is present, use the Yahoo response Date header (the
+// real fetch time, preserved on cache hits) rather than "now".
 async function fetchQuotes(
   items: { symbol: string; name: string }[],
   withSymbol: boolean,
 ) {
   const results = [];
+  let latestMarketTime: number | undefined;
+  let latestResponseTime: number | undefined;
   for (const item of items) {
     try {
       const res = await fetch(
         `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?interval=1d&range=5d`,
         { next: { revalidate: 900 } },
       );
+      const dateHeader = res.headers.get('date');
+      if (dateHeader) {
+        const responseTime = Date.parse(dateHeader);
+        if (!Number.isNaN(responseTime)) {
+          latestResponseTime =
+            latestResponseTime == null
+              ? responseTime
+              : Math.max(latestResponseTime, responseTime);
+        }
+      }
       const data = await res.json();
       const result = data.chart?.result?.[0];
       const meta = result?.meta;
@@ -38,6 +53,11 @@ async function fetchQuotes(
 
       if (meta?.regularMarketPrice) {
         const price = meta.regularMarketPrice;
+        const rmt = meta.regularMarketTime;
+        if (typeof rmt === 'number' && Number.isFinite(rmt)) {
+          latestMarketTime =
+            latestMarketTime == null ? rmt : Math.max(latestMarketTime, rmt);
+        }
 
         // Clean the closes array (remove nulls) for the 5-day sparkline
         const history = closes.filter(
@@ -66,19 +86,21 @@ async function fetchQuotes(
       console.error(`Failed ${item.symbol}`, err);
     }
   }
-  return results;
+  const updatedAt =
+    latestMarketTime != null
+      ? new Date(latestMarketTime * 1000).toISOString()
+      : latestResponseTime != null
+        ? new Date(latestResponseTime).toISOString()
+        : new Date().toISOString();
+  return { quotes: results, updatedAt };
 }
 
 export async function GET(request: NextRequest) {
-  const updatedAt = new Date().toISOString();
   const requested = request.nextUrl.searchParams.get('symbols');
 
-  // No ?symbols= : the Markets card list, output unchanged
+  // No ?symbols= : the Markets card list, same { quotes, updatedAt } shape
   if (!requested) {
-    return NextResponse.json({
-      quotes: await fetchQuotes(SYMBOLS, false),
-      updatedAt,
-    });
+    return NextResponse.json(await fetchQuotes(SYMBOLS, false));
   }
 
   // Only allow known symbols (or plain stock/ETF tickers like EWZ or BRK.B, used by the tastytrade
@@ -93,8 +115,5 @@ export async function GET(request: NextRequest) {
   ]
     .filter((s) => allowed.has(s) || plainTicker.test(s))
     .map((symbol) => ({ symbol, name: symbol }));
-  return NextResponse.json({
-    quotes: await fetchQuotes(items, true),
-    updatedAt,
-  });
+  return NextResponse.json(await fetchQuotes(items, true));
 }
