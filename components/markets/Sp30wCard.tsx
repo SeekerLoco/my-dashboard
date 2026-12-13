@@ -170,7 +170,7 @@ export default function Sp30wCard() {
             <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
               <div className="text-xs opacity-60">vs 30-wk MA</div>
               <div
-                className={`text-2xl font-bold ${above ? 'text-green-400' : 'text-red-400'}`}
+                className={`text-xl font-bold ${above ? 'text-green-400' : 'text-red-400'}`}
               >
                 {data.pctVsSma < 0 ? '−' : '+'}
                 {Math.abs(data.pctVsSma).toFixed(2)}%
@@ -181,7 +181,7 @@ export default function Sp30wCard() {
             </div>
             <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
               <div className="text-xs opacity-60">30-wk MA slope</div>
-              <div className={`text-2xl font-bold ${slopeCls}`}>
+              <div className={`text-xl font-bold ${slopeCls}`}>
                 {slopeArrow} {data.slope}
               </div>
             </div>
