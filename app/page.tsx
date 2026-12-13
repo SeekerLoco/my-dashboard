@@ -5,7 +5,8 @@ import WeatherCard from '@/components/cards/WeatherCard';
 import MarketsCard from '@/components/cards/MarketsCard';
 import CheckbookCard from '@/components/cards/CheckbookCard';
 import SdltCard from '@/components/cards/SdltCard';
-import HabitsCard from '@/components/cards/HabitsCard';
+// Habits card hidden for now; uncomment this and the <HabitsCard /> line below to bring it back.
+// import HabitsCard from '@/components/cards/HabitsCard';
 import SoccerCard from '@/components/cards/SoccerCard';
 import TelegraphCard from '@/components/cards/TelegraphCard';
 import JournalCard from '@/components/cards/JournalCard';
@@ -42,8 +43,8 @@ export default function Home() {
         {/* SDLT card */}
         <SdltCard />
 
-        {/* Habits card */}
-        <HabitsCard />
+        {/* Habits card (hidden for now) */}
+        {/* <HabitsCard /> */}
 
         {/* Soccer card */}
         <SoccerCard />
