@@ -6,6 +6,7 @@ import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import Sp30wCard from '@/components/markets/Sp30wCard';
 import VixCard from '@/components/markets/VixCard';
+import BreadthCard from '@/components/markets/BreadthCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
 import SummaryCard from '@/components/markets/SummaryCard';
 import { STATUS_COLORS } from '@/components/markets/statusColors';
@@ -54,13 +55,6 @@ const INDICATORS: Indicator[] = [
     value: '+12.4',
     status: 'Bullish',
     note: 'MACD line is above its signal line.',
-  },
-  {
-    title: 'Market breadth (MMFI)',
-    icon: '🧭',
-    value: '54%',
-    status: 'Neutral',
-    note: 'Just over half of stocks are above their 50-day average.',
   },
   {
     title: '% of stocks above 50-day MA',
@@ -128,6 +122,8 @@ export default function MarketsPage() {
             <Sp30wCard weight={2} />
             {/* Live VIX card, second indicator position (to the right of the S&P card) */}
             <VixCard weight={1} />
+            {/* Live MMFI breadth card, third indicator position */}
+            <BreadthCard weight={2} />
 
             {INDICATORS.map((ind) => (
               <Card
