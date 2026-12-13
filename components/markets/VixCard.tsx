@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
+import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
 import {
   useReportLiveStatus,
   type IndicatorStatus,
@@ -54,13 +55,6 @@ const VIX_SCORE_AS: Record<VixStatus, IndicatorStatus> = {
   Neutral: 'Neutral',
   Bearish: 'Bearish',
   Capitulation: 'Bullish',
-};
-
-const STATUS_CLS: Record<VixStatus, string> = {
-  Bullish: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-  Neutral: 'bg-slate-400/15 text-slate-300 border-slate-400/30',
-  Bearish: 'bg-red-500/15 text-red-300 border-red-400/30',
-  Capitulation: 'bg-purple-500/20 text-purple-200 border-purple-400/40',
 };
 
 const LEVEL_CLS: Record<VixStatus, string> = {
@@ -200,15 +194,21 @@ export default function VixCard({ weight = 1 }: { weight?: number }) {
       ? 'text-red-400'
       : 'text-slate-200';
 
+  // Top bar matches the displayed result; gray while loading or in an error/last-good state
+  const barAccent =
+    !loading && !failed && !stale && status
+      ? STATUS_COLORS[status].bar
+      : INACTIVE_BAR;
+
   return (
-    <Card accent="green" className="!p-4 @container">
+    <Card accent="green" barAccent={barAccent} className="!p-4 @container">
       <div className="flex justify-between items-start gap-2 mb-2">
         <CardTitle icon="⚡" accent="green">
           <span className="text-sm font-semibold leading-tight">VIX</span>
         </CardTitle>
         {status && (
           <span
-            className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_CLS[status]}`}
+            className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_COLORS[status].pill}`}
           >
             {status}
           </span>

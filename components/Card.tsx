@@ -39,24 +39,56 @@ export const ACCENTS = {
     pill: 'bg-orange-500/15 text-orange-300 border-orange-400/30',
     glow: 'shadow-[0_0_32px_rgba(251,146,60,0.16)]',
   },
+  // Result colors used by the Markets page top bars
+  gray: {
+    stripe: 'bg-slate-400',
+    tile: 'bg-slate-500/80',
+    pill: 'bg-slate-400/15 text-slate-300 border-slate-400/30',
+    glow: 'shadow-[0_0_32px_rgba(148,163,184,0.16)]',
+  },
+  red: {
+    stripe: 'bg-red-400',
+    tile: 'bg-red-500/80',
+    pill: 'bg-red-500/15 text-red-300 border-red-400/30',
+    glow: 'shadow-[0_0_32px_rgba(248,113,113,0.16)]',
+  },
+  purple: {
+    stripe: 'bg-purple-400',
+    tile: 'bg-purple-500/80',
+    pill: 'bg-purple-500/20 text-purple-200 border-purple-400/40',
+    glow: 'shadow-[0_0_32px_rgba(192,132,252,0.16)]',
+  },
+  lime: {
+    stripe: 'bg-lime-400',
+    tile: 'bg-lime-500/80',
+    pill: 'bg-lime-500/15 text-lime-200 border-lime-400/30',
+    glow: 'shadow-[0_0_32px_rgba(163,230,53,0.16)]',
+  },
 };
 
 export type Accent = keyof typeof ACCENTS;
 
 type CardProps = {
   accent?: Accent;
+  // Optional separate color for the top stripe only (defaults to the accent)
+  barAccent?: Accent;
   className?: string;
   children: ReactNode;
 };
 
-export default function Card({ accent, className, children }: CardProps) {
+export default function Card({
+  accent,
+  barAccent,
+  className,
+  children,
+}: CardProps) {
   return (
     <div
       className={`panel relative p-5 transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_12px_36px_rgba(10,12,40,0.6),0_0_28px_rgba(129,140,248,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0${className ? ` ${className}` : ''}`}
     >
-      {accent && (
+      {(barAccent ?? accent) && (
         <div
-          className={`absolute inset-x-0 top-0 h-1 rounded-t-2xl ${ACCENTS[accent].stripe}`}
+          className={`absolute inset-x-0 top-0 h-1 rounded-t-2xl ${ACCENTS[(barAccent ?? accent)!].stripe}`}
         />
       )}
       {children}

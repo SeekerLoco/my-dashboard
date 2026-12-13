@@ -7,22 +7,15 @@ import CardTitle from '@/components/CardTitle';
 import Sp30wCard from '@/components/markets/Sp30wCard';
 import VixCard from '@/components/markets/VixCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
-import LiveSummaryTiles from '@/components/markets/LiveSummaryTiles';
-import LiveSummaryHeadline from '@/components/markets/LiveSummaryHeadline';
+import SummaryCard from '@/components/markets/SummaryCard';
+import { STATUS_COLORS } from '@/components/markets/statusColors';
 
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
-
-// Status pill colors: green / gray / red
-const STATUS_CLS: Record<Status, string> = {
-  Bullish: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-  Neutral: 'bg-slate-400/15 text-slate-300 border-slate-400/30',
-  Bearish: 'bg-red-500/15 text-red-300 border-red-400/30',
-};
 
 function StatusBadge({ status }: { status: Status }) {
   return (
     <span
-      className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_CLS[status]}`}
+      className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_COLORS[status].pill}`}
     >
       {status}
     </span>
@@ -117,16 +110,7 @@ export default function MarketsPage() {
 
         {/* Summary card: always stays at the top */}
         <div className="shrink-0 mb-4">
-          <Card accent="green">
-            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
-              <CardTitle icon="🩺" accent="green">
-                <span className="font-semibold">Overall Market Health</span>
-              </CardTitle>
-            </div>
-            {/* Live headline (from the health score) and paragraph (from the live cards) */}
-            <LiveSummaryHeadline />
-            <LiveSummaryTiles />
-          </Card>
+          <SummaryCard />
         </div>
 
         {/* Indicator cards: this is the only part that scrolls */}
@@ -146,7 +130,12 @@ export default function MarketsPage() {
             <VixCard weight={1} />
 
             {INDICATORS.map((ind) => (
-              <Card key={ind.title} accent="green" className="!p-4">
+              <Card
+                key={ind.title}
+                accent="green"
+                barAccent={STATUS_COLORS[ind.status].bar}
+                className="!p-4"
+              >
                 <div className="flex justify-between items-start gap-2 mb-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <CardTitle icon={ind.icon} accent="green">

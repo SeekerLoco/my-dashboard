@@ -4,40 +4,11 @@
 
 import { useLiveSummary } from '@/components/markets/LiveIndicatorStatus';
 import { buildSummaryParagraph } from '@/components/markets/summaryParagraph';
-
-// Headline bands by health score (inclusive). Pill colors: red, light red/orange, gray, light green, green.
-const SCORE_BANDS: { max: number; label: string; cls: string }[] = [
-  {
-    max: 20,
-    label: 'Bearish',
-    cls: 'bg-red-500/15 text-red-300 border-red-400/30',
-  },
-  {
-    max: 40,
-    label: 'Cautiously Bearish',
-    cls: 'bg-orange-500/15 text-orange-200 border-orange-400/30',
-  },
-  {
-    max: 60,
-    label: 'Mixed',
-    cls: 'bg-slate-400/15 text-slate-300 border-slate-400/30',
-  },
-  {
-    max: 80,
-    label: 'Cautiously Bullish',
-    cls: 'bg-lime-500/15 text-lime-200 border-lime-400/30',
-  },
-  {
-    max: 100,
-    label: 'Bullish',
-    cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-  },
-];
+import { bandForScore } from '@/components/markets/statusColors';
 
 export default function LiveSummaryHeadline() {
   const { score, results } = useLiveSummary();
-  const band =
-    score == null ? null : (SCORE_BANDS.find((b) => score <= b.max) ?? null);
+  const band = bandForScore(score);
 
   return (
     <>
@@ -47,7 +18,7 @@ export default function LiveSummaryHeadline() {
         </span>
         {band && (
           <span
-            className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${band.cls}`}
+            className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${band.pill}`}
           >
             {score} / 100
           </span>

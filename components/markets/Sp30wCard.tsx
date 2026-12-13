@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
+import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
 import { useReportLiveStatus } from '@/components/markets/LiveIndicatorStatus';
 
 type Slope = 'Rising' | 'Falling' | 'Flat';
@@ -26,12 +27,6 @@ type Sp30w = {
 const LIVE_ID = 'sp30w';
 const STORAGE_KEY = 'markets-sp30w-last-good';
 const MT = 'America/Denver';
-
-const STATUS_CLS: Record<Status, string> = {
-  Bullish: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-  Neutral: 'bg-slate-400/15 text-slate-300 border-slate-400/30',
-  Bearish: 'bg-red-500/15 text-red-300 border-red-400/30',
-};
 
 // Status rule (Johnny may want to change this):
 //   Bullish = price above the 30-week MA AND the MA is Rising
@@ -161,8 +156,14 @@ export default function Sp30wCard({ weight = 1 }: { weight?: number }) {
   const slopeArrow =
     data?.slope === 'Rising' ? '▲' : data?.slope === 'Falling' ? '▼' : '▶';
 
+  // Top bar matches the displayed result; gray while loading or in an error/last-good state
+  const barAccent =
+    !loading && !failed && !stale && status
+      ? STATUS_COLORS[status].bar
+      : INACTIVE_BAR;
+
   return (
-    <Card accent="green" className="!p-4 @container">
+    <Card accent="green" barAccent={barAccent} className="!p-4 @container">
       <div className="flex justify-between items-start gap-2 mb-2">
         <CardTitle icon="📈" accent="green">
           <span className="text-sm font-semibold leading-tight">
@@ -171,7 +172,7 @@ export default function Sp30wCard({ weight = 1 }: { weight?: number }) {
         </CardTitle>
         {status && (
           <span
-            className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_CLS[status]}`}
+            className={`shrink-0 px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_COLORS[status].pill}`}
           >
             {status}
           </span>
