@@ -1,6 +1,6 @@
-// Lets live indicator cards on the Markets page report their status up to the Overall Market Health
-// summary. Each live card calls useReportLiveStatus(id, status), passing null while it is loading or
-// in an error state (including showing dimmed last-good data). Example cards never report.
+// Lets live indicator cards on the Markets page report up to the Overall Market Health summary.
+// Each live card calls useReportLiveStatus(id, status, cardWeight, detail), passing status null while
+// it is loading or in an error state (including showing dimmed last-good data). Example cards never report.
 'use client';
 
 import {
@@ -15,88 +15,127 @@ import {
 
 export type IndicatorStatus = 'Bullish' | 'Neutral' | 'Bearish';
 
-// Health score weights: each counted live card contributes its weight, and the score is the average.
-const HEALTH_SCORE_WEIGHTS: Record<IndicatorStatus, number> = {
+// Status points: how many points (out of 100) a live card's status contributes to the health score.
+// Not to be confused with a card's weight, which is how much that card counts (set per card).
+const STATUS_POINTS: Record<IndicatorStatus, number> = {
   Bullish: 100,
   Neutral: 50,
   Bearish: 0,
 };
 
-type Report = (id: string, status: IndicatorStatus | null) => void;
+// What one live card reports to the summary
+export type LiveReport = {
+  status: IndicatorStatus | null; // null = loading or error, skipped
+  cardWeight: number;
+  detail: string; // short plain-English sentence for the summary paragraph
+};
+
+type Report = (id: string, report: LiveReport | null) => void;
 
 const ReportContext = createContext<Report | null>(null);
-const StatusesContext = createContext<Record<string, IndicatorStatus | null>>(
-  {},
-);
+const ReportsContext = createContext<Record<string, LiveReport | null>>({});
+
+function sameReport(a: LiveReport | null | undefined, b: LiveReport | null) {
+  if (a == null || b == null) return a === b;
+  return (
+    a.status === b.status &&
+    a.cardWeight === b.cardWeight &&
+    a.detail === b.detail
+  );
+}
 
 export function LiveIndicatorStatusProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [statuses, setStatuses] = useState<
-    Record<string, IndicatorStatus | null>
-  >({});
+  const [reports, setReports] = useState<Record<string, LiveReport | null>>({});
 
-  const report = useCallback<Report>((id, status) => {
-    setStatuses((prev) =>
-      prev[id] === status && id in prev ? prev : { ...prev, [id]: status },
+  const report = useCallback<Report>((id, r) => {
+    setReports((prev) =>
+      id in prev && sameReport(prev[id], r) ? prev : { ...prev, [id]: r },
     );
   }, []);
 
   return (
     <ReportContext.Provider value={report}>
-      <StatusesContext.Provider value={statuses}>
+      <ReportsContext.Provider value={reports}>
         {children}
-      </StatusesContext.Provider>
+      </ReportsContext.Provider>
     </ReportContext.Provider>
   );
 }
 
-// Call from a live card: reports its current status (or null when loading/error) under a unique id.
+// Call from a live card: reports its status (or null when loading/error), its card weight, and a
+// short detail sentence, under a unique id.
 export function useReportLiveStatus(
   id: string,
   status: IndicatorStatus | null,
+  cardWeight: number,
+  detail: string,
 ) {
   const report = useContext(ReportContext);
   useEffect(() => {
-    report?.(id, status);
-  }, [report, id, status]);
+    report?.(id, { status, cardWeight, detail });
+  }, [report, id, status, cardWeight, detail]);
   // Stop counting this card if it unmounts
   useEffect(() => {
     return () => report?.(id, null);
   }, [report, id]);
 }
 
+// A counted live card, as used by the summary
+export type LiveResult = {
+  id: string;
+  status: IndicatorStatus;
+  cardWeight: number;
+  detail: string;
+};
+
 export type LiveSummary = {
-  bullish: number;
+  bullish: number; // plain counts of cards
   neutral: number;
   bearish: number;
   counted: number;
-  score: number | null; // null when no live cards have reported
+  score: number | null; // weighted health score; null when no live cards have reported
+  results: LiveResult[];
 };
 
-// Aggregates the statuses reported by live cards; cards reporting null are skipped
+// Aggregates what live cards reported; cards reporting null (or unmounted) are skipped
 export function useLiveSummary(): LiveSummary {
-  const statuses = useContext(StatusesContext);
+  const reports = useContext(ReportsContext);
   return useMemo(() => {
-    const counted = Object.values(statuses).filter(
-      (s): s is IndicatorStatus => s != null,
-    );
-    const count = (s: IndicatorStatus) => counted.filter((x) => x === s).length;
+    const results: LiveResult[] = Object.entries(reports)
+      .filter(
+        (e): e is [string, LiveReport & { status: IndicatorStatus }] =>
+          e[1] != null && e[1].status != null,
+      )
+      .map(([id, r]) => ({
+        id,
+        status: r.status,
+        cardWeight: r.cardWeight,
+        detail: r.detail,
+      }));
+    const count = (s: IndicatorStatus) =>
+      results.filter((r) => r.status === s).length;
+    // Weighted health score = Σ(card weight × status points) / Σ(card weight)
+    const totalWeight = results.reduce((sum, r) => sum + r.cardWeight, 0);
     const score =
-      counted.length === 0
+      results.length === 0 || totalWeight <= 0
         ? null
         : Math.round(
-            counted.reduce((sum, s) => sum + HEALTH_SCORE_WEIGHTS[s], 0) /
-              counted.length,
+            results.reduce(
+              (sum, r) => sum + r.cardWeight * STATUS_POINTS[r.status],
+              0,
+            ) / totalWeight,
           );
     return {
       bullish: count('Bullish'),
       neutral: count('Neutral'),
       bearish: count('Bearish'),
-      counted: counted.length,
+      counted: results.length,
       score,
+      results,
     };
-  }, [statuses]);
+  }, [reports]);
 }

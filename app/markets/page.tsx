@@ -7,6 +7,7 @@ import CardTitle from '@/components/CardTitle';
 import Sp30wCard from '@/components/markets/Sp30wCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
 import LiveSummaryTiles from '@/components/markets/LiveSummaryTiles';
+import LiveSummaryHeadline from '@/components/markets/LiveSummaryHeadline';
 
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
 
@@ -35,13 +36,6 @@ function ExampleTag() {
     </span>
   );
 }
-
-// Example overall summary (will later be built from the indicators below)
-const SUMMARY = {
-  status: 'Example: Cautiously Bullish',
-  pill: 'Bullish' as Status,
-  text: 'The S&P 500 is holding above its 40-week moving average and momentum is positive, though market breadth has narrowed a bit. Volatility is calm and credit (SKOR) is steady, which supports a constructive but not aggressive stance.',
-};
 
 type Indicator = {
   title: string;
@@ -135,15 +129,8 @@ export default function MarketsPage() {
                 <span className="font-semibold">Overall Market Health</span>
               </CardTitle>
             </div>
-            {/* Headline and paragraph are still example content; the stat tiles below are live */}
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xl sm:text-2xl font-bold">
-                {SUMMARY.status}
-              </span>
-              <StatusBadge status={SUMMARY.pill} />
-              <ExampleTag />
-            </div>
-            <p className="text-sm opacity-80 max-w-3xl">{SUMMARY.text}</p>
+            {/* Live headline (from the health score) and paragraph (from the live cards) */}
+            <LiveSummaryHeadline />
             <LiveSummaryTiles />
           </Card>
         </div>
@@ -159,7 +146,8 @@ export default function MarketsPage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
             {/* Live card, in the first indicator position */}
-            <Sp30wCard />
+            {/* Card weights: how much each live card counts toward the health score (edit here) */}
+            <Sp30wCard weight={1} />
 
             {INDICATORS.map((ind) => (
               <Card key={ind.title} accent="green" className="!p-4">

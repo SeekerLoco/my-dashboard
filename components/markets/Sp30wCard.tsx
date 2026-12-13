@@ -89,7 +89,7 @@ function isSp30w(x: unknown): x is Sp30w {
   );
 }
 
-export default function Sp30wCard() {
+export default function Sp30wCard({ weight = 1 }: { weight?: number }) {
   const [data, setData] = useState<Sp30w | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -138,10 +138,19 @@ export default function Sp30wCard() {
 
   const status = data ? statusFor(data) : null;
   // Report to the summary only when freshly loaded; loading, errors, and dimmed last-good data report null (skipped)
-  useReportLiveStatus(
-    LIVE_ID,
-    !loading && !failed && !stale && data ? status : null,
-  );
+  const reported = !loading && !failed && !stale && data ? status : null;
+  const detail = data
+    ? `The S&P 500 is ${Math.abs(data.pctVsSma).toFixed(1)}% ${
+        data.pctVsSma < 0 ? 'below' : data.pctVsSma > 0 ? 'above' : 'at'
+      } its 30-week average, and the average is ${
+        data.slope === 'Rising'
+          ? 'rising'
+          : data.slope === 'Falling'
+            ? 'falling'
+            : 'flat'
+      }.`
+    : '';
+  useReportLiveStatus(LIVE_ID, reported, weight, detail);
   const above = data ? data.pointsVsSma >= 0 : false;
   const slopeCls =
     data?.slope === 'Rising'
@@ -200,28 +209,38 @@ export default function Sp30wCard() {
         <div className="text-sm opacity-70">No data available</div>
       )}
 
-      {/* Health status line: did the last Yahoo Finance update succeed? */}
-      {!loading && (
-        <div className="mt-2 text-[11px]">
-          {failed ? (
-            <span className="text-red-400">
-              ⚠ Yahoo error
-              {stale && data && (
-                <span className="text-red-300/80">
-                  {' '}
-                  · showing last good data from {formatMT(data.fetchedAt)}
+      {/* Health status line (did the last Yahoo Finance update succeed?) plus this card's weight */}
+      <div className="mt-2 flex justify-between items-center gap-2 text-[11px]">
+        <div>
+          {!loading && (
+            <>
+              {failed ? (
+                <span className="text-red-400">
+                  ⚠ Yahoo error
+                  {stale && data && (
+                    <span className="text-red-300/80">
+                      {' '}
+                      · showing last good data from {formatMT(data.fetchedAt)}
+                    </span>
+                  )}
                 </span>
+              ) : (
+                data && (
+                  <span className="text-green-400">
+                    ✓ Updated {formatMT(data.fetchedAt)}
+                  </span>
+                )
               )}
-            </span>
-          ) : (
-            data && (
-              <span className="text-green-400">
-                ✓ Updated {formatMT(data.fetchedAt)}
-              </span>
-            )
+            </>
           )}
         </div>
-      )}
+        <span
+          className="ml-auto shrink-0 text-slate-400/80"
+          title="How much this card counts toward the health score"
+        >
+          Weight {weight}×
+        </span>
+      </div>
     </Card>
   );
 }
