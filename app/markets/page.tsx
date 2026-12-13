@@ -7,6 +7,7 @@ import CardTitle from '@/components/CardTitle';
 import Sp30wCard from '@/components/markets/Sp30wCard';
 import VixCard from '@/components/markets/VixCard';
 import BreadthCard from '@/components/markets/BreadthCard';
+import SkorCard from '@/components/markets/SkorCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
 import SummaryCard from '@/components/markets/SummaryCard';
 import { STATUS_COLORS } from '@/components/markets/statusColors';
@@ -84,13 +85,6 @@ const INDICATORS: Indicator[] = [
     status: 'Neutral',
     note: 'Moving sideways after a strong run.',
   },
-  {
-    title: 'SKOR (credit)',
-    icon: '🏦',
-    value: '$47.08',
-    status: 'Bullish',
-    note: 'Corporate credit is steady, with no signs of stress.',
-  },
 ];
 
 export default function MarketsPage() {
@@ -147,6 +141,9 @@ export default function MarketsPage() {
                 <p className="mt-1 text-xs opacity-70">{ind.note}</p>
               </Card>
             ))}
+
+            {/* Live SKOR 30-week MA card (inverse), in the former SKOR example card's position */}
+            <SkorCard weight={1} />
           </div>
         </section>
       </main>
