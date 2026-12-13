@@ -1,4 +1,5 @@
-// Weight: line chart of body_metrics weight with a 7-day rolling average, plus a form to log today's weight (upsert on day).
+// Weight: line chart of body_metrics weight with a 7-day rolling average and waist on a second (right) axis,
+// plus a form to log today's weight and/or waist (upsert on day).
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -15,7 +16,11 @@ import {
   PanelTitle,
 } from '@/components/health/ui';
 
-type Metric = { day: string; weight_lb: number | null };
+type Metric = {
+  day: string;
+  weight_lb: number | null;
+  waist_in: number | null;
+};
 
 export default function WeightPanel() {
   const today = getLocalDateString();
@@ -29,8 +34,7 @@ export default function WeightPanel() {
   const load = useCallback(async () => {
     const { data, error: err } = await supabase
       .from('body_metrics')
-      .select('day, weight_lb')
-      .not('weight_lb', 'is', null)
+      .select('day, weight_lb, waist_in')
       .order('day');
     if (err) return setError(err.message);
     setRows((data || []) as Metric[]);
@@ -44,12 +48,12 @@ export default function WeightPanel() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const w = parseFloat(weight);
-    if (!(w > 0)) return setError('Enter a weight in lb');
-    const record: { day: string; weight_lb: number; waist_in?: number } = {
-      day: today,
-      weight_lb: w,
-    };
     const wa = parseFloat(waist);
+    if (!(w > 0) && !(wa > 0)) return setError('Enter a weight or a waist');
+    const record: { day: string; weight_lb?: number; waist_in?: number } = {
+      day: today,
+    };
+    if (w > 0) record.weight_lb = w;
     if (wa > 0) record.waist_in = wa;
     setSaving(true);
     const { error: err } = await supabase
@@ -63,10 +67,13 @@ export default function WeightPanel() {
     load();
   }
 
-  const points = (rows || []).map((r) => ({
-    day: r.day,
-    value: r.weight_lb as number,
-  }));
+  const points = (rows || [])
+    .filter((r) => r.weight_lb !== null)
+    .map((r) => ({ day: r.day, value: Number(r.weight_lb) }));
+  const waistPoints = (rows || [])
+    .filter((r) => r.waist_in !== null)
+    .map((r) => ({ day: r.day, value: Number(r.waist_in) }));
+  const latestWaist = waistPoints[waistPoints.length - 1];
   // Average of every entry in the 7 days ending on each date
   const avg = points.map((p) => {
     const from = addDays(p.day, -6);
@@ -84,14 +91,23 @@ export default function WeightPanel() {
     <section className="panel p-5">
       <PanelTitle
         title="Weight"
-        right={latest ? `Latest ${latest.value} lb` : undefined}
+        right={
+          [
+            latest && `Latest ${latest.value} lb`,
+            latestWaist && `${latestWaist.value} in waist`,
+          ]
+            .filter(Boolean)
+            .join(' · ') || undefined
+        }
       />
       {rows === null && !error ? (
         <EmptyState>Loading…</EmptyState>
-      ) : points.length === 0 ? (
+      ) : points.length === 0 && waistPoints.length === 0 ? (
         <EmptyState>No weigh-ins yet</EmptyState>
       ) : (
         <LineChart
+          leftLabel="lb"
+          rightLabel={waistPoints.length ? 'in' : undefined}
           series={[
             { name: 'Weight (lb)', color: '#f9a8d4', points },
             {
@@ -100,12 +116,22 @@ export default function WeightPanel() {
               points: avg,
               dots: false,
             },
+            ...(waistPoints.length
+              ? [
+                  {
+                    name: 'Waist (in)',
+                    color: '#a3e635',
+                    points: waistPoints,
+                    axis: 'right' as const,
+                  },
+                ]
+              : []),
           ]}
         />
       )}
       <form onSubmit={save} className="mt-4 flex flex-wrap items-end gap-3">
         <div className="w-28">
-          <Field label="Today's weight (lb)">
+          <Field label="Weight (lb)">
             <input
               type="number"
               step="0.1"

@@ -1,4 +1,5 @@
 // Simple time-scaled line chart (SVG, no chart library) for the Health page: one or more dated series with a legend.
+// A series can use a second y-axis on the right (axis: 'right'), with its own scale and optional unit label.
 import { parseLocalDate } from '@/lib/dates';
 import { shortDate } from '@/lib/health';
 
@@ -8,21 +9,46 @@ export type LineSeries = {
   points: { day: string; value: number }[];
   dots?: boolean;
   dashed?: boolean;
+  axis?: 'left' | 'right';
 };
 
 const W = 560;
 const H = 220;
-const PAD = { left: 42, right: 14, top: 12, bottom: 28 };
+const PAD_LEFT = 42;
+const PAD_RIGHT_SINGLE = 14;
+const PAD_RIGHT_DUAL = 42;
+const PAD_TOP = 12;
+const PAD_BOTTOM = 28;
+
+// Fits a y range to the values (fixed bounds win; otherwise 10% padding)
+function fitRange(vals: number[], yMin?: number, yMax?: number) {
+  let lo = yMin ?? Math.min(...vals);
+  let hi = yMax ?? Math.max(...vals);
+  if (lo === hi) {
+    lo -= 1;
+    hi += 1;
+  } else if (yMin === undefined && yMax === undefined) {
+    const pad = (hi - lo) * 0.1;
+    lo -= pad;
+    hi += pad;
+  }
+  return [lo, hi];
+}
 
 export default function LineChart({
   series,
   yMin,
   yMax,
+  leftLabel,
+  rightLabel,
 }: {
   series: LineSeries[];
-  // Fixed y-axis bounds (otherwise fitted to the data)
+  // Fixed left y-axis bounds (otherwise fitted to the data)
   yMin?: number;
   yMax?: number;
+  // Optional unit labels shown above each axis
+  leftLabel?: string;
+  rightLabel?: string;
 }) {
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
@@ -34,27 +60,38 @@ export default function LineChart({
     t0 -= 3 * 86400000;
     t1 += 3 * 86400000;
   }
-  const vals = all.map((p) => p.value);
-  let lo = yMin ?? Math.min(...vals);
-  let hi = yMax ?? Math.max(...vals);
-  if (lo === hi) {
-    lo -= 1;
-    hi += 1;
-  } else if (yMin === undefined && yMax === undefined) {
-    const pad = (hi - lo) * 0.1;
-    lo -= pad;
-    hi += pad;
-  }
+  const leftVals = series
+    .filter((s) => s.axis !== 'right')
+    .flatMap((s) => s.points.map((p) => p.value));
+  const rightVals = series
+    .filter((s) => s.axis === 'right')
+    .flatMap((s) => s.points.map((p) => p.value));
+  const dual = rightVals.length > 0;
+  const [lo, hi] = leftVals.length ? fitRange(leftVals, yMin, yMax) : [0, 1];
+  const [rlo, rhi] = dual ? fitRange(rightVals) : [0, 1];
+  const PAD = {
+    left: PAD_LEFT,
+    right: dual ? PAD_RIGHT_DUAL : PAD_RIGHT_SINGLE,
+    top: PAD_TOP + (leftLabel || rightLabel ? 10 : 0),
+    bottom: PAD_BOTTOM,
+  };
 
   const toX = (day: string) =>
     PAD.left +
     ((parseLocalDate(day).getTime() - t0) / (t1 - t0)) *
       (W - PAD.left - PAD.right);
-  const toY = (v: number) =>
-    PAD.top + (1 - (v - lo) / (hi - lo)) * (H - PAD.top - PAD.bottom);
+  const scaleY = (v: number, a: number, b: number) =>
+    PAD.top + (1 - (v - a) / (b - a)) * (H - PAD.top - PAD.bottom);
+  const toY = (v: number) => scaleY(v, lo, hi);
+  const yFor = (s: LineSeries) => (v: number) =>
+    s.axis === 'right' ? scaleY(v, rlo, rhi) : toY(v);
 
   const ticks = [lo, (lo + hi) / 2, hi];
-  const fmt = (v: number) => (hi - lo < 10 ? v.toFixed(1) : Math.round(v));
+  const rticks = [rlo, (rlo + rhi) / 2, rhi];
+  const fmtFor = (a: number, b: number) => (v: number) =>
+    b - a < 10 ? v.toFixed(1) : Math.round(v);
+  const fmt = fmtFor(lo, hi);
+  const rfmt = fmtFor(rlo, rhi);
   const dayAt = (t: number) => {
     const d = new Date(t);
     return `${d.getMonth() + 1}/${d.getDate()}`;
@@ -95,6 +132,55 @@ export default function LineChart({
             </text>
           </g>
         ))}
+        {dual && (
+          <>
+            <line
+              x1={W - PAD.right}
+              y1={PAD.top}
+              x2={W - PAD.right}
+              y2={H - PAD.bottom}
+              stroke="currentColor"
+              strokeWidth="0.75"
+              opacity="0.4"
+            />
+            {rticks.map((tick, i) => (
+              <text
+                key={i}
+                x={W - PAD.right + 6}
+                y={scaleY(tick, rlo, rhi) + 3}
+                fontSize="10"
+                fill="currentColor"
+                opacity="0.7"
+              >
+                {rfmt(tick)}
+              </text>
+            ))}
+          </>
+        )}
+        {leftLabel && (
+          <text
+            x={PAD.left}
+            y={10}
+            textAnchor="middle"
+            fontSize="10"
+            fill="currentColor"
+            opacity="0.7"
+          >
+            {leftLabel}
+          </text>
+        )}
+        {dual && rightLabel && (
+          <text
+            x={W - PAD.right}
+            y={10}
+            textAnchor="middle"
+            fontSize="10"
+            fill="currentColor"
+            opacity="0.7"
+          >
+            {rightLabel}
+          </text>
+        )}
         <text
           x={PAD.left}
           y={H - 8}
@@ -124,7 +210,7 @@ export default function LineChart({
                 strokeDasharray={s.dashed ? '5 4' : undefined}
                 strokeLinejoin="round"
                 points={s.points
-                  .map((p) => `${toX(p.day)},${toY(p.value)}`)
+                  .map((p) => `${toX(p.day)},${yFor(s)(p.value)}`)
                   .join(' ')}
               />
             )}
@@ -133,7 +219,7 @@ export default function LineChart({
                 <circle
                   key={p.day}
                   cx={toX(p.day)}
-                  cy={toY(p.value)}
+                  cy={yFor(s)(p.value)}
                   r="3.5"
                   fill={s.color}
                 >
