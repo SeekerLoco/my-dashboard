@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import StatusPill from '@/components/StatusPill';
@@ -43,14 +44,9 @@ export default function MarketsCard() {
     <Card accent="green" className="sm:row-span-2">
       <div className="flex justify-between items-center mb-3">
         <CardTitle icon="📈" accent="green">
-          <a
-            href="https://finviz.com/futures"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold hover:underline"
-          >
+          <Link href="/markets" className="font-semibold hover:underline">
             Markets
-          </a>
+          </Link>
         </CardTitle>
         <div className="flex items-center gap-2">
           <StatusPill label="Live" accent="green" live />
@@ -108,6 +104,20 @@ export default function MarketsCard() {
           Updated {new Date(stocksUpdatedAt).toLocaleTimeString()}
         </CardFooter>
       )}
+
+      {/* External link to Finviz futures, moved here from the card title */}
+      <div
+        className={`${stocksUpdatedAt ? 'mt-1' : 'mt-3'} text-xs text-slate-400`}
+      >
+        <a
+          href="https://finviz.com/futures"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          Futures (Finviz) ↗
+        </a>
+      </div>
     </Card>
   );
 }
