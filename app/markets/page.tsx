@@ -181,11 +181,14 @@ export default function MarketsPage() {
           {INDICATORS.map((ind) => (
             <Card key={ind.title} accent="green" className="!p-4">
               <div className="flex justify-between items-start gap-2 mb-2">
-                <CardTitle icon={ind.icon} accent="green">
-                  <span className="text-sm font-semibold leading-tight">
-                    {ind.title}
-                  </span>
-                </CardTitle>
+                <div className="flex flex-wrap items-center gap-2">
+                  <CardTitle icon={ind.icon} accent="green">
+                    <span className="text-sm font-semibold leading-tight">
+                      {ind.title}
+                    </span>
+                  </CardTitle>
+                  <ExampleTag />
+                </div>
                 <StatusBadge status={ind.status} />
               </div>
               <div className="text-2xl font-bold">{ind.value}</div>
