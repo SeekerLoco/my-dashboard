@@ -6,17 +6,10 @@ import { HOLDING_TICKERS } from '@/lib/holdings';
 // Symbols shown on the Markets card, in display order
 const SYMBOLS = [
   { symbol: '^GSPC', name: 'S&P 500' },
-  { symbol: '^DJI', name: 'Dow Jones' },
-  { symbol: '^IXIC', name: 'Nasdaq' },
   { symbol: 'GC=F', name: 'Gold' },
   { symbol: 'SI=F', name: 'Silver' },
-  { symbol: 'SPCX', name: 'SPCX' },
-  { symbol: 'CCJ', name: 'CCJ' },
-  { symbol: 'NVDA', name: 'NVDA' },
-  { symbol: 'CSCO', name: 'CSCO' },
-  { symbol: 'SMCI', name: 'SMCI' },
-  { symbol: 'BA', name: 'Boeing' },
-  { symbol: 'HIMS', name: 'HIMS' },
+  { symbol: 'SKOR', name: 'SKOR' },
+  { symbol: '^VIX', name: 'VIX' },
 ];
 
 // Reads Yahoo Finance chart data for each symbol (cached 15 minutes).
