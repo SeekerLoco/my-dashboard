@@ -179,11 +179,19 @@ export default function Ma30wCard({
     : '';
   useReportLiveStatus(id, reported, weight, detail);
   const above = data ? data.pointsVsSma >= 0 : false;
+  // Text colors: green = good for the market. Inverse cards (SKOR) flip them, so below/falling is green.
+  const GOOD = 'text-green-400';
+  const BAD = 'text-red-400';
+  const pctCls = above !== inverse ? GOOD : BAD;
   const slopeCls =
     data?.slope === 'Rising'
-      ? 'text-green-400'
+      ? inverse
+        ? BAD
+        : GOOD
       : data?.slope === 'Falling'
-        ? 'text-red-400'
+        ? inverse
+          ? GOOD
+          : BAD
         : 'text-slate-300';
   const slopeArrow =
     data?.slope === 'Rising' ? '▲' : data?.slope === 'Falling' ? '▼' : '▶';
@@ -217,9 +225,7 @@ export default function Ma30wCard({
           <div className="grid grid-cols-1 @min-[17rem]:grid-cols-2 gap-2">
             <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
               <div className="text-xs opacity-60">vs 30-wk MA</div>
-              <div
-                className={`text-xl font-bold ${above ? 'text-green-400' : 'text-red-400'}`}
-              >
+              <div className={`text-xl font-bold ${pctCls}`}>
                 {data.pctVsSma < 0 ? '−' : '+'}
                 {Math.abs(data.pctVsSma).toFixed(2)}%
               </div>
