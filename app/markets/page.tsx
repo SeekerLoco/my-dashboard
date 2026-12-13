@@ -5,6 +5,7 @@ import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import Sp30wCard from '@/components/markets/Sp30wCard';
+import VixCard from '@/components/markets/VixCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
 import LiveSummaryTiles from '@/components/markets/LiveSummaryTiles';
 import LiveSummaryHeadline from '@/components/markets/LiveSummaryHeadline';
@@ -83,13 +84,6 @@ const INDICATORS: Indicator[] = [
     note: 'Sentiment is leaning greedy but not at extremes.',
   },
   {
-    title: 'VIX',
-    icon: '⚡',
-    value: '16.8',
-    status: 'Bullish',
-    note: 'Below 20, so the market expects calm conditions.',
-  },
-  {
     title: 'Gold',
     icon: '🥇',
     value: '$3,744',
@@ -147,7 +141,9 @@ export default function MarketsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
             {/* Live card, in the first indicator position */}
             {/* Card weights: how much each live card counts toward the health score (edit here) */}
-            <Sp30wCard weight={1} />
+            <Sp30wCard weight={2} />
+            {/* Live VIX card, second indicator position (to the right of the S&P card) */}
+            <VixCard weight={1} />
 
             {INDICATORS.map((ind) => (
               <Card key={ind.title} accent="green" className="!p-4">

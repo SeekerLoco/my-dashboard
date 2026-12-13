@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 
+// The three statuses used for scoring and counts.
 export type IndicatorStatus = 'Bullish' | 'Neutral' | 'Bearish';
 
 // Status points: how many points (out of 100) a live card's status contributes to the health score.
@@ -25,7 +26,10 @@ const STATUS_POINTS: Record<IndicatorStatus, number> = {
 
 // What one live card reports to the summary
 export type LiveReport = {
-  status: IndicatorStatus | null; // null = loading or error, skipped
+  status: IndicatorStatus | null; // scoring status; null = loading or error, skipped
+  // Optional card-specific label shown on the card (e.g. "Capitulation") that maps to one of the
+  // three scoring statuses above. Purely informational for the summary.
+  displayLabel?: string;
   cardWeight: number;
   detail: string; // short plain-English sentence for the summary paragraph
 };
@@ -39,6 +43,7 @@ function sameReport(a: LiveReport | null | undefined, b: LiveReport | null) {
   if (a == null || b == null) return a === b;
   return (
     a.status === b.status &&
+    a.displayLabel === b.displayLabel &&
     a.cardWeight === b.cardWeight &&
     a.detail === b.detail
   );
@@ -73,11 +78,12 @@ export function useReportLiveStatus(
   status: IndicatorStatus | null,
   cardWeight: number,
   detail: string,
+  displayLabel?: string,
 ) {
   const report = useContext(ReportContext);
   useEffect(() => {
-    report?.(id, { status, cardWeight, detail });
-  }, [report, id, status, cardWeight, detail]);
+    report?.(id, { status, cardWeight, detail, displayLabel });
+  }, [report, id, status, cardWeight, detail, displayLabel]);
   // Stop counting this card if it unmounts
   useEffect(() => {
     return () => report?.(id, null);
@@ -87,7 +93,8 @@ export function useReportLiveStatus(
 // A counted live card, as used by the summary
 export type LiveResult = {
   id: string;
-  status: IndicatorStatus;
+  status: IndicatorStatus; // scoring status
+  displayLabel?: string;
   cardWeight: number;
   detail: string;
 };
@@ -113,6 +120,7 @@ export function useLiveSummary(): LiveSummary {
       .map(([id, r]) => ({
         id,
         status: r.status,
+        displayLabel: r.displayLabel,
         cardWeight: r.cardWeight,
         detail: r.detail,
       }));

@@ -1,50 +1,18 @@
 // API route /api/markets/sp30w: S&P 500 (^GSPC) live price vs its 30-week simple moving average,
 // built from completed weekly closes only (Yahoo Finance chart endpoint, cached 15 minutes).
 import { NextResponse } from 'next/server';
+import {
+  addDays,
+  currentWeekInProgress,
+  mondayOf,
+  nyParts,
+} from '@/lib/marketWeeks';
 
 const YAHOO_URL =
   'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1wk&range=2y';
 const WEEKS = 30;
-const NY = 'America/New_York';
 
 type Slope = 'Rising' | 'Falling' | 'Flat';
-
-// Calendar date (YYYY-MM-DD), weekday, and minutes since midnight in New York
-function nyParts(d: Date) {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: NY,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(d)
-      .map((p) => [p.type, p.value]),
-  );
-  return {
-    date: `${parts.year}-${parts.month}-${parts.day}`,
-    weekday: parts.weekday as string,
-    minutes: Number(parts.hour) * 60 + Number(parts.minute),
-  };
-}
-
-// Monday (YYYY-MM-DD) of the week containing a YYYY-MM-DD date
-function mondayOf(date: string) {
-  const dt = new Date(`${date}T00:00:00Z`);
-  dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7));
-  return dt.toISOString().slice(0, 10);
-}
-
-function addDays(date: string, n: number) {
-  const dt = new Date(`${date}T00:00:00Z`);
-  dt.setUTCDate(dt.getUTCDate() + n);
-  return dt.toISOString().slice(0, 10);
-}
-
 function fail(message: string, status = 502) {
   return NextResponse.json({ error: message }, { status });
 }
@@ -101,11 +69,8 @@ export async function GET() {
 
   // Drop the current week while its trading week is still in progress. The week is finished after
   // Friday 4:00 PM New York time, and on Saturday/Sunday the week that just ended counts as completed.
-  const now = nyParts(new Date());
-  const currentMonday = mondayOf(now.date);
-  const isWeekend = now.weekday === 'Sat' || now.weekday === 'Sun';
-  const fridayClosed = now.weekday === 'Fri' && now.minutes >= 16 * 60;
-  if (!isWeekend && !fridayClosed) weeks.delete(currentMonday);
+  const currentMonday = mondayOf(nyParts(new Date()).date);
+  if (currentWeekInProgress()) weeks.delete(currentMonday);
   // Never use a week later than the current one
   for (const k of weeks.keys()) if (k > currentMonday) weeks.delete(k);
 
