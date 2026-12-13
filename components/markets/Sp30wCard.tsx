@@ -40,12 +40,6 @@ function statusFor(d: Sp30w): Status {
   return 'Neutral';
 }
 
-const num = (n: number) =>
-  n.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-
 function mtDateKey(d: Date) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: MT,
@@ -148,10 +142,10 @@ export default function Sp30wCard() {
         ? 'text-red-400'
         : 'text-slate-300';
   const slopeArrow =
-    data?.slope === 'Rising' ? '↑' : data?.slope === 'Falling' ? '↓' : '→';
+    data?.slope === 'Rising' ? '▲' : data?.slope === 'Falling' ? '▼' : '▶';
 
   return (
-    <Card accent="green" className="!p-4">
+    <Card accent="green" className="!p-4 @container">
       <div className="flex justify-between items-start gap-2 mb-2">
         <CardTitle icon="📈" accent="green">
           <span className="text-sm font-semibold leading-tight">
@@ -171,21 +165,28 @@ export default function Sp30wCard() {
         <div className="text-sm opacity-60 animate-pulse">Loading…</div>
       ) : data ? (
         <div className={stale ? 'opacity-50' : ''}>
-          <div className="text-2xl font-bold">{num(data.price)}</div>
-          <div className="mt-1 text-xs opacity-80">
-            30-week MA: {num(data.sma30)}
+          {/* The two headline metrics: % vs the 30-week MA, and the MA slope */}
+          <div className="grid grid-cols-1 @min-[17rem]:grid-cols-2 gap-2">
+            <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <div className="text-xs opacity-60">vs 30-wk MA</div>
+              <div
+                className={`text-2xl font-bold ${above ? 'text-green-400' : 'text-red-400'}`}
+              >
+                {data.pctVsSma < 0 ? '−' : '+'}
+                {Math.abs(data.pctVsSma).toFixed(2)}%
+              </div>
+              <div className="text-xs opacity-70">
+                {above ? 'above' : 'below'}
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <div className="text-xs opacity-60">30-wk MA slope</div>
+              <div className={`text-2xl font-bold ${slopeCls}`}>
+                {slopeArrow} {data.slope}
+              </div>
+            </div>
           </div>
-          <div
-            className={`text-xs ${above ? 'text-green-400' : 'text-red-400'}`}
-          >
-            {above ? 'Above' : 'Below'} by {num(Math.abs(data.pointsVsSma))} pts
-            ({data.pctVsSma >= 0 ? '+' : ''}
-            {data.pctVsSma.toFixed(2)}%)
-          </div>
-          <div className={`text-xs ${slopeCls}`}>
-            Slope: {slopeArrow} {data.slope}
-          </div>
-          <p className="mt-1 text-xs opacity-70">
+          <p className="mt-2 text-xs opacity-70">
             MA from weekly closes through{' '}
             {formatWeekEnding(data.lastCompletedWeekEnding)}
           </p>
