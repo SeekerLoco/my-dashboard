@@ -175,9 +175,6 @@ export default function Sp30wCard() {
                 {data.pctVsSma < 0 ? '−' : '+'}
                 {Math.abs(data.pctVsSma).toFixed(2)}%
               </div>
-              <div className="text-xs opacity-70">
-                {above ? 'above' : 'below'}
-              </div>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
               <div className="text-xs opacity-60">30-wk MA slope</div>
