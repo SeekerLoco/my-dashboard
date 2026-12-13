@@ -1,0 +1,138 @@
+// Weight: line chart of body_metrics weight with a 7-day rolling average, plus a form to log today's weight (upsert on day).
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
+import Field from '@/components/Field';
+import { supabase } from '@/lib/supabase';
+import { getLocalDateString } from '@/lib/dates';
+import { addDays } from '@/lib/health';
+import LineChart from '@/components/health/LineChart';
+import {
+  BUTTON,
+  EmptyState,
+  ErrorNote,
+  INPUT,
+  PanelTitle,
+} from '@/components/health/ui';
+
+type Metric = { day: string; weight_lb: number | null };
+
+export default function WeightPanel() {
+  const today = getLocalDateString();
+  const [rows, setRows] = useState<Metric[] | null>(null);
+  const [weight, setWeight] = useState('');
+  const [waist, setWaist] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Reads Supabase table body_metrics
+  const load = useCallback(async () => {
+    const { data, error: err } = await supabase
+      .from('body_metrics')
+      .select('day, weight_lb')
+      .not('weight_lb', 'is', null)
+      .order('day');
+    if (err) return setError(err.message);
+    setRows((data || []) as Metric[]);
+  }, []);
+
+  useEffect(() => {
+    load(); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [load]);
+
+  // Writes Supabase table body_metrics (one row per day; only the filled-in columns are updated)
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    const w = parseFloat(weight);
+    if (!(w > 0)) return setError('Enter a weight in lb');
+    const record: { day: string; weight_lb: number; waist_in?: number } = {
+      day: today,
+      weight_lb: w,
+    };
+    const wa = parseFloat(waist);
+    if (wa > 0) record.waist_in = wa;
+    setSaving(true);
+    const { error: err } = await supabase
+      .from('body_metrics')
+      .upsert(record, { onConflict: 'day' });
+    setSaving(false);
+    if (err) return setError(err.message);
+    setError(null);
+    setWeight('');
+    setWaist('');
+    load();
+  }
+
+  const points = (rows || []).map((r) => ({
+    day: r.day,
+    value: r.weight_lb as number,
+  }));
+  // Average of every entry in the 7 days ending on each date
+  const avg = points.map((p) => {
+    const from = addDays(p.day, -6);
+    const win = points.filter((q) => q.day >= from && q.day <= p.day);
+    return {
+      day: p.day,
+      value:
+        Math.round((win.reduce((s, q) => s + q.value, 0) / win.length) * 10) /
+        10,
+    };
+  });
+  const latest = points[points.length - 1];
+
+  return (
+    <section className="panel p-5">
+      <PanelTitle
+        title="Weight"
+        right={latest ? `Latest ${latest.value} lb` : undefined}
+      />
+      {rows === null && !error ? (
+        <EmptyState>Loading…</EmptyState>
+      ) : points.length === 0 ? (
+        <EmptyState>No weigh-ins yet</EmptyState>
+      ) : (
+        <LineChart
+          series={[
+            { name: 'Weight (lb)', color: '#f9a8d4', points },
+            {
+              name: '7-day average',
+              color: '#38bdf8',
+              points: avg,
+              dots: false,
+            },
+          ]}
+        />
+      )}
+      <form onSubmit={save} className="mt-4 flex flex-wrap items-end gap-3">
+        <div className="w-28">
+          <Field label="Today's weight (lb)">
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              className={INPUT}
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+            />
+          </Field>
+        </div>
+        <div className="w-28">
+          <Field label="Waist (in, optional)">
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              className={INPUT}
+              value={waist}
+              onChange={(e) => setWaist(e.target.value)}
+            />
+          </Field>
+        </div>
+        <button type="submit" disabled={saving} className={BUTTON}>
+          {saving ? 'Saving…' : 'Save'}
+        </button>
+      </form>
+      <ErrorNote message={error} />
+    </section>
+  );
+}
