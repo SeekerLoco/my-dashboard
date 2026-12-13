@@ -118,6 +118,8 @@ export default function MarketsPage() {
             <VixCard weight={1} />
             {/* Live MMFI breadth card, third indicator position */}
             <BreadthCard weight={2} />
+            {/* Live SKOR 30-week MA card (inverse), fourth indicator position */}
+            <SkorCard weight={1.5} />
 
             {INDICATORS.map((ind) => (
               <Card
@@ -141,9 +143,6 @@ export default function MarketsPage() {
                 <p className="mt-1 text-xs opacity-70">{ind.note}</p>
               </Card>
             ))}
-
-            {/* Live SKOR 30-week MA card (inverse), in the former SKOR example card's position */}
-            <SkorCard weight={1} />
           </div>
         </section>
       </main>
