@@ -35,7 +35,8 @@ const COMMON_AREAS = [
   'Left hip',
   'Right knee',
   'Left knee',
-  'Ankles',
+  'Right ankle',
+  'Left ankle',
 ];
 const TIMINGS = ['general', 'before', 'after'];
 const CHART_DAYS = 60;
