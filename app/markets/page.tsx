@@ -10,6 +10,7 @@ import VixCard from '@/components/markets/VixCard';
 import BreadthCard from '@/components/markets/BreadthCard';
 import SkorCard from '@/components/markets/SkorCard';
 import RsiCard from '@/components/markets/RsiCard';
+import FearGreedCard from '@/components/markets/FearGreedCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
 import SummaryCard from '@/components/markets/SummaryCard';
 import { STATUS_COLORS } from '@/components/markets/statusColors';
@@ -58,30 +59,6 @@ const TREND_EXAMPLES: Indicator[] = [
     value: '51%',
     status: 'Neutral',
     note: 'Breadth is roughly even between leaders and laggards.',
-  },
-  {
-    title: 'Gold',
-    icon: '🥇',
-    value: '$3,744',
-    status: 'Bullish',
-    note: 'Trending higher, near recent highs.',
-  },
-  {
-    title: 'Silver',
-    icon: '🥈',
-    value: '$43.68',
-    status: 'Neutral',
-    note: 'Moving sideways after a strong run.',
-  },
-];
-
-const CAPITULATION_EXAMPLES: Indicator[] = [
-  {
-    title: 'CNN Fear & Greed Index',
-    icon: '😨',
-    value: '62 · Greed',
-    status: 'Neutral',
-    note: 'Sentiment is leaning greedy but not at extremes.',
   },
 ];
 
@@ -170,9 +147,8 @@ export default function MarketsPage() {
             <VixCard weight={1} group="capitulation" />
             <BreadthCard weight={2} group="capitulation" />
             <RsiCard weight={1} group="capitulation" />
-            {CAPITULATION_EXAMPLES.map((ind) => (
-              <ExampleCard key={ind.title} ind={ind} />
-            ))}
+            {/* Live CNN Fear & Greed card, after RSI */}
+            <FearGreedCard weight={1} group="capitulation" />
           </div>
         </section>
       </main>
