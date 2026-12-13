@@ -1,9 +1,10 @@
 // Markets page: "market health" skeleton. A pinned page header and overall summary card sit above a
-// grid of indicator cards that scrolls on its own. Everything shown is hard-coded example data for now;
-// nothing is fetched and Supabase is not used.
+// grid of indicator cards that scrolls on its own. The first indicator (S&P 500 vs 30-week MA) is live;
+// the rest are hard-coded example data for now. Supabase is not used.
 import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
+import Sp30wCard from '@/components/markets/Sp30wCard';
 
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
 
@@ -56,13 +57,6 @@ type Indicator = {
 
 // Example indicator readings (placeholder values only)
 const INDICATORS: Indicator[] = [
-  {
-    title: 'S&P 500 vs 40-week MA',
-    icon: '📈',
-    value: '+4.2% above',
-    status: 'Bullish',
-    note: 'Index is above its 40-week average, and the average is rising.',
-  },
   {
     title: 'RSI (14)',
     icon: '📊',
@@ -178,6 +172,9 @@ export default function MarketsPage() {
           <ExampleTag />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
+          {/* Live card, in the first indicator position */}
+          <Sp30wCard />
+
           {INDICATORS.map((ind) => (
             <Card key={ind.title} accent="green" className="!p-4">
               <div className="flex justify-between items-start gap-2 mb-2">
