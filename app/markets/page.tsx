@@ -5,6 +5,8 @@ import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import Sp30wCard from '@/components/markets/Sp30wCard';
+import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
+import LiveSummaryTiles from '@/components/markets/LiveSummaryTiles';
 
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
 
@@ -39,12 +41,6 @@ const SUMMARY = {
   status: 'Example: Cautiously Bullish',
   pill: 'Bullish' as Status,
   text: 'The S&P 500 is holding above its 40-week moving average and momentum is positive, though market breadth has narrowed a bit. Volatility is calm and credit (SKOR) is steady, which supports a constructive but not aggressive stance.',
-  stats: [
-    { label: 'Bullish', value: '6', cls: 'text-emerald-300' },
-    { label: 'Neutral', value: '3', cls: 'text-slate-300' },
-    { label: 'Bearish', value: '1', cls: 'text-red-300' },
-    { label: 'Health score', value: '68 / 100', cls: 'text-white' },
-  ],
 };
 
 type Indicator = {
@@ -125,75 +121,66 @@ const INDICATORS: Indicator[] = [
 export default function MarketsPage() {
   return (
     // Viewport-height column: the page itself never scrolls; only the indicator grid does
-    <main className="h-dvh overflow-hidden flex flex-col text-white p-4 sm:p-6">
-      <div className="shrink-0">
-        <PageHeader title="Markets" icon="📈" accent="green" />
-      </div>
+    <LiveIndicatorStatusProvider>
+      <main className="h-dvh overflow-hidden flex flex-col text-white p-4 sm:p-6">
+        <div className="shrink-0">
+          <PageHeader title="Markets" icon="📈" accent="green" />
+        </div>
 
-      {/* Summary card: always stays at the top */}
-      <div className="shrink-0 mb-4">
-        <Card accent="green">
-          <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
-            <CardTitle icon="🩺" accent="green">
-              <span className="font-semibold">Overall Market Health</span>
-            </CardTitle>
+        {/* Summary card: always stays at the top */}
+        <div className="shrink-0 mb-4">
+          <Card accent="green">
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
+              <CardTitle icon="🩺" accent="green">
+                <span className="font-semibold">Overall Market Health</span>
+              </CardTitle>
+            </div>
+            {/* Headline and paragraph are still example content; the stat tiles below are live */}
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="text-xl sm:text-2xl font-bold">
+                {SUMMARY.status}
+              </span>
+              <StatusBadge status={SUMMARY.pill} />
+              <ExampleTag />
+            </div>
+            <p className="text-sm opacity-80 max-w-3xl">{SUMMARY.text}</p>
+            <LiveSummaryTiles />
+          </Card>
+        </div>
+
+        {/* Indicator cards: this is the only part that scrolls */}
+        <section
+          aria-label="Market indicators"
+          className="flex-1 min-h-0 overflow-y-auto pr-1"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <h2 className="text-sm font-semibold opacity-80">Indicators</h2>
             <ExampleTag />
           </div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="text-xl sm:text-2xl font-bold">
-              {SUMMARY.status}
-            </span>
-            <StatusBadge status={SUMMARY.pill} />
-          </div>
-          <p className="text-sm opacity-80 max-w-3xl">{SUMMARY.text}</p>
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {SUMMARY.stats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-xl border border-white/10 bg-white/5 px-3 py-2"
-              >
-                <div className="text-xs opacity-60">{s.label}</div>
-                <div className={`text-lg font-semibold ${s.cls}`}>
-                  {s.value}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
+            {/* Live card, in the first indicator position */}
+            <Sp30wCard />
+
+            {INDICATORS.map((ind) => (
+              <Card key={ind.title} accent="green" className="!p-4">
+                <div className="flex justify-between items-start gap-2 mb-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <CardTitle icon={ind.icon} accent="green">
+                      <span className="text-sm font-semibold leading-tight">
+                        {ind.title}
+                      </span>
+                    </CardTitle>
+                    <ExampleTag />
+                  </div>
+                  <StatusBadge status={ind.status} />
                 </div>
-              </div>
+                <div className="text-2xl font-bold">{ind.value}</div>
+                <p className="mt-1 text-xs opacity-70">{ind.note}</p>
+              </Card>
             ))}
           </div>
-        </Card>
-      </div>
-
-      {/* Indicator cards: this is the only part that scrolls */}
-      <section
-        aria-label="Market indicators"
-        className="flex-1 min-h-0 overflow-y-auto pr-1"
-      >
-        <div className="flex items-center gap-2 mb-3">
-          <h2 className="text-sm font-semibold opacity-80">Indicators</h2>
-          <ExampleTag />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
-          {/* Live card, in the first indicator position */}
-          <Sp30wCard />
-
-          {INDICATORS.map((ind) => (
-            <Card key={ind.title} accent="green" className="!p-4">
-              <div className="flex justify-between items-start gap-2 mb-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <CardTitle icon={ind.icon} accent="green">
-                    <span className="text-sm font-semibold leading-tight">
-                      {ind.title}
-                    </span>
-                  </CardTitle>
-                  <ExampleTag />
-                </div>
-                <StatusBadge status={ind.status} />
-              </div>
-              <div className="text-2xl font-bold">{ind.value}</div>
-              <p className="mt-1 text-xs opacity-70">{ind.note}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </LiveIndicatorStatusProvider>
   );
 }

@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
+import { useReportLiveStatus } from '@/components/markets/LiveIndicatorStatus';
 
 type Slope = 'Rising' | 'Falling' | 'Flat';
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
@@ -21,6 +22,8 @@ type Sp30w = {
   fetchedAt: string;
 };
 
+// Unique id this card reports its status under for the Overall Market Health summary
+const LIVE_ID = 'sp30w';
 const STORAGE_KEY = 'markets-sp30w-last-good';
 const MT = 'America/Denver';
 
@@ -134,6 +137,11 @@ export default function Sp30wCard() {
   }, []);
 
   const status = data ? statusFor(data) : null;
+  // Report to the summary only when freshly loaded; loading, errors, and dimmed last-good data report null (skipped)
+  useReportLiveStatus(
+    LIVE_ID,
+    !loading && !failed && !stale && data ? status : null,
+  );
   const above = data ? data.pointsVsSma >= 0 : false;
   const slopeCls =
     data?.slope === 'Rising'
