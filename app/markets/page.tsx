@@ -1,6 +1,7 @@
-// Markets page: "market health" skeleton. A pinned page header and overall summary card sit above a
-// grid of indicator cards that scrolls on its own. The first indicator (S&P 500 vs 30-week MA) is live;
-// the rest are hard-coded example data for now. Supabase is not used.
+// Markets page: "market health". A pinned page header and two group summary cards (Trend and
+// Reversal potential) sit above the indicator cards, which scroll on their own. Each indicator
+// belongs to exactly one group, and each summary counts only its own group's live cards.
+// Supabase is not used.
 import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
@@ -42,8 +43,8 @@ type Indicator = {
   note: string;
 };
 
-// Example indicator readings (placeholder values only)
-const INDICATORS: Indicator[] = [
+// Example indicator readings (placeholder values only). Examples never count toward a score.
+const TREND_EXAMPLES: Indicator[] = [
   {
     title: 'MACD',
     icon: '〰️',
@@ -57,13 +58,6 @@ const INDICATORS: Indicator[] = [
     value: '51%',
     status: 'Neutral',
     note: 'Breadth is roughly even between leaders and laggards.',
-  },
-  {
-    title: 'CNN Fear & Greed Index',
-    icon: '😨',
-    value: '62 · Greed',
-    status: 'Neutral',
-    note: 'Sentiment is leaning greedy but not at extremes.',
   },
   {
     title: 'Gold',
@@ -81,18 +75,71 @@ const INDICATORS: Indicator[] = [
   },
 ];
 
+const REVERSAL_EXAMPLES: Indicator[] = [
+  {
+    title: 'CNN Fear & Greed Index',
+    icon: '😨',
+    value: '62 · Greed',
+    status: 'Neutral',
+    note: 'Sentiment is leaning greedy but not at extremes.',
+  },
+];
+
+function ExampleCard({ ind }: { ind: Indicator }) {
+  return (
+    <Card
+      accent="green"
+      barAccent={STATUS_COLORS[ind.status].bar}
+      className="!p-4"
+    >
+      <div className="flex justify-between items-start gap-2 mb-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <CardTitle icon={ind.icon} accent="green">
+            <span className="text-sm font-semibold leading-tight">
+              {ind.title}
+            </span>
+          </CardTitle>
+          <ExampleTag />
+        </div>
+        <StatusBadge status={ind.status} />
+      </div>
+      <div className="text-2xl font-bold">{ind.value}</div>
+      <p className="mt-1 text-xs opacity-70">{ind.note}</p>
+    </Card>
+  );
+}
+
+function GroupHeading({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="mb-3">
+      <h2 className="text-sm font-semibold opacity-80">{title}</h2>
+      <p className="text-xs opacity-60">{description}</p>
+    </div>
+  );
+}
+
+const GRID =
+  'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+
 export default function MarketsPage() {
   return (
-    // Viewport-height column: the page itself never scrolls; only the indicator grid does
+    // Viewport-height column: the page itself never scrolls; only the indicator cards do
     <LiveIndicatorStatusProvider>
       <main className="h-dvh overflow-hidden flex flex-col text-white p-4 sm:p-6">
         <div className="shrink-0">
           <PageHeader title="Markets" icon="📈" accent="green" />
         </div>
 
-        {/* Summary card: always stays at the top */}
-        <div className="shrink-0 mb-4">
-          <SummaryCard />
+        {/* Group summary cards: pinned together at the top, side by side (stacked on mobile) */}
+        <div className="shrink-0 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <SummaryCard group="trend" title="Trend" icon="📈" />
+          <SummaryCard group="reversal" title="Reversal potential" icon="↩️" />
         </div>
 
         {/* Indicator cards: this is the only part that scrolls */}
@@ -100,44 +147,31 @@ export default function MarketsPage() {
           aria-label="Market indicators"
           className="flex-1 min-h-0 overflow-y-auto pr-1"
         >
-          <div className="flex items-center gap-2 mb-3">
-            <h2 className="text-sm font-semibold opacity-80">Indicators</h2>
-            <ExampleTag />
+          {/* Card weights and groups: how much each live card counts, and which summary it counts
+              toward (edit here). Each card belongs to exactly one group. */}
+          <GroupHeading
+            title="Trend"
+            description="Which way the market is heading."
+          />
+          <div className={`${GRID} mb-6`}>
+            <Sp30wCard weight={2} group="trend" />
+            <SkorCard weight={1.5} group="trend" />
+            {TREND_EXAMPLES.map((ind) => (
+              <ExampleCard key={ind.title} ind={ind} />
+            ))}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
-            {/* Live card, in the first indicator position */}
-            {/* Card weights: how much each live card counts toward the health score (edit here) */}
-            <Sp30wCard weight={2} />
-            {/* Live VIX card, second indicator position (to the right of the S&P card) */}
-            <VixCard weight={1} />
-            {/* Live MMFI breadth card, third indicator position */}
-            <BreadthCard weight={2} />
-            {/* Live SKOR 30-week MA card (inverse), fourth indicator position */}
-            <SkorCard weight={1.5} />
-            {/* Live S&P 500 RSI (14-day) card, fifth indicator position */}
-            <RsiCard weight={1} />
 
-            {INDICATORS.map((ind) => (
-              <Card
-                key={ind.title}
-                accent="green"
-                barAccent={STATUS_COLORS[ind.status].bar}
-                className="!p-4"
-              >
-                <div className="flex justify-between items-start gap-2 mb-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <CardTitle icon={ind.icon} accent="green">
-                      <span className="text-sm font-semibold leading-tight">
-                        {ind.title}
-                      </span>
-                    </CardTitle>
-                    <ExampleTag />
-                  </div>
-                  <StatusBadge status={ind.status} />
-                </div>
-                <div className="text-2xl font-bold">{ind.value}</div>
-                <p className="mt-1 text-xs opacity-70">{ind.note}</p>
-              </Card>
+          <GroupHeading
+            title="Reversal potential"
+            description="Whether the market is stretched enough to snap back."
+          />
+          <div className={`${GRID} pb-2`}>
+            {/* Live cards in their previous relative order: VIX, MMFI, RSI */}
+            <VixCard weight={1} group="reversal" />
+            <BreadthCard weight={2} group="reversal" />
+            <RsiCard weight={1} group="reversal" />
+            {REVERSAL_EXAMPLES.map((ind) => (
+              <ExampleCard key={ind.title} ind={ind} />
             ))}
           </div>
         </section>

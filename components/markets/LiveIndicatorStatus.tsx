@@ -1,5 +1,6 @@
-// Lets live indicator cards on the Markets page report up to the Overall Market Health summary.
-// Each live card calls useReportLiveStatus(id, status, cardWeight, detail), passing status null while
+// Lets live indicator cards on the Markets page report up to their group's summary card (Trend or
+// Reversal potential).
+// Each live card calls useReportLiveStatus(id, group, status, cardWeight, detail), passing status null while
 // it is loading or in an error state (including showing dimmed last-good data). Example cards never report.
 'use client';
 
@@ -12,6 +13,9 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+
+// The two indicator groups on the Markets page; each live card belongs to exactly one.
+export type IndicatorGroup = 'trend' | 'reversal';
 
 // The three statuses used for scoring and counts.
 export type IndicatorStatus = 'Bullish' | 'Neutral' | 'Bearish';
@@ -26,6 +30,7 @@ const STATUS_POINTS: Record<IndicatorStatus, number> = {
 
 // What one live card reports to the summary
 export type LiveReport = {
+  group: IndicatorGroup; // which summary this card counts toward
   status: IndicatorStatus | null; // scoring status; null = loading or error, skipped
   // Optional card-specific label shown on the card (e.g. "Capitulation") that maps to one of the
   // three scoring statuses above. Purely informational for the summary.
@@ -42,6 +47,7 @@ const ReportsContext = createContext<Record<string, LiveReport | null>>({});
 function sameReport(a: LiveReport | null | undefined, b: LiveReport | null) {
   if (a == null || b == null) return a === b;
   return (
+    a.group === b.group &&
     a.status === b.status &&
     a.displayLabel === b.displayLabel &&
     a.cardWeight === b.cardWeight &&
@@ -71,10 +77,11 @@ export function LiveIndicatorStatusProvider({
   );
 }
 
-// Call from a live card: reports its status (or null when loading/error), its card weight, and a
-// short detail sentence, under a unique id.
+// Call from a live card: reports its group, its status (or null when loading/error), its card
+// weight, and a short detail sentence, under a unique id.
 export function useReportLiveStatus(
   id: string,
+  group: IndicatorGroup,
   status: IndicatorStatus | null,
   cardWeight: number,
   detail: string,
@@ -82,8 +89,8 @@ export function useReportLiveStatus(
 ) {
   const report = useContext(ReportContext);
   useEffect(() => {
-    report?.(id, { status, cardWeight, detail, displayLabel });
-  }, [report, id, status, cardWeight, detail, displayLabel]);
+    report?.(id, { group, status, cardWeight, detail, displayLabel });
+  }, [report, id, group, status, cardWeight, detail, displayLabel]);
   // Stop counting this card if it unmounts
   useEffect(() => {
     return () => report?.(id, null);
@@ -108,11 +115,13 @@ export type LiveSummary = {
   results: LiveResult[];
 };
 
-// Aggregates what live cards reported; cards reporting null (or unmounted) are skipped
-export function useLiveSummary(): LiveSummary {
+// Aggregates what one group's live cards reported; cards in the other group, and cards reporting
+// null (or unmounted), are skipped
+export function useLiveSummary(group: IndicatorGroup): LiveSummary {
   const reports = useContext(ReportsContext);
   return useMemo(() => {
     const results: LiveResult[] = Object.entries(reports)
+      .filter((e) => e[1]?.group === group)
       .filter(
         (e): e is [string, LiveReport & { status: IndicatorStatus }] =>
           e[1] != null && e[1].status != null,
@@ -145,5 +154,5 @@ export function useLiveSummary(): LiveSummary {
       score,
       results,
     };
-  }, [reports]);
+  }, [reports, group]);
 }

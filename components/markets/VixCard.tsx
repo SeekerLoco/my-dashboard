@@ -8,6 +8,7 @@ import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
 import {
   useReportLiveStatus,
+  type IndicatorGroup,
   type IndicatorStatus,
 } from '@/components/markets/LiveIndicatorStatus';
 
@@ -24,7 +25,7 @@ type Vix = {
   fetchedAt: string;
 };
 
-// Unique id this card reports its status under for the Overall Market Health summary
+// Unique id this card reports its status under for its group's summary
 const LIVE_ID = 'vix';
 const STORAGE_KEY = 'markets-vix-last-good';
 const MT = 'America/Denver';
@@ -48,7 +49,7 @@ function statusFor(level: number): VixStatus {
   return 'Neutral';
 }
 
-// How each VIX display status counts in the Overall Market Health summary.
+// How each VIX display status counts in its group's summary.
 // Capitulation COUNTS AS BULLISH (a contrarian signal). Change the mapping here if needed.
 const VIX_SCORE_AS: Record<VixStatus, IndicatorStatus> = {
   Bullish: 'Bullish',
@@ -117,7 +118,13 @@ function isVix(x: unknown): x is Vix {
   );
 }
 
-export default function VixCard({ weight = 1 }: { weight?: number }) {
+export default function VixCard({
+  weight = 1,
+  group,
+}: {
+  weight?: number;
+  group: IndicatorGroup;
+}) {
   const [data, setData] = useState<Vix | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -179,6 +186,7 @@ export default function VixCard({ weight = 1 }: { weight?: number }) {
       : '';
   useReportLiveStatus(
     LIVE_ID,
+    group,
     reported,
     weight,
     detail,

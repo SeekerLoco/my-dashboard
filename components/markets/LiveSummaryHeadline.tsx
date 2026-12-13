@@ -1,13 +1,20 @@
-// Live headline and paragraph of the Overall Market Health summary card, built from the live
-// indicator cards' reported results.
+// Live headline and paragraph of one group summary card on the Markets page, built from that
+// group's live indicator cards' reported results.
 'use client';
 
-import { useLiveSummary } from '@/components/markets/LiveIndicatorStatus';
+import {
+  useLiveSummary,
+  type IndicatorGroup,
+} from '@/components/markets/LiveIndicatorStatus';
 import { buildSummaryParagraph } from '@/components/markets/summaryParagraph';
 import { bandForScore } from '@/components/markets/statusColors';
 
-export default function LiveSummaryHeadline() {
-  const { score, results } = useLiveSummary();
+export default function LiveSummaryHeadline({
+  group,
+}: {
+  group: IndicatorGroup;
+}) {
+  const { score, results } = useLiveSummary(group);
   const band = bandForScore(score);
 
   return (
@@ -24,8 +31,8 @@ export default function LiveSummaryHeadline() {
           </span>
         )}
       </div>
-      <p className="text-sm opacity-80 max-w-3xl">
-        {buildSummaryParagraph(results)}
+      <p className="text-sm opacity-80">
+        {buildSummaryParagraph(results, group)}
       </p>
     </>
   );

@@ -1,11 +1,14 @@
-// The four stat tiles on the Overall Market Health summary card: Bullish / Neutral / Bearish counts
+// The four stat tiles on a group summary card on the Markets page: Bullish / Neutral / Bearish counts
 // and the health score, computed only from live indicator cards that have reported a status.
 'use client';
 
-import { useLiveSummary } from '@/components/markets/LiveIndicatorStatus';
+import {
+  useLiveSummary,
+  type IndicatorGroup,
+} from '@/components/markets/LiveIndicatorStatus';
 
-export default function LiveSummaryTiles() {
-  const { bullish, neutral, bearish, counted, score } = useLiveSummary();
+export default function LiveSummaryTiles({ group }: { group: IndicatorGroup }) {
+  const { bullish, neutral, bearish, counted, score } = useLiveSummary(group);
   const tiles = [
     { label: 'Bullish', value: String(bullish), cls: 'text-emerald-300' },
     { label: 'Neutral', value: String(neutral), cls: 'text-slate-300' },
@@ -18,7 +21,7 @@ export default function LiveSummaryTiles() {
   ];
   return (
     <div className="mt-4">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4 gap-2">
         {tiles.map((t) => (
           <div
             key={t.label}

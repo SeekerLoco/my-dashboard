@@ -7,7 +7,10 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
-import { useReportLiveStatus } from '@/components/markets/LiveIndicatorStatus';
+import {
+  useReportLiveStatus,
+  type IndicatorGroup,
+} from '@/components/markets/LiveIndicatorStatus';
 
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
 
@@ -19,7 +22,7 @@ type Breadth = {
   fetchedAt: string;
 };
 
-// Unique id this card reports its status under for the Overall Market Health summary
+// Unique id this card reports its status under for its group's summary
 const LIVE_ID = 'mmfi';
 const STORAGE_KEY = 'markets-mmfi-last-good';
 const MT = 'America/Denver';
@@ -96,7 +99,13 @@ function isBreadth(x: unknown): x is Breadth {
   );
 }
 
-export default function BreadthCard({ weight = 1 }: { weight?: number }) {
+export default function BreadthCard({
+  weight = 1,
+  group,
+}: {
+  weight?: number;
+  group: IndicatorGroup;
+}) {
   const [data, setData] = useState<Breadth | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -164,7 +173,7 @@ export default function BreadthCard({ weight = 1 }: { weight?: number }) {
     data && status
       ? `Market breadth (MMFI) is ${data.value.toFixed(1)}%, ${RANGE_TEXT[status]}.`
       : '';
-  useReportLiveStatus(LIVE_ID, reported, weight, detail);
+  useReportLiveStatus(LIVE_ID, group, reported, weight, detail);
 
   // Top bar matches the displayed result; gray while loading or in an error/stale/last-good state
   const barAccent =

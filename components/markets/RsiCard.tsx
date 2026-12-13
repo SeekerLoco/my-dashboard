@@ -6,7 +6,10 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
-import { useReportLiveStatus } from '@/components/markets/LiveIndicatorStatus';
+import {
+  useReportLiveStatus,
+  type IndicatorGroup,
+} from '@/components/markets/LiveIndicatorStatus';
 
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
 
@@ -21,7 +24,7 @@ type Rsi = {
   fetchedAt: string;
 };
 
-// Unique id this card reports its status under for the Overall Market Health summary
+// Unique id this card reports its status under for its group's summary
 const LIVE_ID = 'rsi14';
 const STORAGE_KEY = 'markets-rsi14-last-good';
 const MT = 'America/Denver';
@@ -105,7 +108,13 @@ function isRsi(x: unknown): x is Rsi {
   );
 }
 
-export default function RsiCard({ weight = 1 }: { weight?: number }) {
+export default function RsiCard({
+  weight = 1,
+  group,
+}: {
+  weight?: number;
+  group: IndicatorGroup;
+}) {
   const [data, setData] = useState<Rsi | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -158,7 +167,7 @@ export default function RsiCard({ weight = 1 }: { weight?: number }) {
     data && status
       ? `The S&P 500's 14-day RSI is ${data.rsi.toFixed(1)}, ${RANGE_TEXT[status]}.`
       : '';
-  useReportLiveStatus(LIVE_ID, reported, weight, detail);
+  useReportLiveStatus(LIVE_ID, group, reported, weight, detail);
 
   // Top bar matches the displayed result; gray while loading or in an error/last-good state
   const barAccent =

@@ -1,17 +1,25 @@
-// Builds the Overall Market Health summary paragraph from the live indicator cards' results.
+// Builds one group's summary paragraph on the Markets page from that group's live indicator cards' results.
 // Template-based, no AI. This can later be swapped for an AI-generated summary: keep the same input
 // (the counted live results) and return a paragraph string.
 import type {
+  IndicatorGroup,
   IndicatorStatus,
   LiveResult,
 } from '@/components/markets/LiveIndicatorStatus';
 
+// Word placed before "live indicator(s)" so the tally reads per group, e.g. "Of 2 live trend indicators"
+const GROUP_WORD: Record<IndicatorGroup, string> = {
+  trend: 'trend',
+  reversal: 'reversal',
+};
+
 const ORDER: IndicatorStatus[] = ['Bearish', 'Neutral', 'Bullish'];
 
 // "1 of 1 live indicator is bearish." / "2 of 3 live indicators are bullish." etc.
-function tallySentence(results: LiveResult[]) {
+function tallySentence(results: LiveResult[], group: IndicatorGroup) {
   const n = results.length;
-  const noun = n === 1 ? 'live indicator' : 'live indicators';
+  const word = GROUP_WORD[group];
+  const noun = `live ${word} ${n === 1 ? 'indicator' : 'indicators'}`;
   const verb = n === 1 ? 'is' : 'are';
   const counts = ORDER.map((s) => ({
     s,
@@ -32,7 +40,10 @@ function tallySentence(results: LiveResult[]) {
   return `Of ${n} ${noun}, ${list}.`;
 }
 
-export function buildSummaryParagraph(results: LiveResult[]): string {
+export function buildSummaryParagraph(
+  results: LiveResult[],
+  group: IndicatorGroup,
+): string {
   if (results.length === 0) {
     return 'No live indicators have reported yet.';
   }
@@ -40,5 +51,5 @@ export function buildSummaryParagraph(results: LiveResult[]): string {
   const details = ORDER.flatMap((s) =>
     results.filter((r) => r.status === s).map((r) => r.detail.trim()),
   ).filter(Boolean);
-  return [tallySentence(results), ...details].join(' ');
+  return [tallySentence(results, group), ...details].join(' ');
 }

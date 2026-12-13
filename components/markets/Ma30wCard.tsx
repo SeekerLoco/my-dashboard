@@ -7,7 +7,10 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
-import { useReportLiveStatus } from '@/components/markets/LiveIndicatorStatus';
+import {
+  useReportLiveStatus,
+  type IndicatorGroup,
+} from '@/components/markets/LiveIndicatorStatus';
 
 type Slope = 'Rising' | 'Falling' | 'Flat';
 type Status = 'Bullish' | 'Neutral' | 'Bearish';
@@ -95,7 +98,9 @@ function isSp30w(x: unknown): x is Sp30w {
 
 export type Ma30wCardProps = {
   weight?: number;
-  // Unique id this card reports its status under for the Overall Market Health summary
+  // Which summary group this card counts toward (Trend or Reversal potential)
+  group: IndicatorGroup;
+  // Unique id this card reports its status under for its group's summary
   id: string;
   // API route returning the 30-week MA JSON (see lib/ma30w.ts)
   apiPath: string;
@@ -109,6 +114,7 @@ export type Ma30wCardProps = {
 
 export default function Ma30wCard({
   weight = 1,
+  group,
   id,
   apiPath,
   title,
@@ -177,7 +183,7 @@ export default function Ma30wCard({
             : 'flat'
       }.`
     : '';
-  useReportLiveStatus(id, reported, weight, detail);
+  useReportLiveStatus(id, group, reported, weight, detail);
   const above = data ? data.pointsVsSma >= 0 : false;
   // Text colors: green = good for the market. Inverse cards (SKOR) flip them, so below/falling is green.
   const GOOD = 'text-green-400';
