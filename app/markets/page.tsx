@@ -155,7 +155,7 @@ export default function MarketsPage() {
           />
           <div className={`${GRID} mb-6`}>
             <Sp30wCard weight={2} group="trend" />
-            <SkorCard weight={1.5} group="trend" />
+            <SkorCard weight={2.5} group="trend" />
             {TREND_EXAMPLES.map((ind) => (
               <ExampleCard key={ind.title} ind={ind} />
             ))}
