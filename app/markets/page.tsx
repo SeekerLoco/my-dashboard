@@ -8,6 +8,7 @@ import Sp30wCard from '@/components/markets/Sp30wCard';
 import VixCard from '@/components/markets/VixCard';
 import BreadthCard from '@/components/markets/BreadthCard';
 import SkorCard from '@/components/markets/SkorCard';
+import RsiCard from '@/components/markets/RsiCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
 import SummaryCard from '@/components/markets/SummaryCard';
 import { STATUS_COLORS } from '@/components/markets/statusColors';
@@ -43,13 +44,6 @@ type Indicator = {
 
 // Example indicator readings (placeholder values only)
 const INDICATORS: Indicator[] = [
-  {
-    title: 'RSI (14)',
-    icon: '📊',
-    value: '58.3',
-    status: 'Bullish',
-    note: 'Above 50, not yet overbought (70).',
-  },
   {
     title: 'MACD',
     icon: '〰️',
@@ -120,6 +114,8 @@ export default function MarketsPage() {
             <BreadthCard weight={2} />
             {/* Live SKOR 30-week MA card (inverse), fourth indicator position */}
             <SkorCard weight={1.5} />
+            {/* Live S&P 500 RSI (14-day) card, fifth indicator position */}
+            <RsiCard weight={1} />
 
             {INDICATORS.map((ind) => (
               <Card
