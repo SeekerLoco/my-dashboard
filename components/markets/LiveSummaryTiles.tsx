@@ -1,11 +1,17 @@
 // The four stat tiles on a group summary card on the Markets page: Bullish / Neutral / Bearish counts
-// and the health score, computed only from live indicator cards that have reported a status.
+// and the group's score (Trend Score / Reversal Score), computed only from live indicator cards that have reported a status.
 'use client';
 
 import {
   useLiveSummary,
   type IndicatorGroup,
 } from '@/components/markets/LiveIndicatorStatus';
+
+// Score tile label per group (edit here)
+const SCORE_LABELS: Record<IndicatorGroup, string> = {
+  trend: 'Trend Score',
+  capitulation: 'Reversal Score',
+};
 
 export default function LiveSummaryTiles({ group }: { group: IndicatorGroup }) {
   const { bullish, neutral, bearish, counted, score } = useLiveSummary(group);
@@ -14,7 +20,7 @@ export default function LiveSummaryTiles({ group }: { group: IndicatorGroup }) {
     { label: 'Neutral', value: String(neutral), cls: 'text-slate-300' },
     { label: 'Bearish', value: String(bearish), cls: 'text-red-300' },
     {
-      label: 'Health score',
+      label: SCORE_LABELS[group],
       value: score == null ? '—' : `${score} / 100`,
       cls: 'text-white',
     },
