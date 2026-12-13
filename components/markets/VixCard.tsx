@@ -6,10 +6,10 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
+import { VIX_SCORE_AS, vixDisplayStatus } from '@/lib/marketIndicators';
 import {
   useReportLiveStatus,
   type IndicatorGroup,
-  type IndicatorStatus,
 } from '@/components/markets/LiveIndicatorStatus';
 
 // What the VIX card itself shows (Capitulation is VIX-specific)
@@ -36,28 +36,6 @@ const MT = 'America/Denver';
 //   Neutral:      18 <= level <= 25
 //   Bearish:      25 < level <= 35
 //   Capitulation: level > 35
-const VIX_STATUS_LEVELS = {
-  bullishBelow: 18,
-  bearishAbove: 25,
-  capitulationAbove: 35,
-};
-
-function statusFor(level: number): VixStatus {
-  if (level < VIX_STATUS_LEVELS.bullishBelow) return 'Bullish';
-  if (level > VIX_STATUS_LEVELS.capitulationAbove) return 'Capitulation';
-  if (level > VIX_STATUS_LEVELS.bearishAbove) return 'Bearish';
-  return 'Neutral';
-}
-
-// How each VIX display status counts in its group's summary.
-// Capitulation COUNTS AS BULLISH (a contrarian signal). Change the mapping here if needed.
-const VIX_SCORE_AS: Record<VixStatus, IndicatorStatus> = {
-  Bullish: 'Bullish',
-  Neutral: 'Neutral',
-  Bearish: 'Bearish',
-  Capitulation: 'Bullish',
-};
-
 const LEVEL_CLS: Record<VixStatus, string> = {
   Bullish: 'text-green-400',
   Neutral: 'text-slate-200',
@@ -170,7 +148,7 @@ export default function VixCard({
     };
   }, []);
 
-  const status = data ? statusFor(data.level) : null; // display status
+  const status = data ? vixDisplayStatus(data.level) : null; // display status
   const scoreStatus = status ? VIX_SCORE_AS[status] : null; // status used by the summary
   // Report to the summary only when freshly loaded; loading, errors, and dimmed last-good data report null (skipped)
   const reported = !loading && !failed && !stale && data ? scoreStatus : null;

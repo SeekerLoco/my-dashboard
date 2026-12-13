@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
+import { mmfiStatus } from '@/lib/marketIndicators';
 import {
   useReportLiveStatus,
   type IndicatorGroup,
@@ -31,17 +32,6 @@ const MT = 'America/Denver';
 //   Bullish: value < 30
 //   Neutral: 30 <= value <= 70
 //   Bearish: value > 70
-const MMFI_STATUS_LEVELS = {
-  bullishBelow: 30,
-  bearishAbove: 70,
-};
-
-function statusFor(value: number): Status {
-  if (value < MMFI_STATUS_LEVELS.bullishBelow) return 'Bullish';
-  if (value > MMFI_STATUS_LEVELS.bearishAbove) return 'Bearish';
-  return 'Neutral';
-}
-
 const VALUE_CLS: Record<Status, string> = {
   Bullish: 'text-green-400',
   Neutral: 'text-slate-200',
@@ -166,7 +156,7 @@ export default function BreadthCard({
     };
   }, []);
 
-  const status = data ? statusFor(data.value) : null;
+  const status = data ? mmfiStatus(data.value) : null;
   // Report to the summary only when freshly loaded; loading, errors, stale data, and dimmed last-good data report null (skipped)
   const reported = !loading && !failed && !stale && data ? status : null;
   const detail =

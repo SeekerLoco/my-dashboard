@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
+import { rsiStatus } from '@/lib/marketIndicators';
 import {
   useReportLiveStatus,
   type IndicatorGroup,
@@ -33,17 +34,6 @@ const MT = 'America/Denver';
 //   Bullish: RSI < 30 (oversold)
 //   Neutral: 30 <= RSI <= 70 (normal)
 //   Bearish: RSI > 70 (overbought)
-const RSI_STATUS_LEVELS = {
-  bullishBelow: 30,
-  bearishAbove: 70,
-};
-
-function statusFor(value: number): Status {
-  if (value < RSI_STATUS_LEVELS.bullishBelow) return 'Bullish';
-  if (value > RSI_STATUS_LEVELS.bearishAbove) return 'Bearish';
-  return 'Neutral';
-}
-
 const VALUE_CLS: Record<Status, string> = {
   Bullish: 'text-green-400',
   Neutral: 'text-slate-200',
@@ -160,7 +150,7 @@ export default function RsiCard({
     };
   }, []);
 
-  const status = data ? statusFor(data.rsi) : null;
+  const status = data ? rsiStatus(data.rsi) : null;
   // Report to the summary only when freshly loaded; loading, errors, and dimmed last-good data report null (skipped)
   const reported = !loading && !failed && !stale && data ? status : null;
   const detail =

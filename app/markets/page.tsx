@@ -12,6 +12,7 @@ import SkorCard from '@/components/markets/SkorCard';
 import RsiCard from '@/components/markets/RsiCard';
 import FearGreedCard from '@/components/markets/FearGreedCard';
 import { LiveIndicatorStatusProvider } from '@/components/markets/LiveIndicatorStatus';
+import { MARKET_INDICATORS as IND } from '@/lib/marketIndicators';
 import SummaryCard from '@/components/markets/SummaryCard';
 import { STATUS_COLORS } from '@/components/markets/statusColors';
 
@@ -124,15 +125,15 @@ export default function MarketsPage() {
           aria-label="Market indicators"
           className="flex-1 min-h-0 overflow-y-auto pr-1"
         >
-          {/* Card weights and groups: how much each live card counts, and which summary it counts
-              toward (edit here). Each card belongs to exactly one group. */}
+          {/* Card weights and groups come from lib/marketIndicators.ts (edit there). Each card
+              belongs to exactly one group. */}
           <GroupHeading
             title="Trend"
             description="Which way the market is heading."
           />
           <div className={`${GRID} mb-6`}>
-            <Sp30wCard weight={2} group="trend" />
-            <SkorCard weight={2.5} group="trend" />
+            <Sp30wCard weight={IND.sp30w.weight} group={IND.sp30w.group} />
+            <SkorCard weight={IND.skor30w.weight} group={IND.skor30w.group} />
             {TREND_EXAMPLES.map((ind) => (
               <ExampleCard key={ind.title} ind={ind} />
             ))}
@@ -144,11 +145,14 @@ export default function MarketsPage() {
           />
           <div className={`${GRID} pb-2`}>
             {/* Live cards in their previous relative order: VIX, MMFI, RSI */}
-            <VixCard weight={1} group="capitulation" />
-            <BreadthCard weight={2} group="capitulation" />
-            <RsiCard weight={1} group="capitulation" />
+            <VixCard weight={IND.vix.weight} group={IND.vix.group} />
+            <BreadthCard weight={IND.mmfi.weight} group={IND.mmfi.group} />
+            <RsiCard weight={IND.rsi14.weight} group={IND.rsi14.group} />
             {/* Live CNN Fear & Greed card, after RSI */}
-            <FearGreedCard weight={1} group="capitulation" />
+            <FearGreedCard
+              weight={IND.feargreed.weight}
+              group={IND.feargreed.group}
+            />
           </div>
         </section>
       </main>

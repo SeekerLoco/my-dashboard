@@ -12,12 +12,30 @@ const WEEKS = 30;
 
 type Slope = 'Rising' | 'Falling' | 'Flat';
 
-function fail(message: string, status = 502) {
-  return NextResponse.json({ error: message }, { status });
+export type SourceResult<T> =
+  { ok: true; data: T } | { ok: false; error: string; status: number };
+
+export type Ma30wData = {
+  price: number;
+  sma30: number;
+  prevSma30: number;
+  slope: Slope;
+  pctVsSma: number;
+  pointsVsSma: number;
+  lastCompletedWeekEnding: string;
+  updatedAt: string | null;
+  fetchedAt: string;
+};
+
+function fail(message: string, status = 502): SourceResult<never> {
+  return { ok: false, error: message, status };
 }
 
 // symbol: Yahoo symbol (e.g. ^GSPC, SKOR). label: name used in error messages.
-export async function ma30wResponse(symbol: string, label: string) {
+export async function getMa30w(
+  symbol: string,
+  label: string,
+): Promise<SourceResult<Ma30wData>> {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1wk&range=2y`;
   let data: {
     chart?: {
@@ -104,19 +122,33 @@ export async function ma30wResponse(symbol: string, label: string) {
       ? new Date(meta.regularMarketTime * 1000).toISOString()
       : null;
 
-  return NextResponse.json({
-    price,
-    sma30,
-    prevSma30,
-    slope,
-    pctVsSma,
-    pointsVsSma: price - sma30,
-    lastCompletedWeekEnding,
-    updatedAt,
-    // When Yahoo was fetched. The Date header is kept on cache hits, so this stays the real fetch time.
-    fetchedAt:
-      yahooDate && !Number.isNaN(Date.parse(yahooDate))
-        ? new Date(yahooDate).toISOString()
-        : new Date().toISOString(),
-  });
+  return {
+    ok: true,
+    data: {
+      price,
+      sma30,
+      prevSma30,
+      slope,
+      pctVsSma,
+      pointsVsSma: price - sma30,
+      lastCompletedWeekEnding,
+      updatedAt,
+      // When Yahoo was fetched. The Date header is kept on cache hits, so this stays the real fetch time.
+      fetchedAt:
+        yahooDate && !Number.isNaN(Date.parse(yahooDate))
+          ? new Date(yahooDate).toISOString()
+          : new Date().toISOString(),
+    },
+  };
+}
+
+// Turns a source result into the route's JSON response
+export function sourceResponse(r: SourceResult<unknown>) {
+  return r.ok
+    ? NextResponse.json(r.data)
+    : NextResponse.json({ error: r.error }, { status: r.status });
+}
+
+export async function ma30wResponse(symbol: string, label: string) {
+  return sourceResponse(await getMa30w(symbol, label));
 }

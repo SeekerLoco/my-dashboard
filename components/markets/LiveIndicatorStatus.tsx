@@ -13,20 +13,13 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { weightedScore } from '@/lib/marketIndicators';
 
 // The two indicator groups on the Markets page; each live card belongs to exactly one.
 export type IndicatorGroup = 'trend' | 'capitulation';
 
 // The three statuses used for scoring and counts.
 export type IndicatorStatus = 'Bullish' | 'Neutral' | 'Bearish';
-
-// Status points: how many points (out of 100) a live card's status contributes to the health score.
-// Not to be confused with a card's weight, which is how much that card counts (set per card).
-const STATUS_POINTS: Record<IndicatorStatus, number> = {
-  Bullish: 100,
-  Neutral: 50,
-  Bearish: 0,
-};
 
 // What one live card reports to the summary
 export type LiveReport = {
@@ -135,17 +128,10 @@ export function useLiveSummary(group: IndicatorGroup): LiveSummary {
       }));
     const count = (s: IndicatorStatus) =>
       results.filter((r) => r.status === s).length;
-    // Weighted health score = Σ(card weight × status points) / Σ(card weight)
-    const totalWeight = results.reduce((sum, r) => sum + r.cardWeight, 0);
-    const score =
-      results.length === 0 || totalWeight <= 0
-        ? null
-        : Math.round(
-            results.reduce(
-              (sum, r) => sum + r.cardWeight * STATUS_POINTS[r.status],
-              0,
-            ) / totalWeight,
-          );
+    // Weighted group score (STATUS_POINTS in lib/marketIndicators.ts)
+    const score = weightedScore(
+      results.map((r) => ({ status: r.status, weight: r.cardWeight })),
+    );
     return {
       bullish: count('Bullish'),
       neutral: count('Neutral'),

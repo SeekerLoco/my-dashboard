@@ -7,13 +7,13 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
+import { ma30wStatus } from '@/lib/marketIndicators';
 import {
   useReportLiveStatus,
   type IndicatorGroup,
 } from '@/components/markets/LiveIndicatorStatus';
 
 type Slope = 'Rising' | 'Falling' | 'Flat';
-type Status = 'Bullish' | 'Neutral' | 'Bearish';
 
 type Sp30w = {
   price: number;
@@ -29,26 +29,7 @@ type Sp30w = {
 
 const MT = 'America/Denver';
 
-// Status rule (Johnny may want to change this):
-//   Normal (e.g. S&P 500):
-//     Bullish = price above the 30-week MA AND the MA is Rising
-//     Bearish = price below the 30-week MA AND the MA is Falling
-//   Inverse (e.g. SKOR, a credit/bond ETF: strength there signals risk-off):
-//     Bullish = price below the 30-week MA AND the MA is Falling
-//     Bearish = price above the 30-week MA AND the MA is Rising
-//   Either way: Neutral = anything mixed
-function statusFor(d: Sp30w, inverse: boolean): Status {
-  const aboveRising = d.price > d.sma30 && d.slope === 'Rising';
-  const belowFalling = d.price < d.sma30 && d.slope === 'Falling';
-  if (inverse) {
-    if (belowFalling) return 'Bullish';
-    if (aboveRising) return 'Bearish';
-  } else {
-    if (aboveRising) return 'Bullish';
-    if (belowFalling) return 'Bearish';
-  }
-  return 'Neutral';
-}
+// Status rule: ma30wStatus in lib/marketIndicators.ts (shared with the home card summary)
 
 function mtDateKey(d: Date) {
   return new Intl.DateTimeFormat('en-CA', {
@@ -169,7 +150,7 @@ export default function Ma30wCard({
     };
   }, [apiPath, STORAGE_KEY, title]);
 
-  const status = data ? statusFor(data, inverse) : null;
+  const status = data ? ma30wStatus(data, inverse) : null;
   // Report to the summary only when freshly loaded; loading, errors, and dimmed last-good data report null (skipped)
   const reported = !loading && !failed && !stale && data ? status : null;
   const detail = data

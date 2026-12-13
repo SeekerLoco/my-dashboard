@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
 import { INACTIVE_BAR, STATUS_COLORS } from '@/components/markets/statusColors';
+import { fearGreedStatus } from '@/lib/marketIndicators';
 import {
   useReportLiveStatus,
   type IndicatorGroup,
@@ -31,17 +32,6 @@ const MT = 'America/Denver';
 //   Bullish: score < 25 (Extreme Fear)
 //   Neutral: 25 <= score <= 75
 //   Bearish: score > 75 (Extreme Greed)
-const FEAR_GREED_STATUS_LEVELS = {
-  bullishBelow: 25,
-  bearishAbove: 75,
-};
-
-function statusFor(value: number): Status {
-  if (value < FEAR_GREED_STATUS_LEVELS.bullishBelow) return 'Bullish';
-  if (value > FEAR_GREED_STATUS_LEVELS.bearishAbove) return 'Bearish';
-  return 'Neutral';
-}
-
 const VALUE_CLS: Record<Status, string> = {
   Bullish: 'text-green-400',
   Neutral: 'text-slate-200',
@@ -155,7 +145,7 @@ export default function FearGreedCard({
   // CNN's displayed score is rounded to a whole number; status uses the same rounded score so the
   // pill always matches the number shown
   const shown = data ? Math.round(data.score) : null;
-  const status = shown == null ? null : statusFor(shown);
+  const status = shown == null ? null : fearGreedStatus(shown);
   const rating = data ? titleCase(data.rating) : '';
   // Report to the summary only when freshly loaded; loading, errors, and dimmed last-good data report null (skipped)
   const reported = !loading && !failed && !stale && data ? status : null;
