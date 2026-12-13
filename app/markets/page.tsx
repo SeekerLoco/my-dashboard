@@ -1,5 +1,5 @@
 // Markets page: "market health". A pinned page header and two group summary cards (Trend and
-// Reversal potential) sit above the indicator cards, which scroll on their own. Each indicator
+// Capitulation) sit above the indicator cards, which scroll on their own. Each indicator
 // belongs to exactly one group, and each summary counts only its own group's live cards.
 // Supabase is not used.
 import PageHeader from '@/components/PageHeader';
@@ -75,7 +75,7 @@ const TREND_EXAMPLES: Indicator[] = [
   },
 ];
 
-const REVERSAL_EXAMPLES: Indicator[] = [
+const CAPITULATION_EXAMPLES: Indicator[] = [
   {
     title: 'CNN Fear & Greed Index',
     icon: '😨',
@@ -139,7 +139,7 @@ export default function MarketsPage() {
         {/* Group summary cards: pinned together at the top, side by side (stacked on mobile) */}
         <div className="shrink-0 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <SummaryCard group="trend" title="Trend" icon="📈" />
-          <SummaryCard group="reversal" title="Reversal potential" icon="↩️" />
+          <SummaryCard group="capitulation" title="Capitulation" icon="↩️" />
         </div>
 
         {/* Indicator cards: this is the only part that scrolls */}
@@ -162,15 +162,15 @@ export default function MarketsPage() {
           </div>
 
           <GroupHeading
-            title="Reversal potential"
+            title="Capitulation"
             description="Whether the market is stretched enough to snap back."
           />
           <div className={`${GRID} pb-2`}>
             {/* Live cards in their previous relative order: VIX, MMFI, RSI */}
-            <VixCard weight={1} group="reversal" />
-            <BreadthCard weight={2} group="reversal" />
-            <RsiCard weight={1} group="reversal" />
-            {REVERSAL_EXAMPLES.map((ind) => (
+            <VixCard weight={1} group="capitulation" />
+            <BreadthCard weight={2} group="capitulation" />
+            <RsiCard weight={1} group="capitulation" />
+            {CAPITULATION_EXAMPLES.map((ind) => (
               <ExampleCard key={ind.title} ind={ind} />
             ))}
           </div>

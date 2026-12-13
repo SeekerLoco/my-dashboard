@@ -1,4 +1,4 @@
-// One group summary card on the Markets page ("Trend" or "Reversal potential"). It counts only the
+// One group summary card on the Markets page ("Trend" or "Capitulation"). It counts only the
 // live indicator cards in its own group. Its top bar follows the headline band's color (gray while
 // waiting on live indicators); the icon tile keeps the page's green accent.
 'use client';

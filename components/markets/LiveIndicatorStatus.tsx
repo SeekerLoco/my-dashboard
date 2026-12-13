@@ -1,5 +1,5 @@
 // Lets live indicator cards on the Markets page report up to their group's summary card (Trend or
-// Reversal potential).
+// Capitulation).
 // Each live card calls useReportLiveStatus(id, group, status, cardWeight, detail), passing status null while
 // it is loading or in an error state (including showing dimmed last-good data). Example cards never report.
 'use client';
@@ -15,7 +15,7 @@ import {
 } from 'react';
 
 // The two indicator groups on the Markets page; each live card belongs to exactly one.
-export type IndicatorGroup = 'trend' | 'reversal';
+export type IndicatorGroup = 'trend' | 'capitulation';
 
 // The three statuses used for scoring and counts.
 export type IndicatorStatus = 'Bullish' | 'Neutral' | 'Bearish';

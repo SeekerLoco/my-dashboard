@@ -10,7 +10,7 @@ import type {
 // Word placed before "live indicator(s)" so the tally reads per group, e.g. "Of 2 live trend indicators"
 const GROUP_WORD: Record<IndicatorGroup, string> = {
   trend: 'trend',
-  reversal: 'reversal',
+  capitulation: 'capitulation',
 };
 
 const ORDER: IndicatorStatus[] = ['Bearish', 'Neutral', 'Bullish'];

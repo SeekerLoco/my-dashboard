@@ -98,7 +98,7 @@ function isSp30w(x: unknown): x is Sp30w {
 
 export type Ma30wCardProps = {
   weight?: number;
-  // Which summary group this card counts toward (Trend or Reversal potential)
+  // Which summary group this card counts toward (Trend or Capitulation)
   group: IndicatorGroup;
   // Unique id this card reports its status under for its group's summary
   id: string;
