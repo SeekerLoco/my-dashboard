@@ -1,7 +1,7 @@
 // Transactions page: edit and delete checkbook transactions within a date window.
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/lib/supabase';
 import PageHeader from '@/components/PageHeader';
 import { getLocalDateString } from '@/lib/dates';
@@ -26,6 +26,8 @@ export default function TransactionsPage() {
   const [editingAmountId, setEditingAmountId] = useState<string | null>(null);
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+  // Category filter: empty array means all categories
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   // Default the date window to one week before and after today
   useEffect(() => {
@@ -73,6 +75,28 @@ export default function TransactionsPage() {
     loadTransactions();
   }, [startDate, endDate]);
 
+  // Categories available to filter by: those present in the current date window,
+  // plus any selected ones that are no longer in the window (so they can be unticked)
+  const filterCategories = useMemo(() => {
+    const names = new Set<string>();
+    for (const tx of transactions) {
+      if (tx.Category) names.add(tx.Category);
+    }
+    for (const c of selectedCategories) names.add(c);
+    return Array.from(names).sort((a, b) => a.localeCompare(b));
+  }, [transactions, selectedCategories]);
+
+  const visibleTransactions =
+    selectedCategories.length === 0
+      ? transactions
+      : transactions.filter((tx) => selectedCategories.includes(tx.Category));
+
+  function toggleCategory(name: string) {
+    setSelectedCategories((prev) =>
+      prev.includes(name) ? prev.filter((c) => c !== name) : [...prev, name],
+    );
+  }
+
   // Writes one field change to Supabase table Checkbook_Transactions
   async function updateTransaction(id: string, updates: Partial<Transaction>) {
     await supabase.from('Checkbook_Transactions').update(updates).eq('id', id);
@@ -105,16 +129,54 @@ export default function TransactionsPage() {
           onEndChange={setEndDate}
         />
 
+        {/* Category filter: tick one or more categories, or none for all */}
+        <div className="flex flex-wrap items-center gap-2 -mt-3 mb-6 text-sm">
+          <span className="mr-1">Category</span>
+          <button
+            type="button"
+            onClick={() => setSelectedCategories([])}
+            className={`rounded-full border px-3 py-1 ${
+              selectedCategories.length === 0
+                ? 'bg-teal-500/20 border-teal-400/60 text-teal-200'
+                : 'bg-white/5 border-white/10 hover:bg-white/10'
+            }`}
+          >
+            All categories
+          </button>
+          {filterCategories.map((c) => {
+            const active = selectedCategories.includes(c);
+            return (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={active}
+                onClick={() => toggleCategory(c)}
+                className={`rounded-full border px-3 py-1 ${
+                  active
+                    ? 'bg-teal-500/20 border-teal-400/60 text-teal-200'
+                    : 'bg-white/5 border-white/10 hover:bg-white/10'
+                }`}
+              >
+                {c}
+              </button>
+            );
+          })}
+        </div>
+
         {/* List */}
         {/* Only show Loading when there's nothing to show yet, so a reload after an edit
             keeps the list on screen and the page doesn't jump back to the top */}
         {loading && transactions.length === 0 ? (
           <div>Loading...</div>
-        ) : transactions.length === 0 ? (
-          <div className="opacity-70">No transactions in this window.</div>
+        ) : visibleTransactions.length === 0 ? (
+          <div className="opacity-70">
+            {transactions.length === 0
+              ? 'No transactions in this window.'
+              : 'No transactions in the selected categories.'}
+          </div>
         ) : (
           <div className="space-y-2">
-            {transactions.map((tx) => (
+            {visibleTransactions.map((tx) => (
               <div
                 key={tx.id}
                 className="flex flex-wrap items-center gap-3 p-3 bg-white/[0.04] rounded-xl border border-white/10"
