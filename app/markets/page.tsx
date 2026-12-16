@@ -107,9 +107,11 @@ const GRID =
 
 export default function MarketsPage() {
   return (
-    // Viewport-height column: the page itself never scrolls; only the indicator cards do
+    // Wide, tall screens: viewport-height column where the page itself never scrolls and only
+    // the indicator cards do. Phones and short screens (e.g. landscape phones): the stacked
+    // summary cards fill the screen, so the whole page scrolls normally instead.
     <LiveIndicatorStatusProvider>
-      <main className="h-dvh overflow-hidden flex flex-col text-white p-4 sm:p-6">
+      <main className="flex flex-col text-white p-4 sm:p-6 md:[@media(min-height:600px)]:h-dvh md:[@media(min-height:600px)]:overflow-hidden">
         <div className="shrink-0">
           <PageHeader title="Markets" icon="📈" accent="green" />
         </div>
@@ -123,7 +125,7 @@ export default function MarketsPage() {
         {/* Indicator cards: this is the only part that scrolls */}
         <section
           aria-label="Market indicators"
-          className="flex-1 min-h-0 overflow-y-auto pr-1"
+          className="md:[@media(min-height:600px)]:flex-1 md:[@media(min-height:600px)]:min-h-0 md:[@media(min-height:600px)]:overflow-y-auto md:[@media(min-height:600px)]:pr-1"
         >
           {/* Card weights and groups come from lib/marketIndicators.ts (edit there). Each card
               belongs to exactly one group. */}
