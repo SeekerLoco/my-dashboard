@@ -1,33 +1,56 @@
-// Journal card: link to John's BuJo-GTD Journal (Google Doc). Space below is reserved for key bullets Piper may supply later.
+// Journal card: links to the /journal sub-page with live Today & Waiting For counts when Supabase tables are ready.
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Card from '@/components/Card';
 import CardTitle from '@/components/CardTitle';
-
-const JOURNAL_URL =
-  'https://docs.google.com/document/d/1V-KsrpFo3CYb13AnsEtERVO7SssOq0_CXrG7exMAzR8/edit?usp=sharing';
+import { loadJournalCardSummary } from '@/lib/journal';
 
 export default function JournalCard() {
+  const [summary, setSummary] = useState<{
+    ready: boolean;
+    todayOpen: number | null;
+    waitingOpen: number | null;
+  }>({ ready: false, todayOpen: null, waitingOpen: null });
+
+  useEffect(() => {
+    loadJournalCardSummary()
+      .then(setSummary)
+      .catch(() => {});
+  }, []);
+
   return (
     <Card accent="blue">
       <CardTitle icon="📓" accent="blue">
-        <a
-          href={JOURNAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold hover:underline"
-        >
+        <Link href="/journal" className="font-semibold hover:underline">
           Journal
-        </a>
+        </Link>
       </CardTitle>
-      <a
-        href={JOURNAL_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-block text-sm text-sky-300 hover:underline"
+      <div className="mt-3 flex gap-6 text-sm">
+        <div>
+          <div className="text-xs text-slate-400">Today open</div>
+          <div className="text-lg font-bold">
+            {summary.ready && summary.todayOpen !== null
+              ? summary.todayOpen
+              : '—'}
+          </div>
+        </div>
+        <div>
+          <div className="text-xs text-slate-400">Waiting For</div>
+          <div className="text-lg font-bold">
+            {summary.ready && summary.waitingOpen !== null
+              ? summary.waitingOpen
+              : '—'}
+          </div>
+        </div>
+      </div>
+      <Link
+        href="/journal"
+        className="mt-2 inline-block text-sm text-sky-300 hover:underline"
       >
-        Open BuJo-GTD Journal ↗
-      </a>
-      {/* Reserved: key bullets from Piper will go here */}
-      <div className="min-h-16" />
+        Open Journal →
+      </Link>
     </Card>
   );
 }
