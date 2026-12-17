@@ -46,7 +46,7 @@ export const MARKET_INDICATORS: Record<IndicatorId, IndicatorConfig> = {
   rsi14: {
     id: 'rsi14',
     group: 'capitulation',
-    weight: 1,
+    weight: 2,
     route: '/api/markets/rsi',
   },
   feargreed: {
