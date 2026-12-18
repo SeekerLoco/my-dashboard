@@ -224,6 +224,9 @@ export function AddTaskForm({
   const [context, setContext] = useState('');
   const [due, setDue] = useState('');
   const [projectId, setProjectId] = useState('');
+  const availableProjects = projects.filter(
+    (p) => p.status !== 'completed' && p.status !== 'archived',
+  );
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -292,7 +295,7 @@ export function AddTaskForm({
         onChange={(e) => setProjectId(e.target.value)}
       >
         <option value="">No project</option>
-        {projects.map((p) => (
+        {availableProjects.map((p) => (
           <option key={p.id} value={p.id}>
             {p.name}
           </option>
