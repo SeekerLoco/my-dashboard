@@ -36,6 +36,9 @@ export default function Home() {
         {/* Weather card */}
         <WeatherCard />
 
+        {/* Journal card */}
+        <JournalCard />
+
         {/* Stocks card */}
         <MarketsCard />
 
@@ -56,9 +59,6 @@ export default function Home() {
 
         {/* Daily Telegraph card */}
         <TelegraphCard />
-
-        {/* Journal card */}
-        <JournalCard />
 
         {/* Time & Leave card */}
         <TimeLeaveCard />
