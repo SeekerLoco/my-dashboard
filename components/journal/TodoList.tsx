@@ -39,10 +39,26 @@ export function TaskRow({
   actions: JournalActions;
 }) {
   const [editingDue, setEditingDue] = useState(false);
+  const [editingTitle, setEditingTitle] = useState(false);
+  const [draftTitle, setDraftTitle] = useState(task.title);
   const today = getLocalDateString();
   const overdue =
     task.status === 'open' && task.due_date && task.due_date < today;
   const done = task.status === 'done';
+
+  function startEditTitle() {
+    setDraftTitle(task.title);
+    setEditingTitle(true);
+  }
+
+  function saveTitle() {
+    const trimmed = draftTitle.trim();
+    setEditingTitle(false);
+    if (trimmed && trimmed !== task.title) {
+      actions.updateTask(task.id, { title: trimmed });
+    }
+  }
+
   return (
     <li className="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/5 px-3 py-2">
       <input
@@ -55,10 +71,42 @@ export function TaskRow({
         aria-label={done ? 'Mark open' : 'Mark done'}
       />
       <div className="min-w-0 flex-1">
-        <div className={`text-sm ${done ? 'line-through text-slate-500' : ''}`}>
-          {task.scope === 'work' && <span className="mr-1">💼</span>}
-          {task.title}
-        </div>
+        {editingTitle ? (
+          <div className="flex items-center gap-1.5">
+            {task.scope === 'work' && <span>💼</span>}
+            <input
+              type="text"
+              autoFocus
+              value={draftTitle}
+              onChange={(e) => setDraftTitle(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  saveTitle();
+                } else if (e.key === 'Escape') {
+                  setEditingTitle(false);
+                  setDraftTitle(task.title);
+                }
+              }}
+              onBlur={saveTitle}
+              className="min-w-0 flex-1 bg-slate-900/90 border border-sky-400/40 rounded px-2 py-0.5 text-sm text-slate-100 focus:outline-none focus:border-sky-400"
+              aria-label="Edit task title"
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={startEditTitle}
+            className={`group text-left text-sm cursor-pointer hover:text-sky-200 ${done ? 'line-through text-slate-500' : ''}`}
+            title="Click to edit task"
+          >
+            {task.scope === 'work' && <span className="mr-1">💼</span>}
+            <span>{task.title}</span>
+            <span className="ml-1.5 text-[11px] text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
+              ✎
+            </span>
+          </button>
+        )}
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
           {task.context && (
             <span className="rounded-full bg-sky-500/10 border border-sky-400/20 px-2 py-0.5 text-sky-300">
