@@ -1,4 +1,4 @@
-// Projects tab: summary table (Project | Status | Next Action) + expanded detail panel with Next Actions, Logs/Ledger, and Waiting For.
+// Projects tab: summary table (Project | Status | Next Action) + expanded detail panel with Next Actions, Logs, and Waiting For.
 'use client';
 
 import { useMemo, useState } from 'react';
@@ -6,6 +6,7 @@ import { getLocalDateString } from '@/lib/dates';
 import {
   PROJECT_STATUSES,
   type JournalProject,
+  type JournalProjectLog,
   type ProjectArea,
   type ProjectStatus,
   formatShortDate,
@@ -24,8 +25,19 @@ import {
 } from '@/components/journal/ui';
 
 function fmtMoney(v: number | null) {
-  if (v === null || Number.isNaN(v)) return '—';
-  return `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+  if (v === null || Number.isNaN(v)) return null;
+  return `${Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+}
+
+function formatLogText(l: JournalProjectLog) {
+  if (l.entry_type !== 'ledger') return l.note || '—';
+  const parts: string[] = [];
+  const sent = fmtMoney(l.amount_sent);
+  const rem = fmtMoney(l.amount_remaining);
+  if (sent) parts.push(`Sent ${sent}`);
+  if (rem) parts.push(`Remaining ${rem}`);
+  if (l.note) parts.push(l.note);
+  return parts.join(' · ') || '—';
 }
 
 const STATUS_ORDER: Record<ProjectStatus, number> = Object.fromEntries(
@@ -78,12 +90,9 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
   const [newOutcome, setNewOutcome] = useState('');
   const [newNext, setNewNext] = useState('');
 
-  // Add log / ledger form
-  const [logType, setLogType] = useState<'note' | 'ledger'>('note');
+  // Add log form
   const [logDate, setLogDate] = useState(getLocalDateString());
   const [logNote, setLogNote] = useState('');
-  const [sent, setSent] = useState('');
-  const [remaining, setRemaining] = useState('');
 
   // Edit detail draft
   const selected: JournalProject | undefined =
@@ -138,20 +147,16 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
 
   async function submitLog(e: React.FormEvent) {
     e.preventDefault();
-    if (!selected) return;
-    if (logType === 'note' && !logNote.trim()) return;
+    if (!selected || !logNote.trim()) return;
     await actions.addProjectLog({
       project_id: selected.id,
-      entry_type: logType,
+      entry_type: 'note',
       log_date: logDate,
-      note: logNote.trim() || null,
-      amount_sent: logType === 'ledger' && sent !== '' ? Number(sent) : null,
-      amount_remaining:
-        logType === 'ledger' && remaining !== '' ? Number(remaining) : null,
+      note: logNote.trim(),
+      amount_sent: null,
+      amount_remaining: null,
     });
     setLogNote('');
-    setSent('');
-    setRemaining('');
   }
 
   const projectTasks = selected
@@ -162,8 +167,6 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
   const projectLogs = selected
     ? data.projectLogs.filter((l) => l.project_id === selected.id)
     : [];
-  const ledgerRows = projectLogs.filter((l) => l.entry_type === 'ledger');
-  const noteRows = projectLogs.filter((l) => l.entry_type === 'note');
   const relatedWaiting = selected
     ? data.waitingFor.filter(
         (w) =>
@@ -413,63 +416,21 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
 
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wide text-emerald-300 mb-2">
-                Logs / Ledger
+                Logs
               </h3>
-              {ledgerRows.length > 0 && (
-                <div className="overflow-x-auto mb-3">
-                  <table className="w-full text-left text-xs border-collapse">
-                    <thead>
-                      <tr className="border-b border-white/10 text-slate-400">
-                        <th className="py-1.5 pr-3">Date</th>
-                        <th className="py-1.5 pr-3">Sent</th>
-                        <th className="py-1.5 pr-3">Remaining</th>
-                        <th className="py-1.5">Note</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/5">
-                      {ledgerRows.map((l) => (
-                        <tr key={l.id}>
-                          <td className="py-1.5 pr-3 text-slate-300">
-                            {formatShortDate(l.log_date)}
-                          </td>
-                          <td className="py-1.5 pr-3 text-emerald-300">
-                            {fmtMoney(l.amount_sent)}
-                          </td>
-                          <td className="py-1.5 pr-3 font-medium">
-                            {fmtMoney(l.amount_remaining)}
-                          </td>
-                          <td className="py-1.5 text-slate-400">
-                            {l.note || '—'}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {noteRows.length > 0 && (
+              {projectLogs.length > 0 && (
                 <ul className="grid gap-1.5 text-xs mb-3">
-                  {noteRows.map((l) => (
+                  {projectLogs.map((l) => (
                     <li key={l.id} className="flex gap-2">
                       <span className="shrink-0 text-slate-400">
                         {formatShortDate(l.log_date)}
                       </span>
-                      <span>{l.note}</span>
+                      <span>{formatLogText(l)}</span>
                     </li>
                   ))}
                 </ul>
               )}
-              <form onSubmit={submitLog} className="grid gap-2 sm:grid-cols-6">
-                <select
-                  className={SELECT}
-                  value={logType}
-                  onChange={(e) =>
-                    setLogType(e.target.value as 'note' | 'ledger')
-                  }
-                >
-                  <option value="note">Log note</option>
-                  <option value="ledger">Ledger row</option>
-                </select>
+              <form onSubmit={submitLog} className="grid gap-2 sm:grid-cols-5">
                 <input
                   type="date"
                   className={SELECT}
@@ -477,28 +438,8 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
                   onChange={(e) => setLogDate(e.target.value)}
                   aria-label="Entry date"
                 />
-                {logType === 'ledger' && (
-                  <>
-                    <input
-                      type="number"
-                      step="0.01"
-                      className={INPUT}
-                      placeholder="Sent $"
-                      value={sent}
-                      onChange={(e) => setSent(e.target.value)}
-                    />
-                    <input
-                      type="number"
-                      step="0.01"
-                      className={INPUT}
-                      placeholder="Remaining $"
-                      value={remaining}
-                      onChange={(e) => setRemaining(e.target.value)}
-                    />
-                  </>
-                )}
                 <input
-                  className={`${INPUT} ${logType === 'ledger' ? 'sm:col-span-2' : 'sm:col-span-3'}`}
+                  className={`${INPUT} sm:col-span-3`}
                   placeholder="Note…"
                   value={logNote}
                   onChange={(e) => setLogNote(e.target.value)}
