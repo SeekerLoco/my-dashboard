@@ -11,6 +11,7 @@ import HealthCard from '@/components/cards/HealthCard';
 import SoccerCard from '@/components/cards/SoccerCard';
 import TelegraphCard from '@/components/cards/TelegraphCard';
 import JournalCard from '@/components/cards/JournalCard';
+import TimeLeaveCard from '@/components/cards/TimeLeaveCard';
 import TastytradeCard from '@/components/cards/TastytradeCard';
 import LogoutButton from '@/components/LogoutButton';
 
@@ -58,6 +59,9 @@ export default function Home() {
 
         {/* Journal card */}
         <JournalCard />
+
+        {/* Time & Leave card */}
+        <TimeLeaveCard />
 
         {/* tastytrade card */}
         <TastytradeCard />
