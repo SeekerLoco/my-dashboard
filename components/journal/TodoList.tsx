@@ -204,6 +204,8 @@ export function AddTaskForm({
   );
 }
 
+type TodoView = TaskBucket | 'completed';
+
 export default function TodoList({
   tasks,
   projects,
@@ -213,21 +215,27 @@ export default function TodoList({
   projects: JournalProject[];
   actions: JournalActions;
 }) {
-  const [bucket, setBucket] = useState<TaskBucket>('today');
+  const [bucket, setBucket] = useState<TodoView>('today');
   const [scope, setScope] = useState<'all' | TaskScope>('all');
   const [context, setContext] = useState('all');
   const [showAdd, setShowAdd] = useState(false);
 
   const open = tasks.filter((t) => t.status === 'open');
+  const completed = tasks.filter((t) => t.status === 'done');
   const counts = Object.fromEntries(
     BUCKETS.map((b) => [b.id, open.filter((t) => t.bucket === b.id).length]),
   ) as Record<TaskBucket, number>;
 
-  const visible = open
-    .filter((t) => t.bucket === bucket)
+  const visible = (
+    bucket === 'completed' ? completed : open.filter((t) => t.bucket === bucket)
+  )
     .filter((t) => scope === 'all' || t.scope === scope)
     .filter((t) => context === 'all' || t.context === context)
-    .sort((a, b) => (a.due_date ?? '9999').localeCompare(b.due_date ?? '9999'));
+    .sort((a, b) =>
+      bucket === 'completed'
+        ? (b.completed_at ?? '').localeCompare(a.completed_at ?? '')
+        : (a.due_date ?? '9999').localeCompare(b.due_date ?? '9999'),
+    );
 
   const projectById = new Map(projects.map((p) => [p.id, p]));
 
@@ -256,6 +264,12 @@ export default function TodoList({
             {b.label} ({counts[b.id]})
           </FilterPill>
         ))}
+        <FilterPill
+          active={bucket === 'completed'}
+          onClick={() => setBucket('completed')}
+        >
+          Completed ({completed.length})
+        </FilterPill>
         <span className="mx-1 w-px bg-white/10" />
         <FilterPill active={scope === 'all'} onClick={() => setScope('all')}>
           All
@@ -292,7 +306,7 @@ export default function TodoList({
           <AddTaskForm
             projects={projects}
             actions={actions}
-            defaultBucket={bucket}
+            defaultBucket={bucket === 'completed' ? 'today' : bucket}
           />
         </div>
       )}
