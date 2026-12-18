@@ -38,6 +38,7 @@ export function TaskRow({
   project?: JournalProject;
   actions: JournalActions;
 }) {
+  const [editingDue, setEditingDue] = useState(false);
   const today = getLocalDateString();
   const overdue =
     task.status === 'open' && task.due_date && task.due_date < today;
@@ -64,10 +65,62 @@ export function TaskRow({
               {task.context}
             </span>
           )}
-          {task.due_date && (
-            <span className={overdue ? 'text-amber-300' : ''}>
-              Due {formatShortDate(task.due_date)}
+          {done ? (
+            task.due_date && <span>Due {formatShortDate(task.due_date)}</span>
+          ) : editingDue ? (
+            <span className="inline-flex items-center gap-1">
+              <input
+                type="date"
+                autoFocus
+                value={task.due_date ?? ''}
+                onChange={(e) => {
+                  actions.updateTask(task.id, {
+                    due_date: e.target.value || null,
+                  });
+                  setEditingDue(false);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape' || e.key === 'Enter') {
+                    setEditingDue(false);
+                  }
+                }}
+                onBlur={() => setEditingDue(false)}
+                className="bg-slate-900/90 border border-sky-400/40 rounded px-1.5 py-0.5 text-[11px] text-slate-100"
+                aria-label="Edit due date"
+              />
+              {task.due_date && (
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    actions.updateTask(task.id, { due_date: null });
+                    setEditingDue(false);
+                  }}
+                  className="rounded px-1 py-0.5 text-[11px] text-slate-400 hover:bg-white/10 hover:text-slate-100"
+                  title="Clear due date"
+                  aria-label="Clear due date"
+                >
+                  ×
+                </button>
+              )}
             </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setEditingDue(true)}
+              className={`cursor-pointer underline decoration-dotted underline-offset-2 hover:text-sky-300 ${
+                task.due_date
+                  ? overdue
+                    ? 'text-amber-300'
+                    : ''
+                  : 'text-slate-500 no-underline hover:underline'
+              }`}
+              title={task.due_date ? 'Change due date' : 'Set due date'}
+            >
+              {task.due_date
+                ? `Due ${formatShortDate(task.due_date)}`
+                : '+ Due date'}
+            </button>
           )}
           {project && <span>· {project.name}</span>}
         </div>
@@ -94,10 +147,10 @@ export function TaskRow({
             <button
               type="button"
               className={BTN_SUBTLE}
-              title="Defer to next workday (Fri → Mon)"
+              title="Move to Up Next and set due date to next workday (Fri → Mon)"
               onClick={() => actions.deferTask(task)}
             >
-              ⏭ {getNextWorkdayDeferDate().label}
+              Defer → {getNextWorkdayDeferDate().label}
             </button>
           )}
         </div>
