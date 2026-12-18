@@ -1,7 +1,7 @@
 // Projects tab: summary table (Project | Status | Next Action) + expanded detail panel with Next Actions, Logs/Ledger, and Waiting For.
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { getLocalDateString } from '@/lib/dates';
 import {
   PROJECT_STATUSES,
@@ -15,6 +15,7 @@ import { TaskRow } from '@/components/journal/TodoList';
 import {
   BTN_PRIMARY,
   BTN_SUBTLE,
+  FilterPill,
   INPUT,
   PanelBox,
   ProjectStatusBadge,
@@ -27,12 +28,48 @@ function fmtMoney(v: number | null) {
   return `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
+const STATUS_ORDER: Record<ProjectStatus, number> = Object.fromEntries(
+  PROJECT_STATUSES.map((s, idx) => [s.value, idx]),
+) as Record<ProjectStatus, number>;
+
 export default function ProjectsTab({ state }: { state: JournalState }) {
   const { data, actions } = state;
-  const [selectedId, setSelectedId] = useState<string>(
-    data.projects[0]?.id ?? '',
+  const [statusFilter, setStatusFilter] = useState<ProjectStatus | 'all'>(
+    'all',
   );
   const [showAdd, setShowAdd] = useState(false);
+
+  const sortedProjects = useMemo(
+    () =>
+      [...data.projects].sort((a, b) => {
+        const diff =
+          (STATUS_ORDER[a.status] ?? 99) - (STATUS_ORDER[b.status] ?? 99);
+        if (diff !== 0) return diff;
+        if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
+        return a.name.localeCompare(b.name);
+      }),
+    [data.projects],
+  );
+
+  const statusCounts = useMemo(() => {
+    const counts: Partial<Record<ProjectStatus, number>> = {};
+    for (const p of sortedProjects) {
+      counts[p.status] = (counts[p.status] ?? 0) + 1;
+    }
+    return counts;
+  }, [sortedProjects]);
+
+  const visibleProjects = useMemo(
+    () =>
+      statusFilter === 'all'
+        ? sortedProjects
+        : sortedProjects.filter((p) => p.status === statusFilter),
+    [sortedProjects, statusFilter],
+  );
+
+  const [selectedId, setSelectedId] = useState<string>(
+    sortedProjects[0]?.id ?? '',
+  );
 
   // Add project form
   const [newName, setNewName] = useState('');
@@ -50,7 +87,7 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
 
   // Edit detail draft
   const selected: JournalProject | undefined =
-    data.projects.find((p) => p.id === selectedId) ?? data.projects[0];
+    visibleProjects.find((p) => p.id === selectedId) ?? visibleProjects[0];
   const [editing, setEditing] = useState(false);
   const [editStatus, setEditStatus] = useState<ProjectStatus>('active');
   const [editOutcome, setEditOutcome] = useState('');
@@ -87,7 +124,12 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
       desired_outcome: newOutcome.trim() || null,
       next_action: newNext.trim() || null,
     });
-    if (saved) setSelectedId(saved.id);
+    if (saved) {
+      if (statusFilter !== 'all' && statusFilter !== saved.status) {
+        setStatusFilter('all');
+      }
+      setSelectedId(saved.id);
+    }
     setNewName('');
     setNewOutcome('');
     setNewNext('');
@@ -196,6 +238,26 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
           </form>
         )}
 
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          <FilterPill
+            active={statusFilter === 'all'}
+            onClick={() => setStatusFilter('all')}
+          >
+            All ({sortedProjects.length})
+          </FilterPill>
+          {PROJECT_STATUSES.filter(
+            (s) => (statusCounts[s.value] ?? 0) > 0 || statusFilter === s.value,
+          ).map((s) => (
+            <FilterPill
+              key={s.value}
+              active={statusFilter === s.value}
+              onClick={() => setStatusFilter(s.value)}
+            >
+              {s.label} ({statusCounts[s.value] ?? 0})
+            </FilterPill>
+          ))}
+        </div>
+
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
@@ -206,7 +268,7 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {data.projects.map((p) => {
+              {visibleProjects.map((p) => {
                 const active = selected?.id === p.id;
                 return (
                   <tr
@@ -229,6 +291,16 @@ export default function ProjectsTab({ state }: { state: JournalState }) {
                   </tr>
                 );
               })}
+              {visibleProjects.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={3}
+                    className="py-4 text-center text-xs text-slate-400"
+                  >
+                    No projects with this status.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
