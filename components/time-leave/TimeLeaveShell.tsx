@@ -8,6 +8,7 @@ import {
   formatShortDate,
   loadTimeLeaveData,
   savePayPeriod,
+  setLeaveYearCutoff,
   updateProfile,
   upsertYearOverride,
   type ComputedPayPeriod,
@@ -101,6 +102,15 @@ export default function TimeLeaveShell() {
   async function handleSetYearOverride(year: number, count: 26 | 27 | null) {
     if (!profile) return;
     await upsertYearOverride(profile.id, year, count);
+    await refresh();
+  }
+
+  async function handleSetLeaveYearCutoff(
+    leaveYear: number,
+    payPeriodId: string,
+  ) {
+    if (!profile) return;
+    await setLeaveYearCutoff(profile.id, leaveYear, payPeriodId);
     await refresh();
   }
 
@@ -234,8 +244,10 @@ export default function TimeLeaveShell() {
             {activeTab === 'calendar' && (
               <Calendar27Panel
                 profile={profile}
+                periods={periods}
                 summaries={yearSummaries}
                 onSetOverride={handleSetYearOverride}
+                onSetLeaveYearCutoff={handleSetLeaveYearCutoff}
               />
             )}
           </>

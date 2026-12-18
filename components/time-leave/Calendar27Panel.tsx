@@ -1,24 +1,33 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   formatShortDate,
+  type ComputedPayPeriod,
   type TaProfile,
   type YearCalendarSummary,
 } from '@/lib/timeLeave';
 
 interface Calendar27PanelProps {
   profile: TaProfile;
+  periods: ComputedPayPeriod[];
   summaries: YearCalendarSummary[];
   onSetOverride: (year: number, count: 26 | 27 | null) => Promise<void>;
+  onSetLeaveYearCutoff: (
+    leaveYear: number,
+    payPeriodId: string,
+  ) => Promise<void>;
 }
 
 export default function Calendar27Panel({
   profile,
+  periods,
   summaries,
   onSetOverride,
+  onSetLeaveYearCutoff,
 }: Calendar27PanelProps) {
   const [savingYear, setSavingYear] = useState<number | null>(null);
+  const [savingCutoffYear, setSavingCutoffYear] = useState<number | null>(null);
 
   const ibc27Years = summaries
     .filter((s) => s.effectivePayPeriodCount === 27)
@@ -26,6 +35,21 @@ export default function Calendar27Panel({
   const opm27Years = summaries
     .filter((s) => s.opmLeaveYearCount === 27)
     .map((s) => s.year);
+
+  // Last 3 pay periods of each leave year as selectable cutoff candidates
+  const cutoffOptionsByYear = useMemo(() => {
+    const byLy = new Map<number, ComputedPayPeriod[]>();
+    for (const p of periods) {
+      const list = byLy.get(p.leave_year) ?? [];
+      list.push(p);
+      byLy.set(p.leave_year, list);
+    }
+    const opts = new Map<number, ComputedPayPeriod[]>();
+    for (const [ly, list] of byLy.entries()) {
+      opts.set(ly, list.slice(-3));
+    }
+    return opts;
+  }, [periods]);
 
   async function handleChange(year: number, val: string) {
     setSavingYear(year);
@@ -37,11 +61,21 @@ export default function Calendar27Panel({
     }
   }
 
+  async function handleCutoffChange(leaveYear: number, periodId: string) {
+    if (!periodId) return;
+    setSavingCutoffYear(leaveYear);
+    try {
+      await onSetLeaveYearCutoff(leaveYear, periodId);
+    } finally {
+      setSavingCutoffYear(null);
+    }
+  }
+
   return (
     <div className="space-y-5">
       <div className="panel p-5">
         <h2 className="text-base font-semibold text-white">
-          26 vs. 27 Pay Period Calendar (2009–2040)
+          26 vs. 27 Pay Period Calendar &amp; Leave-Year Cutoffs (2009–2040)
         </h2>
         <p className="mt-1 text-sm text-slate-300">
           Biweekly pay periods advance strictly every 14 days (364 days per 26
@@ -87,6 +121,7 @@ export default function Calendar27Panel({
         {summaries.map((s) => {
           const is27Pay = s.effectivePayPeriodCount === 27;
           const is27Leave = s.opmLeaveYearCount === 27;
+          const cutoffCandidates = cutoffOptionsByYear.get(s.year) ?? [];
           return (
             <div
               key={s.year}
@@ -157,24 +192,52 @@ export default function Calendar27Panel({
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-2">
-                <label
-                  htmlFor={`override-${s.year}`}
-                  className="text-[11px] text-slate-400"
-                >
-                  Override:
-                </label>
-                <select
-                  id={`override-${s.year}`}
-                  disabled={savingYear === s.year}
-                  value={s.overrideCount ? String(s.overrideCount) : 'auto'}
-                  onChange={(e) => handleChange(s.year, e.target.value)}
-                  className="rounded-md border border-white/15 bg-slate-900 px-2 py-1 text-xs text-white focus:border-teal-400 focus:outline-none"
-                >
-                  <option value="auto">Auto ({s.ibcPayPeriodCount})</option>
-                  <option value="26">Force 26</option>
-                  <option value="27">Force 27</option>
-                </select>
+              <div className="mt-3 space-y-2 border-t border-white/10 pt-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor={`override-${s.year}`}
+                    className="text-[11px] text-slate-400"
+                  >
+                    PP Count:
+                  </label>
+                  <select
+                    id={`override-${s.year}`}
+                    disabled={savingYear === s.year}
+                    value={s.overrideCount ? String(s.overrideCount) : 'auto'}
+                    onChange={(e) => handleChange(s.year, e.target.value)}
+                    className="rounded-md border border-white/15 bg-slate-900 px-2 py-1 text-xs text-white focus:border-teal-400 focus:outline-none"
+                  >
+                    <option value="auto">Auto ({s.ibcPayPeriodCount})</option>
+                    <option value="26">Force 26</option>
+                    <option value="27">Force 27</option>
+                  </select>
+                </div>
+
+                {cutoffCandidates.length > 0 && (
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor={`cutoff-${s.year}`}
+                      className="text-[11px] text-slate-400"
+                    >
+                      LY Cutoff:
+                    </label>
+                    <select
+                      id={`cutoff-${s.year}`}
+                      disabled={savingCutoffYear === s.year}
+                      value={s.leaveYearEndPeriodId ?? ''}
+                      onChange={(e) =>
+                        handleCutoffChange(s.year, e.target.value)
+                      }
+                      className="max-w-[140px] rounded-md border border-white/15 bg-slate-900 px-2 py-1 text-xs text-white focus:border-teal-400 focus:outline-none"
+                    >
+                      {cutoffCandidates.map((cp) => (
+                        <option key={cp.id} value={cp.id}>
+                          PP #{cp.pp_number} ({formatShortDate(cp.end_date)})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
             </div>
           );

@@ -247,6 +247,7 @@ export interface YearCalendarSummary {
   opmLeaveYearCount: number;
   firstPayDate: string | null;
   lastPayDate: string | null;
+  leaveYearEndPeriodId: string | null;
   leaveYearEndDate: string | null;
   scheduleByDate: string | null;
 }
@@ -507,6 +508,7 @@ export function computeYearCalendarSummaries(
   const byPayYear = new Map<number, ComputedPayPeriod[]>();
   const byLeaveYear = new Map<number, number>();
   const lyEndDateByYear = new Map<number, string>();
+  const lyEndIdByYear = new Map<number, string>();
   const schedDateByYear = new Map<number, string>();
   const years = new Set<number>();
 
@@ -518,6 +520,7 @@ export function computeYearCalendarSummaries(
     byLeaveYear.set(p.leave_year, (byLeaveYear.get(p.leave_year) ?? 0) + 1);
     if (p.is_leave_year_end) {
       lyEndDateByYear.set(p.leave_year, p.end_date);
+      lyEndIdByYear.set(p.leave_year, p.id);
     }
     if (p.is_schedule_deadline && p.schedule_deadline_for_ly !== null) {
       schedDateByYear.set(p.schedule_deadline_for_ly, p.end_date);
@@ -539,6 +542,7 @@ export function computeYearCalendarSummaries(
         opmLeaveYearCount: byLeaveYear.get(year) ?? 0,
         firstPayDate: list[0]?.pay_date ?? null,
         lastPayDate: list[list.length - 1]?.pay_date ?? null,
+        leaveYearEndPeriodId: lyEndIdByYear.get(year) ?? null,
         leaveYearEndDate: lyEndDateByYear.get(year) ?? null,
         scheduleByDate: schedDateByYear.get(year) ?? null,
       };
@@ -748,6 +752,29 @@ export async function updateProfile(
     .update({ ...patch, updated_at: new Date().toISOString() })
     .eq('id', id);
   if (error) throw error;
+}
+
+export async function setLeaveYearCutoff(
+  profileId: string,
+  leaveYear: number,
+  payPeriodId: string,
+): Promise<void> {
+  const { error: clearErr } = await supabase
+    .from('ta_pay_periods')
+    .update({ is_leave_year_end: false })
+    .eq('profile_id', profileId)
+    .eq('leave_year', leaveYear)
+    .neq('id', payPeriodId);
+  if (clearErr) throw clearErr;
+
+  const { error: setErr } = await supabase
+    .from('ta_pay_periods')
+    .update({
+      is_leave_year_end: true,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', payPeriodId);
+  if (setErr) throw setErr;
 }
 
 export async function upsertYearOverride(

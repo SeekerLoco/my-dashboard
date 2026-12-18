@@ -37,7 +37,6 @@ interface PayPeriodEditorProps {
       net_pay: number | null;
       notes: string | null;
       is_planned: boolean;
-      is_leave_year_end: boolean;
     },
   ) => Promise<void>;
 }
@@ -80,7 +79,6 @@ export default function PayPeriodEditor({
     period.net_pay === null ? '' : String(period.net_pay),
   );
   const [notes, setNotes] = useState(period.notes ?? '');
-  const [isLyEnd, setIsLyEnd] = useState(period.is_leave_year_end);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -148,7 +146,6 @@ export default function PayPeriodEditor({
         net_pay: netPay.trim() === '' ? null : Number(netPay),
         notes: notes.trim() === '' ? null : notes.trim(),
         is_planned: true,
-        is_leave_year_end: isLyEnd,
       });
       onClose();
     } catch (err) {
@@ -449,21 +446,6 @@ export default function PayPeriodEditor({
               </label>
             )}
           </div>
-
-          <label className="flex items-center gap-2.5 rounded-lg border border-amber-400/25 bg-amber-500/10 p-3 text-xs text-amber-100">
-            <input
-              type="checkbox"
-              checked={isLyEnd}
-              onChange={(e) => setIsLyEnd(e.target.checked)}
-              className="h-4 w-4 rounded border-white/20 accent-amber-400"
-            />
-            <span>
-              <strong>
-                Last PP of Leave Year {period.leave_year} (Use-or-Lose Cutoff)
-              </strong>{' '}
-              — override if your agency uses a different cutoff date
-            </span>
-          </label>
 
           {error && (
             <div className="rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
