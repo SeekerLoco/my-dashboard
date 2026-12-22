@@ -26,7 +26,8 @@ export default function ChartsPage() {
   const [interestLevel, setInterestLevel] = useState<Level>('year');
   const [interestFilter, setInterestFilter] = useState<string | null>(null);
 
-  // Default the date window to 36 months before and after today
+  // Default the date window to 36 months before and after today,
+  // but always include all of 2030 so both yearly charts run through 2030.
   useEffect(() => {
     const today = new Date();
     const start = new Date(today);
@@ -35,7 +36,8 @@ export default function ChartsPage() {
     end.setMonth(today.getMonth() + 36);
 
     setStartDate(getLocalDateString(start));
-    setEndDate(getLocalDateString(end));
+    const rollingEnd = getLocalDateString(end);
+    setEndDate(rollingEnd < '2030-12-31' ? '2030-12-31' : rollingEnd);
   }, []);
 
   useEffect(() => {
