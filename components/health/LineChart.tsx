@@ -1,5 +1,7 @@
 // Simple time-scaled line chart (SVG, no chart library) for the Health page: one or more dated series with a legend.
 // A series can use a second y-axis on the right (axis: 'right'), with its own scale and optional unit label.
+// dots: false hides point markers, 'last' marks only the final point (e.g. a goal at the end of a target path).
+// hollow draws markers as open rings instead of filled dots.
 import { parseLocalDate } from '@/lib/dates';
 import { shortDate } from '@/lib/health';
 
@@ -7,7 +9,8 @@ export type LineSeries = {
   name: string;
   color: string;
   points: { day: string; value: number }[];
-  dots?: boolean;
+  dots?: boolean | 'last';
+  hollow?: boolean;
   dashed?: boolean;
   axis?: 'left' | 'right';
 };
@@ -214,14 +217,16 @@ export default function LineChart({
                   .join(' ')}
               />
             )}
-            {(s.dots ?? true) &&
-              s.points.map((p) => (
+            {s.dots !== false &&
+              (s.dots === 'last' ? s.points.slice(-1) : s.points).map((p) => (
                 <circle
                   key={p.day}
                   cx={toX(p.day)}
                   cy={yFor(s)(p.value)}
-                  r="3.5"
-                  fill={s.color}
+                  r={s.hollow ? 4.5 : 3.5}
+                  fill={s.hollow ? 'none' : s.color}
+                  stroke={s.hollow ? s.color : undefined}
+                  strokeWidth={s.hollow ? 2 : undefined}
                 >
                   <title>
                     {s.name}: {p.value} on {shortDate(p.day)}
@@ -234,10 +239,17 @@ export default function LineChart({
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300 mt-1">
         {series.map((s) => (
           <span key={s.name} className="flex items-center gap-1.5">
-            <span
-              className="w-3 h-1 rounded"
-              style={{ backgroundColor: s.color }}
-            />
+            {s.dashed ? (
+              <span
+                className="w-3 border-t-2 border-dashed"
+                style={{ borderColor: s.color }}
+              />
+            ) : (
+              <span
+                className="w-3 h-1 rounded"
+                style={{ backgroundColor: s.color }}
+              />
+            )}
             {s.name}
           </span>
         ))}

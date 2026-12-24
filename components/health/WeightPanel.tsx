@@ -1,4 +1,5 @@
 // Weight: line chart of body_metrics weight with a 7-day rolling average and waist on a second (right) axis,
+// plus dashed target paths from each dated Weight/Waist benchmark (benchmarks table) to its goal on the target date,
 // plus a form to log today's weight and/or waist (upsert on day).
 'use client';
 
@@ -21,10 +22,32 @@ type Metric = {
   weight_lb: number | null;
   waist_in: number | null;
 };
+type Benchmark = {
+  name: string;
+  goal_value: number | null;
+  target_date: string | null;
+  start_date: string | null;
+};
+
+// Dashed target path for a benchmark: from the latest measurement on or before its start date
+// (or the first measurement) to the goal on the target date.
+function targetPath(
+  b: Benchmark,
+  measured: { day: string; value: number }[],
+): { day: string; value: number }[] | null {
+  if (b.goal_value === null || !b.target_date) return null;
+  const goal = { day: b.target_date, value: Number(b.goal_value) };
+  const before = b.start_date
+    ? measured.filter((m) => m.day <= b.start_date!)
+    : [];
+  const anchor = before.length ? before[before.length - 1] : measured[0];
+  return anchor && anchor.day < goal.day ? [anchor, goal] : [goal];
+}
 
 export default function WeightPanel() {
   const today = getLocalDateString();
   const [rows, setRows] = useState<Metric[] | null>(null);
+  const [benchmarks, setBenchmarks] = useState<Benchmark[]>([]);
   const [weight, setWeight] = useState('');
   const [waist, setWaist] = useState('');
   const [saving, setSaving] = useState(false);
@@ -32,13 +55,30 @@ export default function WeightPanel() {
 
   // Reads Supabase table body_metrics
   const load = useCallback(async () => {
-    const { data, error: err } = await supabase
-      .from('body_metrics')
-      .select('day, weight_lb, waist_in')
-      .order('day');
-    if (err) return setError(err.message);
-    setRows((data || []) as Metric[]);
-  }, []);
+    const [m, b] = await Promise.all([
+      supabase
+        .from('body_metrics')
+        .select('day, weight_lb, waist_in')
+        .order('day'),
+      // Active benchmarks only, same rule as the Benchmarks panel
+      supabase
+        .from('benchmarks')
+        .select('name, goal_value, target_date, start_date')
+        .or(`end_date.is.null,end_date.gte.${today}`)
+        .not('target_date', 'is', null)
+        .order('target_date'),
+    ]);
+    if (m.error) return setError(m.error.message);
+    setRows((m.data || []) as Metric[]);
+    // Targets are optional: if benchmarks fail to load, the chart still shows the measurements
+    setBenchmarks(
+      b.error
+        ? []
+        : ((b.data || []) as Benchmark[]).filter(
+            (x) => !x.start_date || x.start_date <= today,
+          ),
+    );
+  }, [today]);
 
   useEffect(() => {
     load(); // eslint-disable-line react-hooks/set-state-in-effect
@@ -86,6 +126,41 @@ export default function WeightPanel() {
     };
   });
   const latest = points[points.length - 1];
+  const named = (word: string) =>
+    benchmarks.filter((b) => b.name.toLowerCase().includes(word));
+  const targets = [
+    ...named('weight').map((b) => ({
+      b,
+      axis: 'left' as const,
+      color: '#f9a8d4',
+      unit: 'lb',
+      measured: points,
+    })),
+    ...(waistPoints.length
+      ? named('waist').map((b) => ({
+          b,
+          axis: 'right' as const,
+          color: '#a3e635',
+          unit: 'in',
+          measured: waistPoints,
+        }))
+      : []),
+  ].flatMap((t) => {
+    const path = targetPath(t.b, t.measured);
+    return path
+      ? [
+          {
+            name: `${t.b.name} target ${Number(t.b.goal_value)} ${t.unit}`,
+            color: t.color,
+            points: path,
+            axis: t.axis,
+            dashed: true,
+            hollow: true,
+            dots: 'last' as const,
+          },
+        ]
+      : [];
+  });
 
   return (
     <section className="panel p-5">
@@ -126,6 +201,7 @@ export default function WeightPanel() {
                   },
                 ]
               : []),
+            ...targets,
           ]}
         />
       )}
