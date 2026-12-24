@@ -24,7 +24,7 @@ export default function CheckbookProjectionPanel() {
   const [range, setRange] = useState<ProjectionRangeKey>(
     DEFAULT_PROJECTION_RANGE,
   );
-  const [showBalance, setShowBalance] = useState(false);
+  const [showBalance, setShowBalance] = useState(true);
   const [projection, setProjection] = useState<ProjectionPoint[]>([]);
   const [transactions, setTransactions] = useState<DayTransaction[]>([]);
   const [loading, setLoading] = useState(true);
