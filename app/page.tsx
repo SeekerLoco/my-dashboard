@@ -18,11 +18,6 @@ import LogoutButton from '@/components/LogoutButton';
 export default function Home() {
   return (
     <main className="min-h-screen p-6 text-white">
-      {/* Christmas greeting, main page only */}
-      <p className="fade-in mb-4 text-center text-3xl sm:text-4xl font-extrabold tracking-wide text-white">
-        Merry Christmas!
-      </p>
-
       <header className="panel fade-in mb-6 px-5 py-3 flex justify-between items-center">
         <div className="flex items-center gap-3">
           {/* Grid icon tile */}
