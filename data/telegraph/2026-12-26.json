@@ -1,53 +1,49 @@
 {
-  "edition_date": "2026-12-19",
-  "generated_at": "2026-12-18T23:37:14-07:00",
+  "edition_date": "2026-12-26",
   "editor": "Thaddeus Pendelton",
   "sections": {
     "front_page": {
       "status": "complete",
       "stories": [
         {
-          "headline": "Luigi Mangione sentenced to more than 35 years in federal prison for killing UnitedHealthcare CEO",
-          "summary": "A federal judge in New York sentenced Luigi Mangione to more than 35 years in prison Friday for the stalking and killing of UnitedHealthcare executive Brian Thompson, following emotional testimony from Thompson's family and an apology from Mangione.",
+          "headline": "Russian missile strikes leave much of Kyiv without water after Christmas truce expires",
+          "summary": "An overnight Russian ballistic missile attack on Ukraine's capital injured at least 11 people shortly after a two-day Christmas ceasefire ended, local officials said. Kyiv Mayor Vitali Klitschko reported that a strike on an infrastructure facility cut water service across the entire east bank of the Dnipro River and parts of the right bank.",
           "source_name": "BBC News",
-          "source_url": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo",
-          "published_at": "2026-12-18",
+          "source_url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
+          "published_at": "2026-12-26T04:59:12Z",
           "from_section": "us_world"
         },
         {
-          "headline": "Congress passes long-awaited farm bill, delaying federal SNAP cuts by two years",
-          "summary": "The Senate gave final passage Friday to a long-overdue farm bill heading to the president's desk, delaying federal SNAP cuts for two years, allowing hot rotisserie chicken purchases with food benefits, and legalizing year-round E15 gasoline.",
-          "source_name": "NPR",
-          "source_url": "https://www.npr.org/2026/12/18/nx-s1-6076328/farm-bill-snap-food-assistance-delay-cuts",
-          "published_at": "2026-12-18",
+          "headline": "Winter storms leave 150,000 without power and snarl Christmas Day travel across the U.S.",
+          "summary": "Gusty winds, snow, and rain disrupted Christmas celebrations across the United States, leaving about 150,000 utility customers—mostly along the East Coast—without power as of Friday afternoon, according to PowerOutage. FlightAware tracked more than 2,600 delayed U.S. flights and 400 cancellations on Christmas Day following nearly 800 cancellations on Christmas Eve.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+          "published_at": "2026-12-25T21:15:05Z",
           "from_section": "us_world"
         },
         {
-          "headline": "How major US stock indexes fared Friday 12/18/2026",
-          "summary": "AP says U.S. stocks rallied again Friday, with the S&P 500 jumping 1.5% to finish its best three-day stretch since two Aprils ago and back within 6.6% of its all-time high, while the Dow climbed 1.2% and the Nasdaq rose 1.9%.",
-          "source_name": "AP News (via WTOP)",
-          "source_url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-friday-12-18-2026/",
-          "published_at": "2026-12-18",
-          "from_section": "markets"
-        },
-        {
-          "headline": "No. 8 BYU upsets reigning champion No. 9 Indiana 31-21 in College Football Playoff opener",
-          "summary": "No. 8 BYU earned its first-ever College Football Playoff victory Friday night at LaVell Edwards Stadium, using a pick-six and a nine-minute fourth-quarter drive to beat defending national champion Indiana 31-21 and advance to the Chick-fil-A Peach Bowl against No. 1 Georgia.",
-          "source_name": "BYU Athletics",
-          "source_url": "https://byucougars.com/news/2026/12/18/no-8-byu-makes-cfp-statement-with-31-21-win-over-no-9-indiana",
-          "published_at": "2026-12-18",
+          "headline": "Josh Allen's late 46-yard TD lifts Bills past Broncos 24-20 as Bears and Lions clinch playoff spots",
+          "summary": "Josh Allen hit DJ Moore for a 46-yard touchdown with 1:10 left to give Buffalo (13-2) a 24-20 Christmas Day win in Denver, snapping the Broncos' NFL-record 18-game winning streak in one-score games and dropping Denver to 11-4. Elsewhere on the holiday slate, Chicago's 21-19 win over Green Bay clinched playoff berths for both the Bears and the Detroit Lions.",
+          "source_name": "The Guardian",
+          "source_url": "https://www.theguardian.com/sport/2026/dec/25/nfl-christmas-day-games-2026-scores-results-roundup",
+          "published_at": "2026-12-25T21:34:00Z",
           "from_section": "sports"
         },
         {
-          "headline": "Castle Rock man who tried to join ISIS sentenced to 54 months in federal prison",
-          "summary": "Davin Daniel Meyer, 22, of Castle Rock, was sentenced to 54 months in federal prison and a lifetime of supervision after pleading guilty to attempting to provide material support to ISIS following his 2023 arrest at Denver International Airport while boarding a flight toward the Middle East.",
-          "source_name": "The Denver Post",
-          "source_url": "https://www.denverpost.com/2026/12/18/castle-rock-man-terrorism-isis/",
-          "published_at": "2026-12-18",
-          "location": "Castle Rock",
-          "impact": "Medium",
-          "composite_score": 9,
-          "from_section": "local"
+          "headline": "China warns U.S. chip export legislation will trigger global supply chain chaos",
+          "summary": "Beijing issued a sharp warning that newly passed U.S. chip-export legislation—which President Trump said Thursday he intends to sign—would cause 'massive disruption and chaos in international supply chains.' The measure tightens export licensing, adds location-tracking requirements for advanced chips, and expands controls on chipmaking equipment.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno",
+          "published_at": "2026-12-25T14:01:20Z",
+          "from_section": "us_world"
+        },
+        {
+          "headline": "At least 14 elderly residents killed in retirement home fire in southern Brazil",
+          "summary": "A Friday evening fire at the Lírio do Campo retirement home in Porto Belo, in Brazil's southern Santa Catarina state, killed at least 14 people while rescuers pulled other residents to safety. Firefighters brought the blaze under control as searches continued for anyone still missing, and municipal officials declared seven days of mourning.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo",
+          "published_at": "2026-12-26T05:23:39Z",
+          "from_section": "us_world"
         }
       ]
     },
@@ -55,21 +51,21 @@
       "status": "complete",
       "stories": [
         {
-          "headline": "Castle Rock man who tried to join ISIS sentenced to 54 months in federal prison",
-          "summary": "Davin Daniel Meyer, 22, of Castle Rock, was sentenced to 54 months in federal prison and a lifetime of supervision after pleading guilty to attempting to provide material support to ISIS following his 2023 arrest at Denver International Airport while boarding a flight toward the Middle East.",
-          "source_name": "The Denver Post",
-          "source_url": "https://www.denverpost.com/2026/12/18/castle-rock-man-terrorism-isis/",
-          "published_at": "2026-12-18",
-          "location": "Castle Rock",
+          "headline": "Aurora police seek tips after man fatally shot early Christmas morning",
+          "summary": "Aurora police are investigating a homicide after officers responding to the 200 block of Old Hammer Street around 3 a.m. Friday found a man with a gunshot wound in a backyard who later died at a hospital. Investigators said the shooting appears isolated with no ongoing threat to the community and asked anyone with information to call Metro Denver Crime Stoppers.",
+          "source_name": "CBS Colorado",
+          "source_url": "https://www.cbsnews.com/colorado/news/aurora-police-searching-information-man-fatally-shot-christmas-morning/",
+          "published_at": "2026-12-25T17:58:00Z",
+          "location": "Denver",
           "impact": "Medium",
-          "composite_score": 9
+          "composite_score": 3
         },
         {
-          "headline": "Broncos could use new Burnham Yard tax dollars for public parking and green spaces under Denver deal",
-          "summary": "A proposed agreement with the Denver Urban Renewal Authority would let the Denver Broncos keep new tax revenue generated at the former Burnham Yard railyard for up to 25 years to help fund public parking, green spaces, and other stadium-district infrastructure.",
-          "source_name": "The Denver Post",
-          "source_url": "https://www.denverpost.com/2026/12/18/broncos-tax-tif-deal-parking-burnham-yard/",
-          "published_at": "2026-12-18",
+          "headline": "Colorado snowpack climbs toward median, but mountain avalanche danger stays elevated",
+          "summary": "Recent snowfall has lifted Colorado's statewide snowpack near its long-term median and ahead of last winter's pace, according to the Colorado Avalanche Information Center. Forecasters warned backcountry travelers heading into the holiday weekend that persistent strong winds, drifting snow, and buried weak layers are keeping avalanche danger elevated across parts of the northern and central mountains.",
+          "source_name": "CBS Colorado",
+          "source_url": "https://www.cbsnews.com/colorado/news/colorado-snowpack-improves-but-avalanche-danger-remains-elevated-in-parts-of-the-mountains/",
+          "published_at": "2026-12-25T18:41:00Z",
           "location": "Denver",
           "impact": "Medium",
           "composite_score": 3
@@ -80,61 +76,50 @@
       "status": "complete",
       "stories": [
         {
-          "headline": "Luigi Mangione sentenced to more than 35 years in federal prison for killing UnitedHealthcare CEO",
-          "summary": "A federal judge in New York sentenced Luigi Mangione to more than 35 years in prison Friday for the stalking and killing of UnitedHealthcare executive Brian Thompson, following emotional testimony from Thompson's family and an apology from Mangione.",
+          "headline": "Russian missile strikes leave much of Kyiv without water after Christmas truce expires",
+          "summary": "An overnight Russian ballistic missile attack on Ukraine's capital injured at least 11 people shortly after a two-day Christmas ceasefire ended, local officials said. Kyiv Mayor Vitali Klitschko reported that a strike on an infrastructure facility cut water service across the entire east bank of the Dnipro River and parts of the right bank.",
           "source_name": "BBC News",
-          "source_url": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo",
-          "published_at": "2026-12-18"
+          "source_url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
+          "published_at": "2026-12-26T04:59:12Z"
         },
         {
-          "headline": "Congress passes long-awaited farm bill, delaying federal SNAP cuts by two years",
-          "summary": "The Senate gave final passage Friday to a long-overdue farm bill heading to the president's desk, delaying federal SNAP cuts for two years, allowing hot rotisserie chicken purchases with food benefits, and legalizing year-round E15 gasoline.",
-          "source_name": "NPR",
-          "source_url": "https://www.npr.org/2026/12/18/nx-s1-6076328/farm-bill-snap-food-assistance-delay-cuts",
-          "published_at": "2026-12-18"
-        },
-        {
-          "headline": "Ukraine strikes Russian bridge to occupied Crimea with drones, Russia says",
-          "summary": "Russian officials said Ukrainian overnight drone strikes targeted the Crimean Bridge linking Russia to occupied Crimea, temporarily halting rail traffic before service resumed, with Moscow reporting no injuries or critical damage.",
+          "headline": "At least 14 elderly residents killed in retirement home fire in southern Brazil",
+          "summary": "A Friday evening fire at the Lírio do Campo retirement home in Porto Belo, in Brazil's southern Santa Catarina state, killed at least 14 people while rescuers pulled other residents to safety. Firefighters brought the blaze under control as searches continued for anyone still missing, and municipal officials declared seven days of mourning.",
           "source_name": "BBC News",
-          "source_url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro",
-          "published_at": "2026-12-18"
+          "source_url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo",
+          "published_at": "2026-12-26T05:23:39Z"
         },
         {
-          "headline": "Whistleblower warns FAA's rushed rollout of AI air-traffic tool puts flyers at risk",
-          "summary": "A longtime air traffic controller went public in a letter to Congress Friday alleging that the FAA's hasty rollout of a new AI-enhanced software system puts the flying public at risk.",
-          "source_name": "NPR",
-          "source_url": "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk",
-          "published_at": "2026-12-18"
+          "headline": "Winter storms leave 150,000 without power and snarl Christmas Day travel across the U.S.",
+          "summary": "Gusty winds, snow, and rain disrupted Christmas celebrations across the United States, leaving about 150,000 utility customers—mostly along the East Coast—without power as of Friday afternoon, according to PowerOutage. FlightAware tracked more than 2,600 delayed U.S. flights and 400 cancellations on Christmas Day following nearly 800 cancellations on Christmas Eve.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+          "published_at": "2026-12-25T21:15:05Z"
         },
         {
-          "headline": "House Ethics Committee refers Rep. Cory Mills for criminal investigation",
-          "summary": "The House Ethics Committee referred Rep. Cory Mills to federal authorities for a criminal investigation Friday following a wide-ranging probe into his finances, travel, and conduct with women.",
-          "source_name": "NPR",
-          "source_url": "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
-          "published_at": "2026-12-18"
+          "headline": "China warns U.S. chip export legislation will trigger global supply chain chaos",
+          "summary": "Beijing issued a sharp warning that newly passed U.S. chip-export legislation—which President Trump said Thursday he intends to sign—would cause 'massive disruption and chaos in international supply chains.' The measure tightens export licensing, adds location-tracking requirements for advanced chips, and expands controls on chipmaking equipment.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno",
+          "published_at": "2026-12-25T14:01:20Z"
         }
       ]
     },
     "markets": {
       "status": "complete",
-      "as_of_close": "2026-12-18",
+      "as_of_close": "2026-12-24",
       "table": [
         {
           "name": "S&P 500",
           "symbol": "^GSPC",
-          "last_close": 7301.33,
-          "pct_day": 1.46,
-          "pct_week": 3.33,
-          "pct_month": -0.3,
-          "pct_ytd": 6.66,
-          "vs_40wk_sma": "Below",
-          "rsi_14": 52,
+          "last_close": 7430.93,
+          "pct_day": 0.71,
+          "pct_week": 3.26,
+          "pct_month": 3.19,
+          "pct_ytd": 8.55,
+          "vs_40wk_sma": "Above",
+          "rsi_14": 57.1,
           "rsi_series": [
-            35.1,
-            45.8,
-            44.5,
-            49.7,
             48.4,
             46.8,
             40.2,
@@ -160,34 +145,18 @@
             31.1,
             36.2,
             47.6,
-            52
+            52,
+            53.9,
+            52.4,
+            54.9,
+            57.1
           ],
           "macd": {
-            "macd": -90.529,
-            "signal": -101.07,
-            "histogram": 10.541
+            "macd": -17.297,
+            "signal": -64.391,
+            "histogram": 47.094
           },
           "macd_series": [
-            {
-              "macd": -61.07,
-              "signal": -26.599,
-              "histogram": -34.47
-            },
-            {
-              "macd": -58.631,
-              "signal": -33.006,
-              "histogram": -25.625
-            },
-            {
-              "macd": -58.366,
-              "signal": -38.078,
-              "histogram": -20.288
-            },
-            {
-              "macd": -49.64,
-              "signal": -40.39,
-              "histogram": -9.25
-            },
             {
               "macd": -44.39,
               "signal": -41.19,
@@ -317,24 +286,40 @@
               "macd": -90.529,
               "signal": -101.07,
               "histogram": 10.541
+            },
+            {
+              "macd": -68.627,
+              "signal": -94.581,
+              "histogram": 25.955
+            },
+            {
+              "macd": -53.165,
+              "signal": -86.298,
+              "histogram": 33.133
+            },
+            {
+              "macd": -35.629,
+              "signal": -76.164,
+              "histogram": 40.535
+            },
+            {
+              "macd": -17.297,
+              "signal": -64.391,
+              "histogram": 47.094
             }
           ]
         },
         {
           "name": "Dow Jones Industrial Average",
           "symbol": "^DJI",
-          "last_close": 49574.63,
-          "pct_day": 1.23,
-          "pct_week": 1.19,
-          "pct_month": -1.24,
-          "pct_ytd": 3.14,
+          "last_close": 50539.15,
+          "pct_day": 0.86,
+          "pct_week": 3.2,
+          "pct_month": 1.04,
+          "pct_ytd": 5.15,
           "vs_40wk_sma": "Below",
-          "rsi_14": 46.4,
+          "rsi_14": 54,
           "rsi_series": [
-            43.2,
-            52.5,
-            51.2,
-            53.2,
             51.5,
             51.9,
             45.5,
@@ -360,34 +345,18 @@
             29.3,
             31.4,
             41.6,
-            46.4
+            46.4,
+            48.1,
+            48,
+            50.7,
+            54
           ],
           "macd": {
-            "macd": -672.836,
-            "signal": -584.194,
-            "histogram": -88.641
+            "macd": -317.629,
+            "signal": -497.046,
+            "histogram": 179.417
           },
           "macd_series": [
-            {
-              "macd": -14.943,
-              "signal": 56.009,
-              "histogram": -70.951
-            },
-            {
-              "macd": 14.142,
-              "signal": 47.635,
-              "histogram": -33.494
-            },
-            {
-              "macd": 24.174,
-              "signal": 42.943,
-              "histogram": -18.769
-            },
-            {
-              "macd": 52.069,
-              "signal": 44.768,
-              "histogram": 7.301
-            },
             {
               "macd": 58.222,
               "signal": 47.459,
@@ -517,24 +486,40 @@
               "macd": -672.836,
               "signal": -584.194,
               "histogram": -88.641
+            },
+            {
+              "macd": -587.154,
+              "signal": -584.786,
+              "histogram": -2.367
+            },
+            {
+              "macd": -514.816,
+              "signal": -570.792,
+              "histogram": 55.976
+            },
+            {
+              "macd": -426.33,
+              "signal": -541.9,
+              "histogram": 115.569
+            },
+            {
+              "macd": -317.629,
+              "signal": -497.046,
+              "histogram": 179.417
             }
           ]
         },
         {
           "name": "Nasdaq Composite",
           "symbol": "^IXIC",
-          "last_close": 24888.18,
-          "pct_day": 1.92,
-          "pct_week": 5.51,
-          "pct_month": 1.88,
-          "pct_ytd": 7.08,
+          "last_close": 25187.15,
+          "pct_day": 0.63,
+          "pct_week": 3.14,
+          "pct_month": 6.12,
+          "pct_ytd": 8.37,
           "vs_40wk_sma": "Below",
-          "rsi_14": 55.7,
+          "rsi_14": 57.7,
           "rsi_series": [
-            33.9,
-            42.4,
-            40.9,
-            45.5,
             44.6,
             42.4,
             37.1,
@@ -560,34 +545,18 @@
             37.4,
             41.7,
             51.7,
-            55.7
+            55.7,
+            56.7,
+            53.8,
+            56.3,
+            57.7
           ],
           "macd": {
-            "macd": -260.465,
-            "signal": -389.108,
-            "histogram": 128.643
+            "macd": 36.083,
+            "signal": -186.585,
+            "histogram": 222.668
           },
           "macd_series": [
-            {
-              "macd": -483.939,
-              "signal": -293.717,
-              "histogram": -190.222
-            },
-            {
-              "macd": -470.513,
-              "signal": -329.076,
-              "histogram": -141.437
-            },
-            {
-              "macd": -469.571,
-              "signal": -357.175,
-              "histogram": -112.396
-            },
-            {
-              "macd": -431.547,
-              "signal": -372.049,
-              "histogram": -59.498
-            },
             {
               "macd": -404.824,
               "signal": -378.604,
@@ -717,24 +686,40 @@
               "macd": -260.465,
               "signal": -389.108,
               "histogram": 128.643
+            },
+            {
+              "macd": -160.141,
+              "signal": -343.314,
+              "histogram": 183.174
+            },
+            {
+              "macd": -101.356,
+              "signal": -294.923,
+              "histogram": 193.567
+            },
+            {
+              "macd": -31.571,
+              "signal": -242.252,
+              "histogram": 210.681
+            },
+            {
+              "macd": 36.083,
+              "signal": -186.585,
+              "histogram": 222.668
             }
           ]
         },
         {
           "name": "Gold (COMEX futures, GC=F)",
           "symbol": "GC=F",
-          "last_close": 3677.9,
-          "pct_day": -1.52,
-          "pct_week": -1.76,
-          "pct_month": -1.71,
-          "pct_ytd": -15.28,
+          "last_close": 3646.7,
+          "pct_day": 0.78,
+          "pct_week": -2.35,
+          "pct_month": 2.38,
+          "pct_ytd": -16,
           "vs_40wk_sma": "Below",
-          "rsi_14": 43.4,
+          "rsi_14": 42.9,
           "rsi_series": [
-            47.2,
-            50.3,
-            44.3,
-            42.4,
             35.8,
             35.9,
             34.2,
@@ -760,34 +745,18 @@
             45.6,
             39.2,
             46.9,
-            43.4
+            43.4,
+            41,
+            39.4,
+            40.4,
+            42.9
           ],
           "macd": {
-            "macd": -48.487,
-            "signal": -59.211,
-            "histogram": 10.724
+            "macd": -55.366,
+            "signal": -56.805,
+            "histogram": 1.439
           },
           "macd_series": [
-            {
-              "macd": -53.43,
-              "signal": -65.297,
-              "histogram": 11.867
-            },
-            {
-              "macd": -44.572,
-              "signal": -61.152,
-              "histogram": 16.58
-            },
-            {
-              "macd": -43.849,
-              "signal": -57.691,
-              "histogram": 13.842
-            },
-            {
-              "macd": -45.152,
-              "signal": -55.183,
-              "histogram": 10.032
-            },
             {
               "macd": -54.848,
               "signal": -55.116,
@@ -917,24 +886,40 @@
               "macd": -48.487,
               "signal": -59.211,
               "histogram": 10.724
+            },
+            {
+              "macd": -51.419,
+              "signal": -57.653,
+              "histogram": 6.234
+            },
+            {
+              "macd": -55.412,
+              "signal": -57.205,
+              "histogram": 1.793
+            },
+            {
+              "macd": -57.007,
+              "signal": -57.165,
+              "histogram": 0.158
+            },
+            {
+              "macd": -55.366,
+              "signal": -56.805,
+              "histogram": 1.439
             }
           ]
         },
         {
           "name": "Silver (COMEX futures, SI=F)",
           "symbol": "SI=F",
-          "last_close": 42.75,
-          "pct_day": -1.33,
-          "pct_week": -1.26,
-          "pct_month": -5.01,
-          "pct_ytd": -39.05,
+          "last_close": 42.42,
+          "pct_day": 2.32,
+          "pct_week": -2.07,
+          "pct_month": 4.08,
+          "pct_ytd": -39.51,
           "vs_40wk_sma": "Below",
-          "rsi_14": 42.2,
+          "rsi_14": 43.4,
           "rsi_series": [
-            37.6,
-            40.7,
-            36.9,
-            40.1,
             35.4,
             33.3,
             29,
@@ -960,34 +945,18 @@
             40.4,
             36.7,
             43.6,
-            42.2
+            42.2,
+            40.1,
+            37.8,
+            39.7,
+            43.4
           ],
           "macd": {
-            "macd": -1.725,
-            "signal": -2.006,
-            "histogram": 0.28
+            "macd": -1.618,
+            "signal": -1.822,
+            "histogram": 0.204
           },
           "macd_series": [
-            {
-              "macd": -2.581,
-              "signal": -2.586,
-              "histogram": 0.005
-            },
-            {
-              "macd": -2.402,
-              "signal": -2.549,
-              "histogram": 0.147
-            },
-            {
-              "macd": -2.352,
-              "signal": -2.51,
-              "histogram": 0.158
-            },
-            {
-              "macd": -2.223,
-              "signal": -2.452,
-              "histogram": 0.23
-            },
             {
               "macd": -2.249,
               "signal": -2.412,
@@ -1117,24 +1086,40 @@
               "macd": -1.725,
               "signal": -2.006,
               "histogram": 0.28
+            },
+            {
+              "macd": -1.711,
+              "signal": -1.947,
+              "histogram": 0.236
+            },
+            {
+              "macd": -1.756,
+              "signal": -1.909,
+              "histogram": 0.152
+            },
+            {
+              "macd": -1.733,
+              "signal": -1.874,
+              "histogram": 0.141
+            },
+            {
+              "macd": -1.618,
+              "signal": -1.822,
+              "histogram": 0.204
             }
           ]
         },
         {
           "name": "SPCX",
           "symbol": "SPCX",
-          "last_close": 154,
-          "pct_day": 1.04,
-          "pct_week": 6.38,
-          "pct_month": 7.32,
+          "last_close": 155.15,
+          "pct_day": 0.15,
+          "pct_week": 1.8,
+          "pct_month": 23.32,
           "pct_ytd": null,
           "vs_40wk_sma": null,
-          "rsi_14": 62.7,
+          "rsi_14": 62.2,
           "rsi_series": [
-            42.7,
-            48.5,
-            49.2,
-            46.9,
             47,
             46.4,
             45,
@@ -1160,34 +1145,18 @@
             59.8,
             57.5,
             61.5,
-            62.7
+            62.7,
+            59.9,
+            58.2,
+            62,
+            62.2
           ],
           "macd": {
-            "macd": 2.946,
-            "signal": 0.586,
-            "histogram": 2.36
+            "macd": 4.124,
+            "signal": 2.449,
+            "histogram": 1.675
           },
           "macd_series": [
-            {
-              "macd": -5.128,
-              "signal": -3.107,
-              "histogram": -2.02
-            },
-            {
-              "macd": -4.526,
-              "signal": -3.391,
-              "histogram": -1.135
-            },
-            {
-              "macd": -3.922,
-              "signal": -3.497,
-              "histogram": -0.425
-            },
-            {
-              "macd": -3.671,
-              "signal": -3.532,
-              "histogram": -0.139
-            },
             {
               "macd": -3.416,
               "signal": -3.509,
@@ -1317,24 +1286,40 @@
               "macd": 2.946,
               "signal": 0.586,
               "histogram": 2.36
+            },
+            {
+              "macd": 3.288,
+              "signal": 1.126,
+              "histogram": 2.161
+            },
+            {
+              "macd": 3.405,
+              "signal": 1.582,
+              "histogram": 1.823
+            },
+            {
+              "macd": 3.822,
+              "signal": 2.03,
+              "histogram": 1.792
+            },
+            {
+              "macd": 4.124,
+              "signal": 2.449,
+              "histogram": 1.675
             }
           ]
         },
         {
           "name": "CCJ",
           "symbol": "CCJ",
-          "last_close": 67.8,
-          "pct_day": -0.03,
-          "pct_week": 6.72,
-          "pct_month": 8.58,
-          "pct_ytd": -25.89,
+          "last_close": 67.65,
+          "pct_day": -0.07,
+          "pct_week": -0.25,
+          "pct_month": 13.15,
+          "pct_ytd": -26.06,
           "vs_40wk_sma": "Below",
-          "rsi_14": 51.9,
+          "rsi_14": 51.6,
           "rsi_series": [
-            33.2,
-            41.9,
-            38.6,
-            41.5,
             38.1,
             36.7,
             31.4,
@@ -1360,34 +1345,18 @@
             41.6,
             43,
             52,
-            51.9
+            51.9,
+            50.8,
+            49,
+            51.7,
+            51.6
           ],
           "macd": {
-            "macd": -1.407,
-            "signal": -2.304,
-            "histogram": 0.897
+            "macd": -0.602,
+            "signal": -1.433,
+            "histogram": 0.832
           },
           "macd_series": [
-            {
-              "macd": -4.472,
-              "signal": -3.667,
-              "histogram": -0.805
-            },
-            {
-              "macd": -4.168,
-              "signal": -3.767,
-              "histogram": -0.401
-            },
-            {
-              "macd": -4.081,
-              "signal": -3.83,
-              "histogram": -0.252
-            },
-            {
-              "macd": -3.852,
-              "signal": -3.834,
-              "histogram": -0.017
-            },
             {
               "macd": -3.83,
               "signal": -3.833,
@@ -1517,24 +1486,40 @@
               "macd": -1.407,
               "signal": -2.304,
               "histogram": 0.897
+            },
+            {
+              "macd": -1.151,
+              "signal": -2.074,
+              "histogram": 0.923
+            },
+            {
+              "macd": -0.992,
+              "signal": -1.857,
+              "histogram": 0.865
+            },
+            {
+              "macd": -0.776,
+              "signal": -1.641,
+              "histogram": 0.865
+            },
+            {
+              "macd": -0.602,
+              "signal": -1.433,
+              "histogram": 0.832
             }
           ]
         },
         {
           "name": "NVDA",
           "symbol": "NVDA",
-          "last_close": 141.22,
-          "pct_day": 2.5,
-          "pct_week": 10.73,
-          "pct_month": -6.45,
-          "pct_ytd": -24.28,
+          "last_close": 141.83,
+          "pct_day": 0.72,
+          "pct_week": 2.95,
+          "pct_month": -8.72,
+          "pct_ytd": -23.95,
           "vs_40wk_sma": "Below",
-          "rsi_14": 46.1,
+          "rsi_14": 47.4,
           "rsi_series": [
-            30.8,
-            27.4,
-            23.9,
-            28.7,
             26,
             24.9,
             22.7,
@@ -1560,34 +1545,18 @@
             29.4,
             33,
             43.8,
-            46.1
+            46.1,
+            46.2,
+            42.5,
+            46.7,
+            47.4
           ],
           "macd": {
-            "macd": -12.082,
-            "signal": -14.284,
-            "histogram": 2.202
+            "macd": -7.652,
+            "signal": -11.136,
+            "histogram": 3.483
           },
           "macd_series": [
-            {
-              "macd": -8.238,
-              "signal": -5.041,
-              "histogram": -3.197
-            },
-            {
-              "macd": -9.575,
-              "signal": -5.948,
-              "histogram": -3.628
-            },
-            {
-              "macd": -11.295,
-              "signal": -7.017,
-              "histogram": -4.278
-            },
-            {
-              "macd": -12.127,
-              "signal": -8.039,
-              "histogram": -4.088
-            },
             {
               "macd": -13.242,
               "signal": -9.08,
@@ -1717,48 +1686,68 @@
               "macd": -12.082,
               "signal": -14.284,
               "histogram": 2.202
+            },
+            {
+              "macd": -10.635,
+              "signal": -13.554,
+              "histogram": 2.919
+            },
+            {
+              "macd": -9.899,
+              "signal": -12.823,
+              "histogram": 2.924
+            },
+            {
+              "macd": -8.741,
+              "signal": -12.007,
+              "histogram": 3.266
+            },
+            {
+              "macd": -7.652,
+              "signal": -11.136,
+              "histogram": 3.483
             }
           ]
         }
       ],
       "breadth": {
         "label": "Percent of S&P 500 stocks above 50-day MA",
-        "value": 41.4,
-        "prior_value": 34,
-        "direction": "rising",
+        "value": 51.8,
+        "prior_value": 45.6,
+        "direction": "up",
         "reading": "neutral",
-        "note": "Below 30 bullish, above 70 bearish. Computed by Thaddeus from Yahoo Finance daily closes for 500 of 503 current S&P 500 constituents at the Dec. 18 close (mimics MMFI). Up from 34% in the previous edition."
+        "note": "Below 30 bullish, above 70 bearish. Computed by Thaddeus from Yahoo Finance daily closes for 500 of 503 current S&P 500 constituents at the Dec. 24 close (mimics MMFI). Up from 45.6% in the previous edition."
       },
       "fear_greed": {
-        "score": 40,
-        "rating": "fear",
-        "previous_close": 32,
-        "previous_1_week": 28,
-        "previous_1_month": 30,
-        "previous_1_year": 42,
-        "as_of": "2026-12-18T23:59:51+00:00",
+        "score": 54,
+        "rating": "neutral",
+        "previous_close": 49,
+        "previous_1_week": 37,
+        "previous_1_month": 11,
+        "previous_1_year": 58,
+        "as_of": "2026-12-24T23:59:55+00:00",
         "source_name": "CNN Fear & Greed Index",
         "source_url": "https://www.cnn.com/markets/fear-and-greed",
-        "commentary": "CNN's Fear & Greed Index read 40 after Friday's close, still in fear territory but up from 32 in the previous edition as stocks rallied for a third straight day. It was 28 a week ago, 30 a month ago and 42 a year ago."
+        "commentary": "CNN's Fear & Greed Index remains at 54, in neutral territory, unchanged from Thursday's close with U.S. markets shut for Christmas. It was 37 a week ago, 11 a month ago and 58 a year ago."
       },
-      "summary": "U.S. stocks rallied for a third straight session Friday, with the S&P 500 rising 1.46% to 7,301.33, reclaiming 7,300 and finishing what AP called its best three-day stretch since April 2025, the Dow gaining 1.23% (601 points) to 49,574.63, and the Nasdaq climbing 1.92% to 24,888.18; all three remain below their 40-week averages. Chip stocks were mixed after Micron's outlook disappointed: Micron fell about 6% despite record results, while Nvidia recovered from an early dip to close 2.5% higher at $141.22. Small caps lagged, with the Russell 2000 up 0.72% to 2,687.17, and the 10-year Treasury yield was little changed near 4.98%. Gold futures fell 1.52% to about $3,678 and silver futures slipped 1.33% to about $42.75 as the dollar rebounded and expectations for further Fed rate hikes weighed on metals, Kitco reported. SpaceX rose 1.04% to $154.00 ahead of a planned Starship double-catch attempt this weekend, while CCJ was essentially flat at $67.80. Breadth improved to 41.4% of S&P 500 stocks above their 50-day average, and Fear & Greed rose to 40, still fear.",
+      "summary": "U.S. markets were closed Friday for Christmas, so Thursday's shortened-session closes stand until trading reopens Monday, Dec. 28. Stocks rose in Thursday's shortened Christmas Eve session, helped by the extended U.S.-China trade truce and megacap gains: the S&P 500 added 0.71% to 7,430.93 and closed above its 40-week average, the Dow rose 0.86% to 50,539.15 and the Nasdaq gained 0.63% to 25,187.15. The Dow and Nasdaq remain below their 40-week averages. NVDA rose 0.72% to $141.83, SPCX edged up 0.15% to $155.15 and CCJ slipped 0.07% to $67.65. Small caps lagged the large indexes, with the Russell 2000 up 0.47% to 2,701.40 and still below its 40-week average. The 10-year Treasury yield was steady at 5.03%, and markets are pricing a high chance of a Fed hike in January after sticky inflation data. Gold futures rose 0.78% to about $3,646.70 and silver futures rose 2.32% to about $42.42, though both remain below their 40-week averages and down sharply for 2026. Breadth held at 51.8% of S&P 500 stocks above their 50-day average, a neutral reading, and Fear & Greed stayed at 54. Over the holiday, the Associated Press reported that President Trump said he will sign legislation restricting China's access to advanced U.S. computing chips, while saying he would use presidential discretion over which chips to sell.",
       "portfolio_news": [
         {
           "symbol": "NVDA",
           "stories": [
             {
-              "headline": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO",
-              "summary": "Yahoo Finance reports that a letter from Nvidia's board to Sen. Cory Booker says the board began speaking with Trump administration officials on Nov. 12, a day after Huang resigned, even though the chairman said on the Nov. 17 earnings call that the board had no intention of bringing him back; NVDA closed up 2.5% at $141.22 Friday.",
-              "source_name": "Yahoo Finance",
-              "source_url": "https://finance.yahoo.com/technology/article/letter-raises-questions-about-when-nvidia-board-decided-to-bring-back-jensen-huang-as-ceo-215251935.html",
-              "published_at": "2026-12-18"
+              "headline": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+              "summary": "The Associated Press reported that President Trump said Thursday he will sign sweeping legislation further restricting China's access to powerful computing chips, while using presidential discretion allowed by the bill to decide which chips to sell. The bill gained support in Congress after revelations that Nvidia's advanced AI chips wound up in China.",
+              "source_name": "Associated Press via NPR",
+              "source_url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
+              "published_at": "2026-12-25"
             },
             {
-              "headline": "Nvidia board reveals it consulted top Trump administration officials before deciding to reinstate Jensen Huang as CEO",
-              "summary": "CNN says the board's letter identified officials it consulted, including Treasury Secretary Scott Bessent and Director of National Intelligence Jay Clayton, and said Vice President JD Vance's national security adviser told members Huang posed no national security risk; Booker said the letter leaves out key details.",
-              "source_name": "CNN",
-              "source_url": "https://www.cnn.com/2026/12/18/politics/nvidia-board-letter-congress",
-              "published_at": "2026-12-18"
+              "headline": "Nvidia Stock Down 25% as Revenue Nearly Doubles: Shay Boloor Says Investors Pay '60% Less' Per Revenue Dollar Than at Start of 2026",
+              "summary": "Benzinga, via Yahoo Finance, reported Futurum Equities analyst Shay Boloor saying Nvidia has bounced about 20% after testing its rising 200-week moving average, and that investors are paying about 60% less for every dollar of Nvidia revenue than at the start of 2026. The stock is down about 25% this year even as third-quarter revenue more than doubled to $115.84 billion.",
+              "source_name": "Benzinga via Yahoo Finance",
+              "source_url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-down-25-revenue-061825046.html",
+              "published_at": "2026-12-25"
             }
           ]
         },
@@ -1766,43 +1755,36 @@
           "symbol": "SPCX",
           "stories": [
             {
-              "headline": "SpaceX goes for first-ever Starship double rocket catch this weekend",
-              "summary": "Yahoo Finance reports SpaceX will try to catch both the Super Heavy booster and the Starship upper stage on Flight 16, scheduled as soon as Sunday, Dec. 20 pending regulatory approval, after the booster's catch was aborted on last month's flight; SPCX rose 1.04% to $154.00 Friday.",
-              "source_name": "Yahoo Finance",
-              "source_url": "https://finance.yahoo.com/markets/stocks/article/spacex-goes-for-first-ever-starship-double-rocket-catch-this-weekend-170542585.html",
-              "published_at": "2026-12-18"
-            },
-            {
-              "headline": "Elon Musk says the Treasury is likely fast-tracking SpaceX shares into kids' Trump Accounts — 6 months ahead of schedule",
-              "summary": "Moneywise reports SpaceX said Goldman Sachs agreed to waive the lockup on enough of Musk's shares to provide one share for each eligible child with a Trump account, and Musk said on X the Treasury will most likely distribute the shares on Tuesday, Dec. 22.",
-              "source_name": "Moneywise (via Yahoo Finance)",
-              "source_url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-says-treasury-likely-223000550.html",
-              "published_at": "2026-12-18"
+              "headline": "Morgan Stanley drops strong verdict on SpaceX stock after milestone",
+              "summary": "TheStreet reported that Morgan Stanley reiterated an Overweight rating and a $300 price target after SpaceX caught both Starship stages on Flight 16, while saying the company is valued mainly as an AI cloud provider and that one historic catch does not prove rapid reuse at scale. SPCX closed Thursday's shortened session at $155.15, up 0.15%.",
+              "source_name": "TheStreet",
+              "source_url": "https://www.thestreet.com/investing/stocks/morgan-stanley-keeps-target-after-spacex-stock-milestone",
+              "published_at": "2026-12-25"
             }
           ]
         }
       ],
       "headlines": [
         {
-          "headline": "How major US stock indexes fared Friday 12/18/2026",
-          "summary": "AP says U.S. stocks rallied again Friday, with the S&P 500 jumping 1.5% to finish its best three-day stretch since two Aprils ago and back within 6.6% of its all-time high, while the Dow climbed 1.2% and the Nasdaq rose 1.9%.",
-          "source_name": "AP News (via WTOP)",
-          "source_url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-friday-12-18-2026/",
-          "published_at": "2026-12-18"
+          "headline": "What's Santa Giving Wall Street? His Rally Could Determine How History Sees 2026 Stock Market",
+          "summary": "Forbes said the Santa Claus rally began with a positive Christmas Eve session, when the S&P 500 closed up 0.7%, and noted the index is up a little more than 8.5% this year, just under its long-run average annual gain of about 10%.",
+          "source_name": "Forbes",
+          "source_url": "https://www.forbes.com/sites/antoniopequenoiv/2026/12/25/whats-santa-giving-wall-street-his-rally-could-determine-how-history-sees-2026-stock-market/",
+          "published_at": "2026-12-25"
         },
         {
-          "headline": "Stock Market Today, Dec. 18: Micron Stock Finds Its Footing After Post-Earnings Plunge Despite Record Results",
-          "summary": "The Motley Fool says Micron closed Friday at $806.37, down 6.22% after recovering from an intraday drop of more than 11%, as softer growth guidance and margin concerns overshadowed record quarterly results.",
-          "source_name": "The Motley Fool",
-          "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results/",
-          "published_at": "2026-12-18"
+          "headline": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+          "summary": "President Trump said he will sign legislation restricting China's access to advanced U.S. computing chips but will use presidential discretion to decide which chips to sell, the Associated Press reported, as Beijing protested the bill.",
+          "source_name": "Associated Press via NPR",
+          "source_url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
+          "published_at": "2026-12-25"
         },
         {
-          "headline": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report",
-          "summary": "Kitco says spot gold and silver gave back some of Thursday's gains Friday as the dollar rebounded and expectations for further Federal Reserve rate increases continued to weigh on precious metals, even as U.S. stocks posted another strong session.",
-          "source_name": "Kitco News",
-          "source_url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally",
-          "published_at": "2026-12-18"
+          "headline": "Metals Hold Their Christmas Eve Gains Into Christmas Day as Markets Pause",
+          "summary": "With North American markets closed for Christmas, precious metals held Thursday's gains, and the update noted markets pricing a high chance of another Fed increase in January after firmer inflation data.",
+          "source_name": "GoldStockLive",
+          "source_url": "https://goldstocklive.com/post/metals-hold-their-christmas-eve-gains-into-christmas-day-as-markets-pause-precious-metals-daily-update-december-25-2026",
+          "published_at": "2026-12-25"
         }
       ]
     },
@@ -1810,35 +1792,35 @@
       "status": "complete",
       "stories": [
         {
-          "headline": "No. 4 Michigan State carries six-game winning streak into Saturday Acrisure Series clash with Gonzaga",
-          "summary": "Riding a six-game winning streak led by national assist leader Jeremy Fears Jr., No. 4 Michigan State (10-1) meets Gonzaga (7-4) Saturday in Palm Desert, Calif., in the Acrisure Series as the Bulldogs seek a marquee non-conference win.",
-          "source_name": "CBS Sports",
-          "source_url": "https://www.cbssports.com/college-basketball/news/gonzaga-eyes-marquee-win-against-surging-no-4-michigan-state/",
-          "published_at": "2026-12-18"
+          "headline": "Pat Fitzgerald wraps up 4-8 debut season as MSU football shifts focus to portal and NIL",
+          "summary": "Michigan State football closed first-year head coach Pat Fitzgerald's inaugural campaign at 4-8 overall after opening with home wins over Toledo and Eastern Michigan before running into roster depletion and tough road tests. Having signed 17 high school seniors during early signing day, the Spartans are turning to the January transfer portal and planned NIL increases under athletic director Dan Bartholomae to rebuild for 2027.",
+          "source_name": "WJR-AM",
+          "source_url": "https://www.wjr.com/2026/12/25/fitzgeralds-first-season-what-happened-and-whats-next-for-msu-football/",
+          "published_at": "2026-12-25T14:36:00Z"
         },
         {
-          "headline": "All-Big Ten punter Rhys Dakin returning to Michigan State football for 2027",
-          "summary": "Michigan State football announced Friday that Third Team All-Big Ten punter Rhys Dakin, who led the conference in yards per punt after transferring from Iowa with special teams coordinator LeVar Woods, will return next season.",
-          "source_name": "Spartans Wire",
-          "source_url": "https://spartanswire.usatoday.com/story/sports/college/spartans/football/2026/12/18/michigan-state-football-all-big-ten-punter-returning-next-year/93301745007/",
-          "published_at": "2026-12-18"
+          "headline": "Josh Allen's late 46-yard TD lifts Bills past Broncos 24-20 as Bears and Lions clinch playoff spots",
+          "summary": "Josh Allen hit DJ Moore for a 46-yard touchdown with 1:10 left to give Buffalo (13-2) a 24-20 Christmas Day win in Denver, snapping the Broncos' NFL-record 18-game winning streak in one-score games and dropping Denver to 11-4. Elsewhere on the holiday slate, Chicago's 21-19 win over Green Bay clinched playoff berths for both the Bears and the Detroit Lions.",
+          "source_name": "The Guardian",
+          "source_url": "https://www.theguardian.com/sport/2026/dec/25/nfl-christmas-day-games-2026-scores-results-roundup",
+          "published_at": "2026-12-25T21:34:00Z"
         },
         {
-          "headline": "No. 8 BYU upsets reigning champion No. 9 Indiana 31-21 in College Football Playoff opener",
-          "summary": "No. 8 BYU earned its first-ever College Football Playoff victory Friday night at LaVell Edwards Stadium, using a pick-six and a nine-minute fourth-quarter drive to beat defending national champion Indiana 31-21 and advance to the Chick-fil-A Peach Bowl against No. 1 Georgia.",
-          "source_name": "BYU Athletics",
-          "source_url": "https://byucougars.com/news/2026/12/18/no-8-byu-makes-cfp-statement-with-31-21-win-over-no-9-indiana",
-          "published_at": "2026-12-18"
+          "headline": "Broncos lament coming up one play short in back-and-forth Christmas loss to Buffalo",
+          "summary": "After four fourth-quarter scores and a special-teams fumble recovery briefly put Denver ahead 20-17 with 90 seconds left, Broncos players pointed to thin margins in the 24-20 defeat. Quarterback Bo Nix said 'close doesn't always cut it against a good team like that,' while tackle Mike McGlinchey summed up the AFC contender clash simply: 'They got one more play than we did.'",
+          "source_name": "DenverBroncos.com",
+          "source_url": "https://www.denverbroncos.com/news/they-got-one-more-play-than-we-did-broncos-come-up-just-short-in-hard-fought-24-20-loss-to-bills",
+          "published_at": "2026-12-26T03:59:00Z"
         }
       ],
       "scores": [
         {
-          "team": "No. 8 BYU",
-          "opponent": "No. 9 Indiana (CFP First Round)",
-          "score": "31-21",
-          "result": "W",
-          "date": "2026-12-18",
-          "source_url": "https://byucougars.com/news/2026/12/18/no-8-byu-makes-cfp-statement-with-31-21-win-over-no-9-indiana"
+          "team": "Denver Broncos",
+          "opponent": "Buffalo Bills",
+          "score": "20-24",
+          "result": "L",
+          "date": "2026-12-25",
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873142/bills-broncos"
         }
       ]
     },
@@ -1846,51 +1828,52 @@
       "status": "complete",
       "stories": [
         {
-          "headline": "Wife Tells Husband Their Bank Account Was Cyberattacked By Hackers Calling Themselves ‘Hobby Lobby’",
-          "summary": "After her husband noticed a sudden drop in their bank balance, a Franklin, Tennessee woman solemnly informed him their account had been compromised by a shadowy hacker group calling itself Hobby Lobby.",
-          "source_name": "The Babylon Bee",
-          "source_url": "https://babylonbee.com/news/wife-tells-husband-their-bank-account-was-cyberattacked-by-hackers-calling-themselves-hobby-lobby/",
-          "published_at": "2026-12-18"
-        },
-        {
-          "headline": "Man Condemned For Eternity After Giving Bible App 4-Star Review On App Store",
-          "summary": "A Danville, Virginia man's daily Scripture reading took a grim turn after he unwittingly doomed himself for all eternity by docking the Bible App one star on the App Store.",
-          "source_name": "The Babylon Bee",
-          "source_url": "https://babylonbee.com/news/man-condemned-for-eternity-after-giving-bible-app-4-star-review-on-app-store/",
-          "published_at": "2026-12-18"
-        },
-        {
-          "headline": "Man Who Drove 6 Hours To See New ‘Dune’ In IMAX 70 MM Not Going Home For Christmas This Year",
-          "summary": "A Seattle man who recently made a six-hour trek to catch 'Dune: Part Three' in IMAX 70 mm on opening night told his mother Friday that his packed schedule just won't allow a trip home for Christmas.",
+          "headline": "Grandma's Last Christmas Spent Watching Savannah Bananas Highlights",
+          "summary": "In a satirical Christmas dispatch from Ohio, The Onion reports that local grandmother Joyce Nolan spent her final holiday sitting motionless on the sofa as relatives queued up YouTube compilations of Savannah Bananas players hitting home runs on stilts.",
           "source_name": "The Onion",
-          "source_url": "https://theonion.com/man-who-drove-6-hours-to-see-new-dune-in-imax-70-mm-not-going-home-for-christmas-this-year/",
-          "published_at": "2026-12-18"
+          "source_url": "https://theonion.com/grandmas-last-christmas-spent-watching-savannah-bananas-highlights/",
+          "published_at": "2026-12-25"
+        },
+        {
+          "headline": "'Harry Potter' Adds Disclaimer That Any Gender Ambiguity Is Accidental",
+          "summary": "The Onion spoofs HBO's new Harry Potter television series by reporting that network executives added an on-screen disclaimer assuring modern viewers that any uncertainty over characters' genders is strictly unintentional.",
+          "source_name": "The Onion",
+          "source_url": "https://theonion.com/harry-potter-adds-disclaimer-that-any-gender-ambiguity-is-accidental/",
+          "published_at": "2026-12-25"
+        },
+        {
+          "headline": "Power-Mad Hallmark Executive Announces 12,000 Days Of Christmas",
+          "summary": "A cackling Hallmark Channel programming executive has ushered in a permanent Yuletide by unveiling the network's '12,000 Days of Christmas' original-movie slate, according to The Onion.",
+          "source_name": "The Onion",
+          "source_url": "https://theonion.com/power-mad-hallmark-executive-announces-12000-days-of-christmas/",
+          "published_at": "2026-12-22"
         }
       ]
     },
     "weather": {
       "status": "complete",
-      "summary": "Onshore flow over the Pacific Northwest will bring coastal and lower-elevation rain alongside heavy snow across the Cascades, Northern Intermountain Region, and Northern Rockies from Saturday into Sunday evening under Winter Storm Warnings and Advisories, with rain and mountain snow spreading into Northern and Central California on Sunday. High Wind Warnings and Watches cover parts of the Pacific Northwest and Great Basin this weekend, while Dense Fog Advisories remain in effect for California's San Joaquin Valley through Saturday. Farther east, a clipper system tracking from the Canadian Prairies into the Great Lakes by Sunday will deliver light snow from the Upper Mississippi Valley into the Great Lakes and parts of the Northeast, while onshore flow brings light rain to southern Florida Saturday morning and rain with evening thunderstorms to southern Texas on Sunday.",
+      "summary": "Lake-effect snow across western New York is set to taper off early Saturday as high pressure brings a milder weekend to the Great Lakes and Northeast, while Freeze Warnings cover southeast Alabama, southern Georgia, and northern Florida Saturday morning with lows running 15 to 20 degrees below normal. The northern Plains and Midwest stay mostly dry and unseasonably mild—with highs climbing more than 20 degrees above normal—as a fast-moving low pressure system sweeps scattered showers and thunderstorms from the central U.S. across the Mid-South and Southeast through Sunday. That energy is forecast to trigger coastal cyclogenesis off southeast North Carolina Sunday night, sending heavy rain north into the Mid-Atlantic and snow into the higher central Appalachians by early Monday. Out West, an active Pacific pattern continues through the weekend with an atmospheric river threatening locally excessive rainfall across northern California and the Bay Area on Saturday alongside 1 to 2 feet of additional mountain snow for the Cascades, Sierra Nevada, and northern Intermountain Region.",
       "maps": [
         {
-          "title": "WPC Day 1 national forecast map",
+          "title": "NWS WPC Day 1 National Forecast Map",
           "image_url": "https://www.wpc.ncep.noaa.gov/noaa/noaad1.gif",
           "source_name": "NWS Weather Prediction Center",
-          "source_url": "https://www.wpc.ncep.noaa.gov/national_forecast/natfcst.php"
+          "source_url": "https://www.wpc.ncep.noaa.gov/noaa/noaa.php"
         },
         {
-          "title": "WPC Day 2 national forecast map",
+          "title": "NWS WPC Day 2 National Forecast Map",
           "image_url": "https://www.wpc.ncep.noaa.gov/noaa/noaad2.gif",
           "source_name": "NWS Weather Prediction Center",
-          "source_url": "https://www.wpc.ncep.noaa.gov/national_forecast/natfcst.php"
+          "source_url": "https://www.wpc.ncep.noaa.gov/noaa/noaa.php"
         },
         {
-          "title": "WPC 7-day precipitation forecast",
-          "image_url": "https://www.wpc.ncep.noaa.gov/qpf/fill_94qwbg.gif",
+          "title": "NWS WPC Days 1-5 Quantitative Precipitation Forecast",
+          "image_url": "https://www.wpc.ncep.noaa.gov/qpf/p120i.gif",
           "source_name": "NWS Weather Prediction Center",
-          "source_url": "https://www.wpc.ncep.noaa.gov/qpf/qpf2.shtml"
+          "source_url": "https://www.wpc.ncep.noaa.gov/qpf/day1-5.shtml"
         }
       ]
     }
-  }
+  },
+  "generated_at": "2026-12-25T23:40:46-07:00"
 }
