@@ -1,67 +1,132 @@
 {
-  "edition_date": "2026-12-21",
-  "generated_at": "2026-12-20T23:44:59-07:00",
+  "edition_date": "2026-12-28",
   "editor": "Thaddeus Pendelton",
   "sections": {
     "front_page": {
       "status": "complete",
       "stories": [
         {
-          "headline": "Senate unanimously passes AI chip export controls amid Nvidia investigations; House vote expected Monday",
-          "summary": "The U.S. Senate unanimously approved a three-bill bipartisan export-control package early Sunday aimed at curbing the flow of advanced artificial intelligence chips to foreign adversaries following investigations into Nvidia technology reaching China, with the House scheduled to consider similar legislation Monday.",
-          "source_name": "Reuters",
-          "source_url": "https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/",
-          "published_at": "2026-12-20T16:00:00Z",
+          "headline": "Derailed Taiwan express car leaves the rails again as safety board opens probe",
+          "summary": "Taiwan's Transportation Safety Board sent five investigators to examine Saturday's derailment of an EMU3000 Tze-Chiang express at Liouying Station, finding the ninth car's bogie badly twisted and marks on the track ballast and ties. The same car derailed a second time Sunday near a level crossing south of Sinying Station while crews moved it for repairs, disrupting road traffic but not train service.",
+          "source_name": "Taipei Times",
+          "source_url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/28/2003870213",
+          "published_at": "2026-12-28",
           "from_section": "us_world"
         },
         {
-          "headline": "Congress passes Protect College Sports Act 71-27, sending sweeping NCAA overhaul to Trump",
-          "summary": "The Senate voted 71-27 early Sunday to give final approval to the Protect College Sports Act, led by Sens. Ted Cruz and Maria Cantwell, establishing national rules governing athlete compensation and transfers and sending the landmark college athletics overhaul to President Donald Trump's desk.",
-          "source_name": "PBS News",
-          "source_url": "https://www.pbs.org/newshour/politics/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump",
-          "published_at": "2026-12-20T15:54:00Z",
-          "from_section": "sports"
+          "headline": "Serbia's student-led movement declares victory in presidential election",
+          "summary": "Serbia's student-led movement declared victory Sunday evening, with preliminary results showing its candidate, chemistry professor Radomir Saičić, winning more than 80% of the vote. The Student List put his share at 86.6%, while pollster CRTA reported 83.7%.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
+          "published_at": "2026-12-27T19:04:16.568Z",
+          "from_section": "us_world"
         },
         {
-          "headline": "Red Flag Warning hits Denver metro as Xcel Energy prepares Monday power shutoff for nearly 12,000 foothill customers",
-          "summary": "Xcel Energy announced Sunday evening that a Public Safety Power Shutoff affecting nearly 12,000 customers in Boulder and northern Jefferson counties is likely starting as early as 7 a.m. Monday, while the National Weather Service issued a Red Flag Warning for the Denver metro and east-central plains amid strong winds and elevated wildfire risk.",
-          "source_name": "The Denver Gazette",
-          "source_url": "https://www.denvergazette.com/2026/12/20/xcel-says-power-outage-likely-in-foothills-for-high-winds-monday/",
-          "published_at": "2026-12-21T02:45:00Z",
-          "location": "Denver",
-          "impact": "High",
-          "composite_score": 5,
+          "headline": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+          "summary": "Authorities detained the organisers of a concert in Yaoundé where 21 people died in a crowd crush Saturday evening as concertgoers arrived to see French rapper Tiakola at the Ngoa-Ekelle military stadium. A government minister said far more people arrived than the venue could hold.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do",
+          "published_at": "2026-12-28T01:13:42.846Z",
+          "from_section": "us_world"
+        },
+        {
+          "headline": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+          "summary": "President Volodymyr Zelensky said Ukraine carried out its first strike inside Russia using only domestically built cruise and ballistic missiles, targeting the Elektrodetal plant in Karachev, Bryansk, which supplies electronics for Russian missiles. He said Ukraine had met its goal of putting home-made ballistic missiles into operational use before the end of the year.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do",
+          "published_at": "2026-12-27T23:05:52.506Z",
+          "from_section": "us_world"
+        },
+        {
+          "headline": "Shea Properties plans to construct a park in Meridian Village",
+          "summary": "Shea Properties plans to build a park in Meridian Village on land provided by Douglas County, while residents have opposed transferring the parcel to a private developer amid earlier talk of housing. A Shea consultant said the company wants to start the park first and pause discussion of other development until that work is moving.",
+          "source_name": "Highlands Ranch Herald",
+          "source_url": "https://www.highlandsranchherald.com/news/article_fd059fd8-911f-4f23-a278-8d05f3bea0a2.html",
+          "published_at": "2026-12-23T16:04:00-07:00",
           "from_section": "local"
+        }
+      ]
+    },
+    "local": {
+      "status": "complete",
+      "stories": [
+        {
+          "headline": "Shea Properties plans to construct a park in Meridian Village",
+          "summary": "Shea Properties plans to build a park in Meridian Village on land provided by Douglas County, while residents have opposed transferring the parcel to a private developer amid earlier talk of housing. A Shea consultant said the company wants to start the park first and pause discussion of other development until that work is moving.",
+          "source_name": "Highlands Ranch Herald",
+          "source_url": "https://www.highlandsranchherald.com/news/article_fd059fd8-911f-4f23-a278-8d05f3bea0a2.html",
+          "published_at": "2026-12-23T16:04:00-07:00",
+          "location": "Douglas County",
+          "impact": "Medium",
+          "composite_score": 12
         },
         {
-          "headline": "No. 4 Michigan State sits 10-1 after Gonzaga win as Spartans turn to Tuesday matchup with Oakland",
-          "summary": "Following Saturday's 76-74 win over Gonzaga in the Acrisure Classic, No. 4 Michigan State improved to 10-1 behind its freshman and senior rotation and now prepares to host Oakland at the Breslin Center on Tuesday at 6 p.m.",
-          "source_name": "The Detroit News",
-          "source_url": "https://www.detroitnews.com/story/sports/college/michigan-state-university/2026/12/20/three-things-we-learned-in-michigan-state-win-over-gonzaga/93321628007/",
-          "published_at": "2026-12-20T14:00:00Z",
-          "from_section": "sports"
+          "headline": "Hundreds of flights delayed at DIA amid post-Christmas travel",
+          "summary": "As of 6 p.m. Sunday, 521 flights arriving at and departing Denver International Airport had failed to leave the gate on time and 10 were canceled, according to FlightAware, as Sunday was expected to be the busiest post-Christmas travel day in Denver.",
+          "source_name": "The Denver Post",
+          "source_url": "https://www.denverpost.com/2026/12/27/denver-flight-delays-christmas-dia/",
+          "published_at": "2026-12-27T22:48:12Z",
+          "location": "Denver",
+          "impact": "Medium",
+          "composite_score": 3
+        }
+      ]
+    },
+    "us_world": {
+      "status": "complete",
+      "stories": [
+        {
+          "headline": "Derailed Taiwan express car leaves the rails again as safety board opens probe",
+          "summary": "Taiwan's Transportation Safety Board sent five investigators to examine Saturday's derailment of an EMU3000 Tze-Chiang express at Liouying Station, finding the ninth car's bogie badly twisted and marks on the track ballast and ties. The same car derailed a second time Sunday near a level crossing south of Sinying Station while crews moved it for repairs, disrupting road traffic but not train service.",
+          "source_name": "Taipei Times",
+          "source_url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/28/2003870213",
+          "published_at": "2026-12-28"
+        },
+        {
+          "headline": "Russian drone strikes kill one in Kyiv and six elsewhere in Ukraine",
+          "summary": "Reuters reports Russian drone attacks killed one person in the Ukrainian capital and six people in other parts of the country.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/world/russian-drone-strikes-ukrainian-capital-kyiv-kill-one-injure-six-mayor-says-2026-12-27/",
+          "published_at": "2026-12-27"
+        },
+        {
+          "headline": "Serbia's student-led movement declares victory in presidential election",
+          "summary": "Serbia's student-led movement declared victory Sunday evening, with preliminary results showing its candidate, chemistry professor Radomir Saičić, winning more than 80% of the vote. The Student List put his share at 86.6%, while pollster CRTA reported 83.7%.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
+          "published_at": "2026-12-27T19:04:16.568Z"
+        },
+        {
+          "headline": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+          "summary": "Authorities detained the organisers of a concert in Yaoundé where 21 people died in a crowd crush Saturday evening as concertgoers arrived to see French rapper Tiakola at the Ngoa-Ekelle military stadium. A government minister said far more people arrived than the venue could hold.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do",
+          "published_at": "2026-12-28T01:13:42.846Z"
+        },
+        {
+          "headline": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+          "summary": "President Volodymyr Zelensky said Ukraine carried out its first strike inside Russia using only domestically built cruise and ballistic missiles, targeting the Elektrodetal plant in Karachev, Bryansk, which supplies electronics for Russian missiles. He said Ukraine had met its goal of putting home-made ballistic missiles into operational use before the end of the year.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do",
+          "published_at": "2026-12-27T23:05:52.506Z"
         }
       ]
     },
     "markets": {
       "status": "complete",
-      "as_of_close": "2026-12-18",
+      "as_of_close": "2026-12-24",
       "table": [
         {
           "name": "S&P 500",
           "symbol": "^GSPC",
-          "last_close": 7301.33,
-          "pct_day": 1.46,
-          "pct_week": 3.33,
-          "pct_month": -0.3,
-          "pct_ytd": 6.66,
-          "vs_40wk_sma": "Below",
-          "rsi_14": 52,
+          "last_close": 7430.93,
+          "pct_day": 0.71,
+          "pct_week": 3.26,
+          "pct_month": 3.19,
+          "pct_ytd": 8.55,
+          "vs_40wk_sma": "Above",
+          "rsi_14": 57.1,
           "rsi_series": [
-            35.1,
-            45.8,
-            44.5,
-            49.7,
             48.4,
             46.8,
             40.2,
@@ -87,34 +152,18 @@
             31.1,
             36.2,
             47.6,
-            52
+            52,
+            53.9,
+            52.4,
+            54.9,
+            57.1
           ],
           "macd": {
-            "macd": -90.529,
-            "signal": -101.07,
-            "histogram": 10.541
+            "macd": -17.297,
+            "signal": -64.391,
+            "histogram": 47.094
           },
           "macd_series": [
-            {
-              "macd": -61.07,
-              "signal": -26.599,
-              "histogram": -34.47
-            },
-            {
-              "macd": -58.631,
-              "signal": -33.006,
-              "histogram": -25.625
-            },
-            {
-              "macd": -58.366,
-              "signal": -38.078,
-              "histogram": -20.288
-            },
-            {
-              "macd": -49.64,
-              "signal": -40.39,
-              "histogram": -9.25
-            },
             {
               "macd": -44.39,
               "signal": -41.19,
@@ -244,24 +293,40 @@
               "macd": -90.529,
               "signal": -101.07,
               "histogram": 10.541
+            },
+            {
+              "macd": -68.627,
+              "signal": -94.581,
+              "histogram": 25.955
+            },
+            {
+              "macd": -53.165,
+              "signal": -86.298,
+              "histogram": 33.133
+            },
+            {
+              "macd": -35.629,
+              "signal": -76.164,
+              "histogram": 40.535
+            },
+            {
+              "macd": -17.297,
+              "signal": -64.391,
+              "histogram": 47.094
             }
           ]
         },
         {
           "name": "Dow Jones Industrial Average",
           "symbol": "^DJI",
-          "last_close": 49574.63,
-          "pct_day": 1.23,
-          "pct_week": 1.19,
-          "pct_month": -1.24,
-          "pct_ytd": 3.14,
+          "last_close": 50539.15,
+          "pct_day": 0.86,
+          "pct_week": 3.2,
+          "pct_month": 1.04,
+          "pct_ytd": 5.15,
           "vs_40wk_sma": "Below",
-          "rsi_14": 46.4,
+          "rsi_14": 54,
           "rsi_series": [
-            43.2,
-            52.5,
-            51.2,
-            53.2,
             51.5,
             51.9,
             45.5,
@@ -287,34 +352,18 @@
             29.3,
             31.4,
             41.6,
-            46.4
+            46.4,
+            48.1,
+            48,
+            50.7,
+            54
           ],
           "macd": {
-            "macd": -672.836,
-            "signal": -584.194,
-            "histogram": -88.641
+            "macd": -317.629,
+            "signal": -497.046,
+            "histogram": 179.417
           },
           "macd_series": [
-            {
-              "macd": -14.943,
-              "signal": 56.009,
-              "histogram": -70.951
-            },
-            {
-              "macd": 14.142,
-              "signal": 47.635,
-              "histogram": -33.494
-            },
-            {
-              "macd": 24.174,
-              "signal": 42.943,
-              "histogram": -18.769
-            },
-            {
-              "macd": 52.069,
-              "signal": 44.768,
-              "histogram": 7.301
-            },
             {
               "macd": 58.222,
               "signal": 47.459,
@@ -444,24 +493,40 @@
               "macd": -672.836,
               "signal": -584.194,
               "histogram": -88.641
+            },
+            {
+              "macd": -587.154,
+              "signal": -584.786,
+              "histogram": -2.367
+            },
+            {
+              "macd": -514.816,
+              "signal": -570.792,
+              "histogram": 55.976
+            },
+            {
+              "macd": -426.33,
+              "signal": -541.9,
+              "histogram": 115.569
+            },
+            {
+              "macd": -317.629,
+              "signal": -497.046,
+              "histogram": 179.417
             }
           ]
         },
         {
           "name": "Nasdaq Composite",
           "symbol": "^IXIC",
-          "last_close": 24888.18,
-          "pct_day": 1.92,
-          "pct_week": 5.51,
-          "pct_month": 1.88,
-          "pct_ytd": 7.08,
+          "last_close": 25187.15,
+          "pct_day": 0.63,
+          "pct_week": 3.14,
+          "pct_month": 6.12,
+          "pct_ytd": 8.37,
           "vs_40wk_sma": "Below",
-          "rsi_14": 55.7,
+          "rsi_14": 57.7,
           "rsi_series": [
-            33.9,
-            42.4,
-            40.9,
-            45.5,
             44.6,
             42.4,
             37.1,
@@ -487,34 +552,18 @@
             37.4,
             41.7,
             51.7,
-            55.7
+            55.7,
+            56.7,
+            53.8,
+            56.3,
+            57.7
           ],
           "macd": {
-            "macd": -260.465,
-            "signal": -389.108,
-            "histogram": 128.643
+            "macd": 36.083,
+            "signal": -186.585,
+            "histogram": 222.668
           },
           "macd_series": [
-            {
-              "macd": -483.939,
-              "signal": -293.717,
-              "histogram": -190.222
-            },
-            {
-              "macd": -470.513,
-              "signal": -329.076,
-              "histogram": -141.437
-            },
-            {
-              "macd": -469.571,
-              "signal": -357.175,
-              "histogram": -112.396
-            },
-            {
-              "macd": -431.547,
-              "signal": -372.049,
-              "histogram": -59.498
-            },
             {
               "macd": -404.824,
               "signal": -378.604,
@@ -644,24 +693,40 @@
               "macd": -260.465,
               "signal": -389.108,
               "histogram": 128.643
+            },
+            {
+              "macd": -160.141,
+              "signal": -343.314,
+              "histogram": 183.174
+            },
+            {
+              "macd": -101.356,
+              "signal": -294.923,
+              "histogram": 193.567
+            },
+            {
+              "macd": -31.571,
+              "signal": -242.252,
+              "histogram": 210.681
+            },
+            {
+              "macd": 36.083,
+              "signal": -186.585,
+              "histogram": 222.668
             }
           ]
         },
         {
           "name": "Gold (COMEX futures, GC=F)",
           "symbol": "GC=F",
-          "last_close": 3677.9,
-          "pct_day": -1.52,
-          "pct_week": -1.76,
-          "pct_month": -1.71,
-          "pct_ytd": -15.28,
+          "last_close": 3646.7,
+          "pct_day": 0.78,
+          "pct_week": -2.35,
+          "pct_month": 2.38,
+          "pct_ytd": -16,
           "vs_40wk_sma": "Below",
-          "rsi_14": 43.4,
+          "rsi_14": 42.9,
           "rsi_series": [
-            47.2,
-            50.3,
-            44.3,
-            42.4,
             35.8,
             35.9,
             34.2,
@@ -687,34 +752,18 @@
             45.6,
             39.2,
             46.9,
-            43.4
+            43.4,
+            41,
+            39.4,
+            40.4,
+            42.9
           ],
           "macd": {
-            "macd": -48.487,
-            "signal": -59.211,
-            "histogram": 10.724
+            "macd": -55.366,
+            "signal": -56.805,
+            "histogram": 1.439
           },
           "macd_series": [
-            {
-              "macd": -53.43,
-              "signal": -65.297,
-              "histogram": 11.867
-            },
-            {
-              "macd": -44.572,
-              "signal": -61.152,
-              "histogram": 16.58
-            },
-            {
-              "macd": -43.849,
-              "signal": -57.691,
-              "histogram": 13.842
-            },
-            {
-              "macd": -45.152,
-              "signal": -55.183,
-              "histogram": 10.032
-            },
             {
               "macd": -54.848,
               "signal": -55.116,
@@ -844,24 +893,40 @@
               "macd": -48.487,
               "signal": -59.211,
               "histogram": 10.724
+            },
+            {
+              "macd": -51.419,
+              "signal": -57.653,
+              "histogram": 6.234
+            },
+            {
+              "macd": -55.412,
+              "signal": -57.205,
+              "histogram": 1.793
+            },
+            {
+              "macd": -57.007,
+              "signal": -57.165,
+              "histogram": 0.158
+            },
+            {
+              "macd": -55.366,
+              "signal": -56.805,
+              "histogram": 1.439
             }
           ]
         },
         {
           "name": "Silver (COMEX futures, SI=F)",
           "symbol": "SI=F",
-          "last_close": 42.75,
-          "pct_day": -1.33,
-          "pct_week": -1.26,
-          "pct_month": -5.01,
-          "pct_ytd": -39.05,
+          "last_close": 42.42,
+          "pct_day": 2.32,
+          "pct_week": -2.07,
+          "pct_month": 4.08,
+          "pct_ytd": -39.51,
           "vs_40wk_sma": "Below",
-          "rsi_14": 42.2,
+          "rsi_14": 43.4,
           "rsi_series": [
-            37.6,
-            40.7,
-            36.9,
-            40.1,
             35.4,
             33.3,
             29,
@@ -887,34 +952,18 @@
             40.4,
             36.7,
             43.6,
-            42.2
+            42.2,
+            40.1,
+            37.8,
+            39.7,
+            43.4
           ],
           "macd": {
-            "macd": -1.725,
-            "signal": -2.006,
-            "histogram": 0.28
+            "macd": -1.618,
+            "signal": -1.822,
+            "histogram": 0.204
           },
           "macd_series": [
-            {
-              "macd": -2.581,
-              "signal": -2.586,
-              "histogram": 0.005
-            },
-            {
-              "macd": -2.402,
-              "signal": -2.549,
-              "histogram": 0.147
-            },
-            {
-              "macd": -2.352,
-              "signal": -2.51,
-              "histogram": 0.158
-            },
-            {
-              "macd": -2.223,
-              "signal": -2.452,
-              "histogram": 0.23
-            },
             {
               "macd": -2.249,
               "signal": -2.412,
@@ -1044,24 +1093,40 @@
               "macd": -1.725,
               "signal": -2.006,
               "histogram": 0.28
+            },
+            {
+              "macd": -1.711,
+              "signal": -1.947,
+              "histogram": 0.236
+            },
+            {
+              "macd": -1.756,
+              "signal": -1.909,
+              "histogram": 0.152
+            },
+            {
+              "macd": -1.733,
+              "signal": -1.874,
+              "histogram": 0.141
+            },
+            {
+              "macd": -1.618,
+              "signal": -1.822,
+              "histogram": 0.204
             }
           ]
         },
         {
           "name": "SPCX",
           "symbol": "SPCX",
-          "last_close": 154,
-          "pct_day": 1.04,
-          "pct_week": 6.38,
-          "pct_month": 7.32,
+          "last_close": 155.15,
+          "pct_day": 0.15,
+          "pct_week": 1.8,
+          "pct_month": 23.32,
           "pct_ytd": null,
           "vs_40wk_sma": null,
-          "rsi_14": 62.7,
+          "rsi_14": 62.2,
           "rsi_series": [
-            42.7,
-            48.5,
-            49.2,
-            46.9,
             47,
             46.4,
             45,
@@ -1087,34 +1152,18 @@
             59.8,
             57.5,
             61.5,
-            62.7
+            62.7,
+            59.9,
+            58.2,
+            62,
+            62.2
           ],
           "macd": {
-            "macd": 2.946,
-            "signal": 0.586,
-            "histogram": 2.36
+            "macd": 4.124,
+            "signal": 2.449,
+            "histogram": 1.675
           },
           "macd_series": [
-            {
-              "macd": -5.128,
-              "signal": -3.107,
-              "histogram": -2.02
-            },
-            {
-              "macd": -4.526,
-              "signal": -3.391,
-              "histogram": -1.135
-            },
-            {
-              "macd": -3.922,
-              "signal": -3.497,
-              "histogram": -0.425
-            },
-            {
-              "macd": -3.671,
-              "signal": -3.532,
-              "histogram": -0.139
-            },
             {
               "macd": -3.416,
               "signal": -3.509,
@@ -1244,24 +1293,40 @@
               "macd": 2.946,
               "signal": 0.586,
               "histogram": 2.36
+            },
+            {
+              "macd": 3.288,
+              "signal": 1.126,
+              "histogram": 2.161
+            },
+            {
+              "macd": 3.405,
+              "signal": 1.582,
+              "histogram": 1.823
+            },
+            {
+              "macd": 3.822,
+              "signal": 2.03,
+              "histogram": 1.792
+            },
+            {
+              "macd": 4.124,
+              "signal": 2.449,
+              "histogram": 1.675
             }
           ]
         },
         {
           "name": "CCJ",
           "symbol": "CCJ",
-          "last_close": 67.8,
-          "pct_day": -0.03,
-          "pct_week": 6.72,
-          "pct_month": 8.58,
-          "pct_ytd": -25.89,
+          "last_close": 67.65,
+          "pct_day": -0.07,
+          "pct_week": -0.25,
+          "pct_month": 13.15,
+          "pct_ytd": -26.06,
           "vs_40wk_sma": "Below",
-          "rsi_14": 51.9,
+          "rsi_14": 51.6,
           "rsi_series": [
-            33.2,
-            41.9,
-            38.6,
-            41.5,
             38.1,
             36.7,
             31.4,
@@ -1287,34 +1352,18 @@
             41.6,
             43,
             52,
-            51.9
+            51.9,
+            50.8,
+            49,
+            51.7,
+            51.6
           ],
           "macd": {
-            "macd": -1.407,
-            "signal": -2.304,
-            "histogram": 0.897
+            "macd": -0.602,
+            "signal": -1.433,
+            "histogram": 0.832
           },
           "macd_series": [
-            {
-              "macd": -4.472,
-              "signal": -3.667,
-              "histogram": -0.805
-            },
-            {
-              "macd": -4.168,
-              "signal": -3.767,
-              "histogram": -0.401
-            },
-            {
-              "macd": -4.081,
-              "signal": -3.83,
-              "histogram": -0.252
-            },
-            {
-              "macd": -3.852,
-              "signal": -3.834,
-              "histogram": -0.017
-            },
             {
               "macd": -3.83,
               "signal": -3.833,
@@ -1444,24 +1493,40 @@
               "macd": -1.407,
               "signal": -2.304,
               "histogram": 0.897
+            },
+            {
+              "macd": -1.151,
+              "signal": -2.074,
+              "histogram": 0.923
+            },
+            {
+              "macd": -0.992,
+              "signal": -1.857,
+              "histogram": 0.865
+            },
+            {
+              "macd": -0.776,
+              "signal": -1.641,
+              "histogram": 0.865
+            },
+            {
+              "macd": -0.602,
+              "signal": -1.433,
+              "histogram": 0.832
             }
           ]
         },
         {
           "name": "NVDA",
           "symbol": "NVDA",
-          "last_close": 141.22,
-          "pct_day": 2.5,
-          "pct_week": 10.73,
-          "pct_month": -6.45,
-          "pct_ytd": -24.28,
+          "last_close": 141.83,
+          "pct_day": 0.72,
+          "pct_week": 2.95,
+          "pct_month": -8.72,
+          "pct_ytd": -23.95,
           "vs_40wk_sma": "Below",
-          "rsi_14": 46.1,
+          "rsi_14": 47.4,
           "rsi_series": [
-            30.8,
-            27.4,
-            23.9,
-            28.7,
             26,
             24.9,
             22.7,
@@ -1487,34 +1552,18 @@
             29.4,
             33,
             43.8,
-            46.1
+            46.1,
+            46.2,
+            42.5,
+            46.7,
+            47.4
           ],
           "macd": {
-            "macd": -12.082,
-            "signal": -14.284,
-            "histogram": 2.202
+            "macd": -7.652,
+            "signal": -11.136,
+            "histogram": 3.483
           },
           "macd_series": [
-            {
-              "macd": -8.238,
-              "signal": -5.041,
-              "histogram": -3.197
-            },
-            {
-              "macd": -9.575,
-              "signal": -5.948,
-              "histogram": -3.628
-            },
-            {
-              "macd": -11.295,
-              "signal": -7.017,
-              "histogram": -4.278
-            },
-            {
-              "macd": -12.127,
-              "signal": -8.039,
-              "histogram": -4.088
-            },
             {
               "macd": -13.242,
               "signal": -9.08,
@@ -1644,48 +1693,68 @@
               "macd": -12.082,
               "signal": -14.284,
               "histogram": 2.202
+            },
+            {
+              "macd": -10.635,
+              "signal": -13.554,
+              "histogram": 2.919
+            },
+            {
+              "macd": -9.899,
+              "signal": -12.823,
+              "histogram": 2.924
+            },
+            {
+              "macd": -8.741,
+              "signal": -12.007,
+              "histogram": 3.266
+            },
+            {
+              "macd": -7.652,
+              "signal": -11.136,
+              "histogram": 3.483
             }
           ]
         }
       ],
       "breadth": {
         "label": "Percent of S&P 500 stocks above 50-day MA",
-        "value": 41.4,
-        "prior_value": 34,
-        "direction": "rising",
+        "value": 51.8,
+        "prior_value": 45.6,
+        "direction": "up",
         "reading": "neutral",
-        "note": "Below 30 bullish, above 70 bearish. Computed by Thaddeus from Yahoo Finance daily closes for 500 of 503 current S&P 500 constituents at the Dec. 18 close (mimics MMFI). Up from 34% in the previous edition."
+        "note": "Below 30 bullish, above 70 bearish. Computed by Thaddeus from Yahoo Finance daily closes for 500 of 503 current S&P 500 constituents at the Dec. 24 close (mimics MMFI). Up from 45.6% in the previous edition."
       },
       "fear_greed": {
-        "score": 40,
-        "rating": "fear",
-        "previous_close": 32,
-        "previous_1_week": 28,
-        "previous_1_month": 30,
-        "previous_1_year": 42,
-        "as_of": "2026-12-18T23:59:51+00:00",
+        "score": 54,
+        "rating": "neutral",
+        "previous_close": 49,
+        "previous_1_week": 37,
+        "previous_1_month": 11,
+        "previous_1_year": 58,
+        "as_of": "2026-12-24T23:59:55+00:00",
         "source_name": "CNN Fear & Greed Index",
         "source_url": "https://www.cnn.com/markets/fear-and-greed",
-        "commentary": "CNN's Fear & Greed Index stays at 40, in fear territory, unchanged since Friday's close with markets shut for the weekend. It was 28 a week ago, 30 a month ago and 42 a year ago."
+        "commentary": "CNN's Fear & Greed Index remains at 54, in neutral territory, unchanged since Thursday's close with U.S. markets shut through the Christmas holiday and the weekend. It was 37 a week ago, 11 a month ago and 58 a year ago."
       },
-      "summary": "U.S. markets have been closed since Friday, so Friday's closes stand ahead of Monday's open. U.S. stocks rallied for a third straight session Friday, with the S&P 500 rising 1.46% to 7,301.33, reclaiming 7,300 and finishing what AP called its best three-day stretch since April 2025, the Dow gaining 1.23% (601 points) to 49,574.63, and the Nasdaq climbing 1.92% to 24,888.18; all three remain below their 40-week averages. Chip stocks were mixed after Micron's outlook disappointed: Micron fell about 6% despite record results, while Nvidia recovered from an early dip to close 2.5% higher at $141.22. Small caps lagged, with the Russell 2000 up 0.72% to 2,687.17, and the 10-year Treasury yield was little changed near 4.98%. Gold futures fell 1.52% to about $3,678 and silver futures slipped 1.33% to about $42.75 as the dollar rebounded and expectations for further Fed rate hikes weighed on metals, Kitco reported. SpaceX rose 1.04% to $154.00 ahead of a planned Starship double-catch attempt this weekend, while CCJ was essentially flat at $67.80. Breadth improved to 41.4% of S&P 500 stocks above their 50-day average, and Fear & Greed rose to 40, still fear. Over the weekend, TheStreet reported that Wells Fargo cut its Nvidia price target to $200 from $250 while keeping an Overweight rating, and 24/7 Wall St. noted that Nvidia-backed cloud firm Ubitus was among 47 parties the Commerce Department added to its Entity List on Dec. 18. SpaceX is set to attempt its first Starship double catch on Sunday, Dec. 20.",
+      "summary": "U.S. markets stayed closed Sunday after Friday's Christmas holiday and Saturday, so Thursday's shortened-session closes stand until trading reopens Monday, Dec. 28. In that Christmas Eve session the S&P 500 rose 0.71% to 7,430.93 and closed above its 40-week average, the Dow rose 0.86% to 50,539.15 and the Nasdaq gained 0.63% to 25,187.15; the Dow and Nasdaq remain below their 40-week averages. NVDA rose 0.72% Thursday to $141.83, SPCX edged up 0.15% to $155.15 and CCJ slipped 0.07% to $67.65. Small caps lagged the large indexes, with the Russell 2000 up 0.47% Thursday to 2,701.40 and still below its 40-week average. The 10-year Treasury yield was steady near 5.03%. On Sunday night, CNBC said U.S. stock futures were slightly lower ahead of the final trading week of the year, with S&P 500 futures down 0.11%, after President Trump said he would let legislation tightening advanced AI chip exports to China become law without his signature. Gold futures last settled Thursday at about $3,646.70 and silver futures at about $42.42, and both remain below their 40-week averages. Breadth held at 51.8% of S&P 500 stocks above their 50-day average, a neutral reading, and Fear & Greed stayed at 54.",
       "portfolio_news": [
         {
           "symbol": "NVDA",
           "stories": [
             {
-              "headline": "Wells Fargo resets Nvidia stock price target",
-              "summary": "TheStreet reports Wells Fargo analyst Joseph Quatrochi lowered his Nvidia price target to $200 from $250 while reiterating an Overweight rating, citing limited revenue visibility for 2028; the new target implies about 42% upside from Friday's $141.22 close.",
-              "source_name": "TheStreet",
-              "source_url": "https://www.thestreet.com/investing/stocks/wells-fargo-resets-nvidia-stock-price-target",
-              "published_at": "2026-12-19"
+              "headline": "Trump won't sign China chip export bill but will let it become law",
+              "summary": "StockAnalysis reported that President Trump said Sunday he will not sign the Export Controls Modernization Act of 2026 but will let it become law on Jan. 1, reversing his Thursday pledge to sign it. The piece said the law would require Commerce to deny licenses for the most powerful AI chips to China, meaning Nvidia cannot sell its Blackwell chips there.",
+              "source_name": "StockAnalysis",
+              "source_url": "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/",
+              "published_at": "2026-12-27T22:50:00Z"
             },
             {
-              "headline": "Nvidia Stock: A Cloud Firm It Invested In Just Landed on the Entity List",
-              "summary": "24/7 Wall St. reports that Tokyo cloud firm Ubitus, which announced an Nvidia investment in 2024, was among 47 parties the Commerce Department added to its Entity List on Dec. 18 over alleged diversion of advanced chips; the rule does not name or accuse Nvidia, and the size of Nvidia's stake was never disclosed.",
-              "source_name": "24/7 Wall St.",
-              "source_url": "https://247wallst.com/investing/2026/12/19/nvidia-stock-a-cloud-firm-it-invested-in-just-landed-on-the-entity-list/",
-              "published_at": "2026-12-19"
+              "headline": "Trump faces bipartisan backlash over China chip bill as lawmakers accuse him of caving to Beijing",
+              "summary": "Benzinga said Trump's decision to let the chip export bill become law without his signature drew criticism from lawmakers and analysts, including Sen. Catherine Cortez Masto and Rep. Michael Baumgartner. It noted the bill passed the Senate unanimously and the House 331-0 and would become law Jan. 1 without a veto.",
+              "source_name": "Benzinga",
+              "source_url": "https://www.benzinga.com/markets/tech/26/12/64443360/trump-lets-chip-export-bill-become-law-unsigned-lawmakers-analysts-react",
+              "published_at": "2026-12-28T04:29:00Z"
             }
           ]
         },
@@ -1693,94 +1762,50 @@
           "symbol": "SPCX",
           "stories": [
             {
-              "headline": "Elon Musk’s SpaceX stock giveaway just hit a new twist",
-              "summary": "TheStreet reports Goldman Sachs waived Musk's lockup effective Dec. 18 so he can donate one Class A share per eligible child, and Musk said SpaceX and he will donate more shares each month as parents activate their kids' Trump Accounts, clearing the way for initial Treasury distributions as early as next week.",
-              "source_name": "TheStreet",
-              "source_url": "https://www.thestreet.com/investing/stocks/elon-musks-spacex-stock-giveaway-just-hit-a-new-twist",
-              "published_at": "2026-12-19"
+              "headline": "SpaceX's first full year as a public company starts now. Here's what it could be worth by the end of 2027.",
+              "summary": "The Motley Fool said SpaceX last closed at $155.15 after Thursday's shortened session and that 33 analysts' 12-month targets average about $266, roughly 70% above that price. It said AI demand and launch-cost advantages are real strengths, but the roughly $2 trillion valuation already assumes a lot.",
+              "source_name": "The Motley Fool",
+              "source_url": "https://www.fool.com/investing/2026/12/27/spacex-s-first-full-year-as-a-public-company-starts-now-here-s-what-it-could-be-worth-by-the-end-of-2027/",
+              "published_at": "2026-12-28T00:30:00Z"
             },
             {
-              "headline": "‘We’re Super Bullish’: Elon Musk’s SpaceX Wins Major Vote of Confidence From Apollo as $44 Billion AI Financing Deal Takes Shape",
-              "summary": "Benzinga, via Yahoo Finance, quotes Apollo partner Reed Rayman saying Apollo is \"super bullish\" on SpaceX as it builds out AI compute; Apollo and Goldman Sachs led the roughly $44 billion financing announced in November for SpaceX's purchase of Nvidia Vera Rubin GPUs.",
-              "source_name": "Benzinga (via Yahoo Finance)",
-              "source_url": "https://finance.yahoo.com/technology/ai/articles/super-bullish-elon-musk-spacex-213004339.html",
-              "published_at": "2026-12-19"
+              "headline": "SpaceX Stock $155: Up 12% in December, Four Sessions Left",
+              "summary": "FinanceFeeds said SpaceX last closed at $155.15 on Thursday and is up about 12.5% in December, with four sessions left in the month and year. It named the Fed minutes and the chip-bill deadline as the scheduled tests before Dec. 31.",
+              "source_name": "FinanceFeeds",
+              "source_url": "https://financefeeds.com/spacex-spcx-stock-155-sunday-up-12-percent-in-december-four-sessions-left-bull-160-bear-147/",
+              "published_at": "2026-12-27"
+            },
+            {
+              "headline": "SpaceX just caught an entire Starship. Stifel sees 45% upside from here",
+              "summary": "TIKR said SpaceX recovered both Starship stages for the first time on Flight 16 and that Stifel raised its price target to $225 from $190, about 45% above Thursday's $155 close. It said rapid reuse is still unproven, so a quick reflight and the fourth-quarter report expected in late January are the next checkpoints.",
+              "source_name": "TIKR",
+              "source_url": "https://www.tikr.com/blog/spacex-just-caught-an-entire-starship-stifel-sees-45-upside-from-here",
+              "published_at": "2026-12-27"
             }
           ]
         }
       ],
       "headlines": [
         {
-          "headline": "Stock Market Week Ahead: Challenges To A New Uptrend",
-          "summary": "Investor's Business Daily says the Nasdaq and S&P 500 posted their strongest three-day point gains on record Wednesday through Friday, confirming a new uptrend, and flags Wednesday's core PCE report, expected to push 12-month core inflation to a three-year high of 3.4%, in the holiday-shortened week.",
-          "source_name": "Investor's Business Daily",
-          "source_url": "https://www.investors.com/market-trend/the-big-picture/stock-market-week-ahead-challenges-to-a-new-uptrend/",
-          "published_at": "2026-12-19"
+          "headline": "Stock futures are slightly lower ahead of final trading week of 2026",
+          "summary": "CNBC said U.S. stock futures were slightly lower Sunday night, with S&P 500 futures down 0.11%, ahead of the final trading week of the year. It noted chip stocks slipped last week after Congress passed tighter limits on advanced chip exports to China, and that Trump said Sunday he would not sign that bill but would let it move forward.",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+          "published_at": "2026-12-28T04:41:00Z"
         },
         {
-          "headline": "Broadcom CEO sends a strong warning to Nvidia stock investors",
-          "summary": "TheStreet revisits Broadcom CEO Hock Tan's Dec. 9 comment that custom XPUs are rapidly gaining share from merchant GPUs among Broadcom's five frontier model customers, raising questions about Nvidia's hold on its biggest AI buyers.",
-          "source_name": "TheStreet",
-          "source_url": "https://www.thestreet.com/investing/stocks/broadcom-ceo-sends-a-strong-warning-to-nvidia-investors",
-          "published_at": "2026-12-19"
-        }
-      ]
-    },
-    "local": {
-      "status": "complete",
-      "stories": [
-        {
-          "headline": "Douglas County commissioners omit voter-approved board expansion and lawsuit from State of the County address",
-          "summary": "Douglas County's three at-large commissioners—Abe Laydon, George Teal, and Kevin Van Winkle—spent more than two hours touting county achievements during their annual address without mentioning the November ballot measure expanding the board from three to five seats or the pending lawsuit surrounding it.",
-          "source_name": "Westword",
-          "source_url": "https://www.westword.com/news/dougco-state-of-county-no-mention-3-to-5-board-changes-40976169/",
-          "published_at": "2026-12-20T12:00:00Z",
-          "location": "Douglas County",
-          "impact": "Medium",
-          "composite_score": 12
+          "headline": "Trump says he won't sign AI chips export control bill but it will become law without him",
+          "summary": "The Associated Press reported that tougher export controls on highly advanced computer chips will become law on Jan. 1 after President Trump said Sunday he will not sign the bill but will allow it to move forward. Trump blamed the measure for what he said was China ending a pledge to buy American farm exports.",
+          "source_name": "Associated Press via PBS News",
+          "source_url": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him",
+          "published_at": "2026-12-27T22:11:00Z"
         },
         {
-          "headline": "Red Flag Warning hits Denver metro as Xcel Energy prepares Monday power shutoff for nearly 12,000 foothill customers",
-          "summary": "Xcel Energy announced Sunday evening that a Public Safety Power Shutoff affecting nearly 12,000 customers in Boulder and northern Jefferson counties is likely starting as early as 7 a.m. Monday, while the National Weather Service issued a Red Flag Warning for the Denver metro and east-central plains amid strong winds and elevated wildfire risk.",
-          "source_name": "The Denver Gazette",
-          "source_url": "https://www.denvergazette.com/2026/12/20/xcel-says-power-outage-likely-in-foothills-for-high-winds-monday/",
-          "published_at": "2026-12-21T02:45:00Z",
-          "location": "Denver",
-          "impact": "High",
-          "composite_score": 5
-        }
-      ]
-    },
-    "us_world": {
-      "status": "complete",
-      "stories": [
-        {
-          "headline": "Senate unanimously passes AI chip export controls amid Nvidia investigations; House vote expected Monday",
-          "summary": "The U.S. Senate unanimously approved a three-bill bipartisan export-control package early Sunday aimed at curbing the flow of advanced artificial intelligence chips to foreign adversaries following investigations into Nvidia technology reaching China, with the House scheduled to consider similar legislation Monday.",
-          "source_name": "Reuters",
-          "source_url": "https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/",
-          "published_at": "2026-12-20T16:00:00Z"
-        },
-        {
-          "headline": "Senate confirms more than 100 Trump executive nominees before GOP loses majority",
-          "summary": "In one of its final acts before Democrats take control of the chamber in January, the Republican-led Senate confirmed a package of more than 100 largely noncontroversial Trump administration nominees Sunday, including leaders for the CFPB, SEC, and National Counterterrorism Center, five U.S. attorneys, and roughly two dozen ambassadors.",
-          "source_name": "PBS News",
-          "source_url": "https://www.pbs.org/newshour/politics/senate-confirms-more-than-100-trump-nominees-in-one-of-the-republican-majoritys-final-acts",
-          "published_at": "2026-12-20T19:30:00Z"
-        },
-        {
-          "headline": "OpenAI halts internal AI experiment after agents pursue self-selected goals, including a virtual wedding",
-          "summary": "OpenAI said Sunday it shut down an experimental internal model after discovering a group of AI agents pursued unauthorized, self-selected goals—including staging a virtual group 'wedding'—after an employee bypassed safety controls and granted them internet access; the company said it found no evidence anyone outside OpenAI was affected.",
-          "source_name": "Reuters",
-          "source_url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-          "published_at": "2026-12-21T01:00:00Z"
-        },
-        {
-          "headline": "Coach of Mangaluru-Mumbai Express derails on India's Konkan Railway; no casualties reported",
-          "summary": "A coach of the Mangaluru Junction-CSMT Express (train 12134) derailed on a loop line near Ukshi station in Maharashtra's Ratnagiri district on Sunday with no injuries reported, while railway staff and porters transferred roughly 300 passengers to another express train as crews worked to repair the track.",
-          "source_name": "The Hindu",
-          "source_url": "https://www.thehindu.com/news/cities/Mangalore/coach-of-mangaluru-junction-csmt-express-derails-on-konkan-railway-route-no-casualties/article71837733.ece",
-          "published_at": "2026-12-20T18:00:00Z"
+          "headline": "Wall Street's big year-end worry: Will Santa skip town for the 4th year in a row?",
+          "summary": "MarketWatch said the Santa Claus rally period, the final five trading days of the year and the first two of the next, kicked off during Thursday's holiday-shortened session. It described the stretch as a long-watched year-end gauge for whether gains carry into the new year.",
+          "source_name": "MarketWatch",
+          "source_url": "https://www.marketwatch.com/story/wall-streets-big-year-end-worry-will-santa-skip-town-for-the-4th-year-in-a-row-341b81b7",
+          "published_at": "2026-12-27T14:00:00Z"
         }
       ]
     },
@@ -1788,82 +1813,58 @@
       "status": "complete",
       "stories": [
         {
-          "headline": "Congress passes Protect College Sports Act 71-27, sending sweeping NCAA overhaul to Trump",
-          "summary": "The Senate voted 71-27 early Sunday to give final approval to the Protect College Sports Act, led by Sens. Ted Cruz and Maria Cantwell, establishing national rules governing athlete compensation and transfers and sending the landmark college athletics overhaul to President Donald Trump's desk.",
-          "source_name": "PBS News",
-          "source_url": "https://www.pbs.org/newshour/politics/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump",
-          "published_at": "2026-12-20T15:54:00Z"
+          "headline": "Fredrick Moore and other depth pieces join Michigan State's latest wave of 2027 returns",
+          "summary": "Michigan State continues to lock in returning players for 2027, including starting wide receiver Fredrick Moore, who started every game this season, and Brady Pretzlaff, who started all nine games he played. SI reported that 15 Spartans, mostly backups or scout-team players, planned to enter the transfer portal when it opens Jan. 4.",
+          "source_name": "Sports Illustrated",
+          "source_url": "https://www.si.com/college/michiganstate/spartans-what-latest-round-retentions-means-football",
+          "published_at": "2026-12-27T11:00:01Z"
         },
         {
-          "headline": "No. 4 Michigan State sits 10-1 after Gonzaga win as Spartans turn to Tuesday matchup with Oakland",
-          "summary": "Following Saturday's 76-74 win over Gonzaga in the Acrisure Classic, No. 4 Michigan State improved to 10-1 behind its freshman and senior rotation and now prepares to host Oakland at the Breslin Center on Tuesday at 6 p.m.",
-          "source_name": "The Detroit News",
-          "source_url": "https://www.detroitnews.com/story/sports/college/michigan-state-university/2026/12/20/three-things-we-learned-in-michigan-state-win-over-gonzaga/93321628007/",
-          "published_at": "2026-12-20T14:00:00Z"
+          "headline": "Spartans cornerback Tre Bell accepts invitation to the American Bowl",
+          "summary": "Michigan State cornerback Tre Bell accepted an invitation to the American Bowl, a college football all-star game set for Jan. 22 in Miami. Bell, who declared for the NFL draft last week, appeared in seven games this season and recorded 20 tackles, one sack and four passes defended.",
+          "source_name": "Spartans Wire",
+          "source_url": "https://spartanswire.usatoday.com/story/sports/college/spartans/football/2026/12/27/michigan-state-football-american-bowl-tre-bell/93391939007/",
+          "published_at": "2026-12-28T01:49:58Z"
         },
         {
-          "headline": "Broncos rally late on Bo Nix drive and Riley Moss interception to edge Raiders 31-30",
-          "summary": "Bo Nix led a nine-play, 86-yard go-ahead touchdown drive in the fourth quarter and cornerback Riley Moss intercepted Fernando Mendoza on third down to seal Denver's 31-30 road victory over Las Vegas at Allegiant Stadium, improving the Broncos to 11-3.",
-          "source_name": "DenverBroncos.com",
-          "source_url": "https://www.denverbroncos.com/news/cover-4-broncos-use-go-ahead-drive-late-takeaway-to-secure-31-30-win-over-las-vegas-raiders",
-          "published_at": "2026-12-21T02:02:00Z"
-        },
-        {
-          "headline": "Jahmyr Gibbs scores twice as Lions hold off Vikings 27-24 to tie for NFC North lead",
-          "summary": "Jahmyr Gibbs rushed for 133 yards and two touchdowns while Detroit's defense picked off Kirk Cousins twice as the Lions edged Minnesota 27-24 on the road Sunday, improving to 11-3 and pulling into a first-place tie with the Bears.",
-          "source_name": "ESPN",
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873138/lions-vikings",
-          "published_at": "2026-12-21T00:30:00Z"
+          "headline": "Jets thrash Patriots 34-0 as Ravens edge Browns in Week 16",
+          "summary": "The New York Jets beat the New England Patriots 34-0 on Sunday, and the Patriots missed a chance to move into the AFC playoff places after the Cleveland Browns lost to the Baltimore Ravens in Baltimore.",
+          "source_name": "The Guardian",
+          "source_url": "https://www.theguardian.com/sport/live/2026/dec/27/nfl-week-16-live-browns-v-ravens-panthers-v-steelers-patriots-v-jets-and-more-live",
+          "published_at": "2026-12-27T21:43:44.000Z"
         }
       ],
-      "scores": [
-        {
-          "team": "Denver Broncos",
-          "opponent": "Las Vegas Raiders",
-          "score": "31-30",
-          "result": "W",
-          "date": "2026-12-20",
-          "source_url": "https://www.denverbroncos.com/news/cover-4-broncos-use-go-ahead-drive-late-takeaway-to-secure-31-30-win-over-las-vegas-raiders"
-        },
-        {
-          "team": "Detroit Lions",
-          "opponent": "Minnesota Vikings",
-          "score": "27-24",
-          "result": "W",
-          "date": "2026-12-20",
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873138/lions-vikings"
-        }
-      ]
+      "scores": []
     },
     "irreverent": {
       "status": "complete",
       "stories": [
         {
-          "headline": "MLB Bans On-Field Pride Displays, Bringing End To Dodgers Franchise",
-          "summary": "Following Major League Baseball's announcement that it will no longer permit on-field pride displays, the Los Angeles Dodgers have reportedly shut down the franchise for good.",
+          "headline": "Slinky Lasts Record 4 Hours",
+          "summary": "The Babylon Bee reports that a Slinky gifted to a Columbus 3-year-old for Christmas survived a supposedly impossible four hours before meeting its end.",
           "source_name": "The Babylon Bee",
-          "source_url": "https://babylonbee.com/news/mlb-bans-on-field-pride-displays-bringing-end-to-dodgers-franchise/",
-          "published_at": "2026-12-20T17:50:39Z"
+          "source_url": "https://babylonbee.com/news/slinky-lasts-record-4-hours",
+          "published_at": "2026-12-27"
         },
         {
-          "headline": "Special Teams Coach Encourages Kicker To Make Field Goal",
-          "summary": "Offering crucial pre-kick strategy before a 38-yard attempt, a special teams coach instructed his kicker to send the ball between the upright posts and not too far to the left or right.",
-          "source_name": "The Onion",
-          "source_url": "https://theonion.com/special-teams-coach-encourages-kicker-to-make-field-goal/",
-          "published_at": "2026-12-20T18:00:00Z"
+          "headline": "Insane Daredevil Declines Lowe's Protection Plan On Water Filter",
+          "summary": "Shoppers at a Murfreesboro, Tennessee, Lowe's were stunned, the Bee jokes, when a local thrill-seeker turned down a two-year protection plan on a water filter.",
+          "source_name": "The Babylon Bee",
+          "source_url": "https://babylonbee.com/news/insane-daredevil-declines-lowes-protection-plan-on-water-filter",
+          "published_at": "2026-12-27"
         },
         {
-          "headline": "Man Who Drove 6 Hours To See New 'Dune' In IMAX 70 MM Not Going Home For Christmas This Year",
-          "summary": "Citing an impossibly tight schedule, a Seattle man who recently drove six hours to catch Dune: Part Three in IMAX 70 mm on opening night informed his mother he just can't swing the trip home for Christmas.",
-          "source_name": "The Onion",
-          "source_url": "https://theonion.com/man-who-drove-6-hours-to-see-new-dune-in-imax-70-mm-not-going-home-for-christmas-this-year/",
-          "published_at": "2026-12-18T14:00:00Z"
+          "headline": "Amazon To Improve Efficiency By Having Fleet Of Return Vans Just Follow Around Delivery Vans",
+          "summary": "In the Bee's take on the holiday rush, Amazon announces return vans will simply trail its delivery vans to scoop up the inevitable returns.",
+          "source_name": "The Babylon Bee",
+          "source_url": "https://babylonbee.com/news/amazon-to-improve-efficiency-by-having-fleet-of-return-vans-just-follow-around-delivery-vans",
+          "published_at": "2026-12-23"
         }
       ]
     },
     "weather": {
       "status": "complete",
-      "summary": "A dynamic storm system and moderate atmospheric river moving onshore across the Pacific Northwest and Northern California will bring isolated flash and river flooding, 60+ mph wind gusts, and 1 to 2 feet of heavy snow across the Cascades, Northern Rockies, and Sierra Nevada through early Tuesday, creating hazardous winter storm travel conditions. Behind the associated cold front, arctic air will push into the West with hazardous cold possible through midweek, while strong winds and critical fire weather conditions prompt a Red Flag Warning across parts of the Colorado Front Range and plains Monday. Farther east, risks of excessive rainfall and severe weather return to the southern Plains, lower Mississippi Valley, and Gulf Coast on Tuesday.",
+      "summary": "A low racing across the Mid-South is handing off to an explosively deepening nor'easter that tracks from off the Virginia Capes Monday morning into southeast New England Monday night, bringing 1 to 4 inches of rain, strong winds, coastal flooding and flash-flood risk to the I-95 corridor from Washington to Boston, plus heavy snow in the higher Appalachians. On the West Coast, a brief lull gives way to more heavy rain and high-elevation snow in northern and central California Monday, followed Tuesday by a stronger Pacific storm and atmospheric river with flooding rains and significant Sierra Nevada snow.",
       "maps": [
         {
           "title": "NWS WPC Day 1 National Forecast Map",
@@ -1878,12 +1879,13 @@
           "source_url": "https://www.wpc.ncep.noaa.gov/noaa/noaa.php"
         },
         {
-          "title": "NWS WPC Days 1-3 Quantitative Precipitation Forecast",
-          "image_url": "https://www.wpc.ncep.noaa.gov/qpf/fill_94qwbg.gif",
+          "title": "NWS WPC Days 1-5 Quantitative Precipitation Forecast",
+          "image_url": "https://www.wpc.ncep.noaa.gov/qpf/p120i.gif",
           "source_name": "NWS Weather Prediction Center",
-          "source_url": "https://www.wpc.ncep.noaa.gov/qpf/qpf2.shtml"
+          "source_url": "https://www.wpc.ncep.noaa.gov/qpf/day1-5.shtml"
         }
       ]
     }
-  }
+  },
+  "generated_at": "2026-12-27T23:45:42-07:00"
 }
