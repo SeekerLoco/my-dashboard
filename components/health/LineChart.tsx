@@ -2,8 +2,11 @@
 // A series can use a second y-axis on the right (axis: 'right'), with its own scale and optional unit label.
 // dots: false hides point markers, 'last' marks only the final point (e.g. a goal at the end of a target path).
 // hollow draws markers as open rings instead of filled dots.
+'use client';
+
+import { useLayoutEffect, useRef, useState } from 'react';
 import { parseLocalDate } from '@/lib/dates';
-import { shortDate } from '@/lib/health';
+import { addDays, shortDate } from '@/lib/health';
 
 export type LineSeries = {
   name: string;
@@ -13,7 +16,30 @@ export type LineSeries = {
   hollow?: boolean;
   dashed?: boolean;
   axis?: 'left' | 'right';
+  // Optional hover readout details. Interpolated series (e.g. target paths) report the line's value on every day.
+  tooltipLabel?: string;
+  unit?: string;
+  interpolated?: boolean;
+  showMissing?: boolean;
 };
+
+function valueOnDay(s: LineSeries, day: string): number | null {
+  const exact = s.points.find((p) => p.day === day);
+  if (exact) return exact.value;
+  if (!s.interpolated) return null;
+  const t = parseLocalDate(day).getTime();
+  for (let i = 1; i < s.points.length; i++) {
+    const a = s.points[i - 1];
+    const b = s.points[i];
+    const ta = parseLocalDate(a.day).getTime();
+    const tb = parseLocalDate(b.day).getTime();
+    if (t > ta && t < tb) {
+      const value = a.value + ((b.value - a.value) * (t - ta)) / (tb - ta);
+      return Math.round(value * 10) / 10;
+    }
+  }
+  return null;
+}
 
 const W = 560;
 const H = 220;
@@ -53,6 +79,38 @@ export default function LineChart({
   leftLabel?: string;
   rightLabel?: string;
 }) {
+  const [activeDay, setActiveDay] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+
+  // Keep the popup beside the guide and within the chart's width.
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    const tip = tooltipRef.current;
+    if (!container || !tip) return;
+    const place = () => {
+      const guide = container.querySelector('[data-hover-guide]');
+      if (!guide) return;
+      const width = container.clientWidth;
+      const tipWidth = tip.offsetWidth;
+      const x = (Number(guide.getAttribute('x1')) / W) * width;
+      const right = x + 8;
+      const left = x - 8 - tipWidth;
+      let preferred: number;
+      if (x < width / 2) {
+        preferred = right + tipWidth <= width || left < 0 ? right : left;
+      } else {
+        preferred = left >= 0 || right + tipWidth > width ? left : right;
+      }
+      tip.style.left =
+        Math.max(0, Math.min(preferred, Math.max(0, width - tipWidth))) + 'px';
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(container);
+    observer.observe(tip);
+    return () => observer.disconnect();
+  }, [activeDay, series]);
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
 
@@ -100,9 +158,94 @@ export default function LineChart({
     return `${d.getMonth() + 1}/${d.getDate()}`;
   };
 
+  // Every recorded day is selectable, as is each day along an interpolated target path.
+  const daySet = new Set(all.map((p) => p.day));
+  for (const s of series) {
+    if (!s.interpolated || s.points.length < 2) continue;
+    const start = s.points[0].day;
+    const end = s.points[s.points.length - 1].day;
+    for (let d = addDays(start, 1); d < end; d = addDays(d, 1)) daySet.add(d);
+  }
+  const hoverDays = Array.from(daySet).sort();
+  const active = activeDay !== null && daySet.has(activeDay) ? activeDay : null;
+  const activeX = active ? toX(active) : 0;
+  const readout = active
+    ? series.flatMap((s) => {
+        const value = valueOnDay(s, active);
+        return value !== null || s.showMissing ? [{ s, value }] : [];
+      })
+    : [];
+  const noMeasurements =
+    readout.some(({ s }) => s.showMissing) &&
+    readout.every(({ s, value }) => !s.showMissing || value === null);
+  const visibleReadout = noMeasurements
+    ? readout.filter(({ s }) => !s.showMissing)
+    : readout;
+  const activeDate = active
+    ? parseLocalDate(active).toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : '';
+  const pickDay = (e: React.PointerEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width) return;
+    const x = ((e.clientX - rect.left) / rect.width) * W;
+    let nearest = hoverDays[0];
+    let distance = Infinity;
+    for (const day of hoverDays) {
+      const d = Math.abs(toX(day) - x);
+      if (d < distance) {
+        nearest = day;
+        distance = d;
+      }
+    }
+    setActiveDay(nearest);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    if (e.key === 'Escape') {
+      setActiveDay(null);
+      return;
+    }
+    const index = active ? hoverDays.indexOf(active) : -1;
+    let next: number;
+    if (e.key === 'ArrowRight') next = index < 0 ? 0 : index + 1;
+    else if (e.key === 'ArrowLeft')
+      next = index < 0 ? hoverDays.length - 1 : index - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = hoverDays.length - 1;
+    else return;
+    e.preventDefault();
+    setActiveDay(hoverDays[Math.max(0, Math.min(hoverDays.length - 1, next))]);
+  };
+
   return (
-    <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
+    <div ref={containerRef} className="relative">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full h-auto touch-none select-none cursor-crosshair"
+        role="img"
+        aria-label={`${series.map((s) => s.name).join(', ')} over time. Use the left and right arrow keys to inspect daily values.`}
+        tabIndex={0}
+        onPointerMove={pickDay}
+        onPointerDown={pickDay}
+        onKeyDown={onKeyDown}
+        onBlur={() => setActiveDay(null)}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== 'touch') setActiveDay(null);
+        }}
+      >
+        {/* Plot background hit area */}
+        <rect
+          x={PAD.left}
+          y={PAD.top}
+          width={W - PAD.left - PAD.right}
+          height={H - PAD.top - PAD.bottom}
+          fill="transparent"
+        />
         <line
           x1={PAD.left}
           y1={PAD.top}
@@ -204,7 +347,7 @@ export default function LineChart({
           {dayAt(t1)}
         </text>
         {series.map((s) => (
-          <g key={s.name}>
+          <g key={s.name} pointerEvents="none">
             {s.points.length > 1 && (
               <polyline
                 fill="none"
@@ -235,7 +378,94 @@ export default function LineChart({
               ))}
           </g>
         ))}
+
+        {/* Active crosshair + points */}
+        {active && (
+          <g pointerEvents="none">
+            <line
+              data-hover-guide="true"
+              x1={activeX}
+              y1={PAD.top}
+              x2={activeX}
+              y2={H - PAD.bottom}
+              stroke="#94a3b8"
+              strokeWidth="1"
+              strokeDasharray="3 3"
+              opacity="0.7"
+            />
+            {readout.map(
+              ({ s, value }) =>
+                value !== null && (
+                  <circle
+                    key={s.name}
+                    cx={activeX}
+                    cy={yFor(s)(value)}
+                    r={s.hollow ? 3.5 : 5}
+                    fill={s.hollow ? '#0b0e24' : s.color}
+                    stroke={s.hollow ? s.color : '#0b0e24'}
+                    strokeWidth="2"
+                  />
+                ),
+            )}
+          </g>
+        )}
       </svg>
+
+      {active && (
+        <div
+          ref={tooltipRef}
+          role="tooltip"
+          className="pointer-events-none absolute top-0 z-10 rounded-md px-2.5 py-1.5 text-xs leading-4 text-slate-200 shadow-lg"
+          style={{
+            backgroundColor: 'rgba(22, 28, 64, 0.95)',
+            border: '1px solid rgba(148, 163, 255, 0.35)',
+            width: 'max-content',
+            maxWidth: '100%',
+            left: 0,
+          }}
+        >
+          <div className="mb-1 font-semibold text-white whitespace-nowrap">
+            {activeDate}
+          </div>
+          <div className="space-y-0.5">
+            {noMeasurements && (
+              <div className="text-slate-400">No measurements logged</div>
+            )}
+            {visibleReadout.map(({ s, value }) => (
+              <div
+                key={s.name}
+                className="flex items-center justify-between gap-3"
+              >
+                <span className="flex items-center gap-1.5 min-w-0">
+                  {s.dashed ? (
+                    <span
+                      className="w-2.5 shrink-0 border-t-2 border-dashed"
+                      style={{ borderColor: s.color }}
+                    />
+                  ) : (
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: s.color }}
+                    />
+                  )}
+                  <span className="truncate">{s.tooltipLabel ?? s.name}</span>
+                </span>
+                <span
+                  className={
+                    value === null
+                      ? 'shrink-0 text-slate-400'
+                      : 'shrink-0 font-semibold tabular-nums'
+                  }
+                >
+                  {value === null
+                    ? 'Not logged'
+                    : `${value}${s.unit ? ` ${s.unit}` : ''}`}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300 mt-1">
         {series.map((s) => (
           <span key={s.name} className="flex items-center gap-1.5">

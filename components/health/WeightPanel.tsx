@@ -157,6 +157,9 @@ export default function WeightPanel() {
             dashed: true,
             hollow: true,
             dots: 'last' as const,
+            interpolated: true,
+            tooltipLabel: `${t.b.name} target`,
+            unit: t.unit,
           },
         ]
       : [];
@@ -184,12 +187,21 @@ export default function WeightPanel() {
           leftLabel="lb"
           rightLabel={waistPoints.length ? 'in' : undefined}
           series={[
-            { name: 'Weight (lb)', color: '#f9a8d4', points },
+            {
+              name: 'Weight (lb)',
+              color: '#f9a8d4',
+              points,
+              tooltipLabel: 'Weight',
+              unit: 'lb',
+              showMissing: true,
+            },
             {
               name: '7-day average',
               color: '#38bdf8',
               points: avg,
               dots: false,
+              unit: 'lb',
+              showMissing: true,
             },
             ...(waistPoints.length
               ? [
@@ -198,6 +210,9 @@ export default function WeightPanel() {
                     color: '#a3e635',
                     points: waistPoints,
                     axis: 'right' as const,
+                    tooltipLabel: 'Waist',
+                    unit: 'in',
+                    showMissing: true,
                   },
                 ]
               : []),
