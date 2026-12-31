@@ -41,6 +41,9 @@ export function TaskRow({
   const [editingDue, setEditingDue] = useState(false);
   const [editingTitle, setEditingTitle] = useState(false);
   const [draftTitle, setDraftTitle] = useState(task.title);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [editingNotes, setEditingNotes] = useState(false);
+  const [draftNotes, setDraftNotes] = useState('');
   const today = getLocalDateString();
   const overdue =
     task.status === 'open' && task.due_date && task.due_date < today;
@@ -49,6 +52,38 @@ export function TaskRow({
   function startEditTitle() {
     setDraftTitle(task.title);
     setEditingTitle(true);
+  }
+
+  const hasNotes = !!task.notes && task.notes.trim() !== '';
+
+  function startEditNotes() {
+    setDraftNotes(task.notes ?? '');
+    setNotesOpen(true);
+    setEditingNotes(true);
+  }
+
+  function toggleNotes() {
+    if (notesOpen) {
+      setNotesOpen(false);
+      setEditingNotes(false);
+    } else {
+      setNotesOpen(true);
+    }
+  }
+
+  function saveNotes() {
+    const trimmed = draftNotes.trim();
+    const next = trimmed === '' ? null : trimmed;
+    if (next !== (task.notes ?? null)) {
+      actions.updateTask(task.id, { notes: next });
+    }
+    setEditingNotes(false);
+    if (next === null) setNotesOpen(false);
+  }
+
+  function cancelNotes() {
+    setEditingNotes(false);
+    if (!hasNotes) setNotesOpen(false);
   }
 
   function saveTitle() {
@@ -60,146 +95,231 @@ export function TaskRow({
   }
 
   return (
-    <li className="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/5 px-3 py-2">
-      <input
-        type="checkbox"
-        checked={done}
-        onChange={() =>
-          done ? actions.reopenTask(task) : actions.completeTask(task)
-        }
-        className="mt-1 h-4 w-4 shrink-0 accent-sky-400 cursor-pointer"
-        aria-label={done ? 'Mark open' : 'Mark done'}
-      />
-      <div className="min-w-0 flex-1">
-        {editingTitle ? (
-          <div className="flex items-center gap-1.5">
-            {task.scope === 'work' && <span>💼</span>}
-            <input
-              type="text"
-              autoFocus
-              value={draftTitle}
-              onChange={(e) => setDraftTitle(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  saveTitle();
-                } else if (e.key === 'Escape') {
-                  setEditingTitle(false);
-                  setDraftTitle(task.title);
-                }
-              }}
-              onBlur={saveTitle}
-              className="min-w-0 flex-1 bg-slate-900/90 border border-sky-400/40 rounded px-2 py-0.5 text-sm text-slate-100 focus:outline-none focus:border-sky-400"
-              aria-label="Edit task title"
-            />
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={startEditTitle}
-            className={`group text-left text-sm cursor-pointer hover:text-sky-200 ${done ? 'line-through text-slate-500' : ''}`}
-            title="Click to edit task"
-          >
-            {task.scope === 'work' && <span className="mr-1">💼</span>}
-            <span>{task.title}</span>
-            <span className="ml-1.5 text-[11px] text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
-              ✎
-            </span>
-          </button>
-        )}
-        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
-          {task.context && (
-            <span className="rounded-full bg-sky-500/10 border border-sky-400/20 px-2 py-0.5 text-sky-300">
-              {task.context}
-            </span>
-          )}
-          {done ? (
-            task.due_date && <span>Due {formatShortDate(task.due_date)}</span>
-          ) : editingDue ? (
-            <span className="inline-flex items-center gap-1">
+    <li className="rounded-lg bg-white/[0.03] border border-white/5 px-3 py-2">
+      <div className="flex items-start gap-3">
+        <input
+          type="checkbox"
+          checked={done}
+          onChange={() =>
+            done ? actions.reopenTask(task) : actions.completeTask(task)
+          }
+          className="mt-1 h-4 w-4 shrink-0 accent-sky-400 cursor-pointer"
+          aria-label={done ? 'Mark open' : 'Mark done'}
+        />
+        <div className="min-w-0 flex-1">
+          {editingTitle ? (
+            <div className="flex items-center gap-1.5">
+              {task.scope === 'work' && <span>💼</span>}
               <input
-                type="date"
+                type="text"
                 autoFocus
-                value={task.due_date ?? ''}
-                onChange={(e) => {
-                  actions.updateTask(task.id, {
-                    due_date: e.target.value || null,
-                  });
-                  setEditingDue(false);
-                }}
+                value={draftTitle}
+                onChange={(e) => setDraftTitle(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Escape' || e.key === 'Enter') {
-                    setEditingDue(false);
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveTitle();
+                  } else if (e.key === 'Escape') {
+                    setEditingTitle(false);
+                    setDraftTitle(task.title);
                   }
                 }}
-                onBlur={() => setEditingDue(false)}
-                className="bg-slate-900/90 border border-sky-400/40 rounded px-1.5 py-0.5 text-[11px] text-slate-100"
-                aria-label="Edit due date"
+                onBlur={saveTitle}
+                className="min-w-0 flex-1 bg-slate-900/90 border border-sky-400/40 rounded px-2 py-0.5 text-sm text-slate-100 focus:outline-none focus:border-sky-400"
+                aria-label="Edit task title"
               />
-              {task.due_date && (
-                <button
-                  type="button"
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    actions.updateTask(task.id, { due_date: null });
-                    setEditingDue(false);
-                  }}
-                  className="rounded px-1 py-0.5 text-[11px] text-slate-400 hover:bg-white/10 hover:text-slate-100"
-                  title="Clear due date"
-                  aria-label="Clear due date"
-                >
-                  ×
-                </button>
-              )}
-            </span>
+            </div>
           ) : (
             <button
               type="button"
-              onClick={() => setEditingDue(true)}
-              className={`cursor-pointer underline decoration-dotted underline-offset-2 hover:text-sky-300 ${
-                task.due_date
-                  ? overdue
-                    ? 'text-amber-300'
-                    : ''
-                  : 'text-slate-500 no-underline hover:underline'
-              }`}
-              title={task.due_date ? 'Change due date' : 'Set due date'}
+              onClick={startEditTitle}
+              className={`group text-left text-sm cursor-pointer hover:text-sky-200 ${done ? 'line-through text-slate-500' : ''}`}
+              title="Click to edit task"
             >
-              {task.due_date
-                ? `Due ${formatShortDate(task.due_date)}`
-                : '+ Due date'}
+              {task.scope === 'work' && <span className="mr-1">💼</span>}
+              <span>{task.title}</span>
+              <span className="ml-1.5 text-[11px] text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                ✎
+              </span>
             </button>
           )}
-          {project && <span>· {project.name}</span>}
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+            {task.context && (
+              <span className="rounded-full bg-sky-500/10 border border-sky-400/20 px-2 py-0.5 text-sky-300">
+                {task.context}
+              </span>
+            )}
+            {done ? (
+              task.due_date && <span>Due {formatShortDate(task.due_date)}</span>
+            ) : editingDue ? (
+              <span className="inline-flex items-center gap-1">
+                <input
+                  type="date"
+                  autoFocus
+                  value={task.due_date ?? ''}
+                  onChange={(e) => {
+                    actions.updateTask(task.id, {
+                      due_date: e.target.value || null,
+                    });
+                    setEditingDue(false);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape' || e.key === 'Enter') {
+                      setEditingDue(false);
+                    }
+                  }}
+                  onBlur={() => setEditingDue(false)}
+                  className="bg-slate-900/90 border border-sky-400/40 rounded px-1.5 py-0.5 text-[11px] text-slate-100"
+                  aria-label="Edit due date"
+                />
+                {task.due_date && (
+                  <button
+                    type="button"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      actions.updateTask(task.id, { due_date: null });
+                      setEditingDue(false);
+                    }}
+                    className="rounded px-1 py-0.5 text-[11px] text-slate-400 hover:bg-white/10 hover:text-slate-100"
+                    title="Clear due date"
+                    aria-label="Clear due date"
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditingDue(true)}
+                className={`cursor-pointer underline decoration-dotted underline-offset-2 hover:text-sky-300 ${
+                  task.due_date
+                    ? overdue
+                      ? 'text-amber-300'
+                      : ''
+                    : 'text-slate-500 no-underline hover:underline'
+                }`}
+                title={task.due_date ? 'Change due date' : 'Set due date'}
+              >
+                {task.due_date
+                  ? `Due ${formatShortDate(task.due_date)}`
+                  : '+ Due date'}
+              </button>
+            )}
+            {project && <span>· {project.name}</span>}
+            {hasNotes && (
+              <button
+                type="button"
+                onClick={toggleNotes}
+                className={`-my-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-base transition cursor-pointer hover:bg-white/10 ${
+                  notesOpen ? 'bg-sky-500/15' : ''
+                }`}
+                aria-expanded={notesOpen}
+                aria-label={notesOpen ? 'Hide notes' : 'Show notes'}
+                title={notesOpen ? 'Hide notes' : 'Show notes'}
+              >
+                <span aria-hidden="true">📝</span>
+              </button>
+            )}
+            {editingTitle && !hasNotes && !notesOpen && (
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={startEditNotes}
+                className="-my-1 rounded-md px-2 py-1 text-[11px] text-slate-400 underline decoration-dotted underline-offset-2 hover:bg-white/10 hover:text-sky-200 cursor-pointer"
+                title="Add notes to this task"
+              >
+                + Note
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-      {!done && (
-        <div className="flex shrink-0 flex-wrap justify-end gap-1">
-          <select
-            value={task.bucket}
-            onChange={(e) =>
-              actions.updateTask(task.id, {
-                bucket: e.target.value as TaskBucket,
-              })
-            }
-            className="bg-white/5 border border-white/10 rounded-md px-1.5 py-1 text-[11px]"
-            aria-label="Move bucket"
-          >
-            {BUCKETS.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.label}
-              </option>
-            ))}
-          </select>
-          {task.scope === 'work' && (
-            <button
-              type="button"
-              className={BTN_SUBTLE}
-              title="Move to Up Next and set due date to next workday (Fri → Mon)"
-              onClick={() => actions.deferTask(task)}
+        {!done && (
+          <div className="flex shrink-0 flex-wrap justify-end gap-1">
+            <select
+              value={task.bucket}
+              onChange={(e) =>
+                actions.updateTask(task.id, {
+                  bucket: e.target.value as TaskBucket,
+                })
+              }
+              className="bg-white/5 border border-white/10 rounded-md px-1.5 py-1 text-[11px]"
+              aria-label="Move bucket"
             >
-              Defer → {getNextWorkdayDeferDate().label}
-            </button>
+              {BUCKETS.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.label}
+                </option>
+              ))}
+            </select>
+            {task.scope === 'work' && (
+              <button
+                type="button"
+                className={BTN_SUBTLE}
+                title="Move to Up Next and set due date to next workday (Fri → Mon)"
+                onClick={() => actions.deferTask(task)}
+              >
+                Defer → {getNextWorkdayDeferDate().label}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      {notesOpen && (
+        <div className="mt-2 ml-7 rounded-md border border-white/10 bg-slate-950/40 px-2.5 py-2">
+          {editingNotes ? (
+            <>
+              <textarea
+                autoFocus
+                value={draftNotes}
+                onChange={(e) => setDraftNotes(e.target.value)}
+                rows={Math.min(
+                  14,
+                  Math.max(4, draftNotes.split('\n').length + 1),
+                )}
+                placeholder="Add notes…"
+                className="w-full resize-y rounded border border-sky-400/40 bg-slate-900/90 px-2 py-1.5 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                aria-label="Task notes"
+              />
+              <div className="mt-1.5 flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={saveNotes}
+                  className={BTN_PRIMARY}
+                >
+                  Save
+                </button>
+                <button
+                  type="button"
+                  onClick={cancelNotes}
+                  className={BTN_SUBTLE}
+                >
+                  Cancel
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="whitespace-pre-wrap break-words text-sm text-slate-200">
+                {task.notes}
+              </p>
+              <div className="mt-1.5 flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={startEditNotes}
+                  className={BTN_SUBTLE}
+                >
+                  Edit notes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNotesOpen(false)}
+                  className={BTN_SUBTLE}
+                >
+                  Close
+                </button>
+              </div>
+            </>
           )}
         </div>
       )}
