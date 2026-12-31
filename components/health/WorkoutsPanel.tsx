@@ -21,7 +21,7 @@ import {
 } from '@/components/health/ui';
 
 const WEEKS = 8;
-const TYPES = ['strength', 'run', 'pt', 'referee', 'other'];
+const TYPES = ['strength', 'run', 'conditioning', 'pt', 'referee', 'other'];
 
 export default function WorkoutsPanel() {
   const today = getLocalDateString();
@@ -95,7 +95,7 @@ export default function WorkoutsPanel() {
         Weeks start Monday. PT check-off days count as workouts.
       </div>
       <form onSubmit={save} className="mt-4 flex flex-wrap items-end gap-3">
-        <div className="w-28">
+        <div className="w-36">
           <Field label="Type">
             <select
               className={INPUT}
