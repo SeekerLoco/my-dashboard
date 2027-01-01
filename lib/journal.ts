@@ -130,7 +130,8 @@ export type JournalTabId =
   | 'waiting_for'
   | 'projects'
   | 'weekly_review'
-  | 'structure';
+  | 'structure'
+  | 'reference';
 
 export const JOURNAL_TABS: { id: JournalTabId; label: string }[] = [
   { id: 'today', label: 'Today' },
@@ -142,6 +143,7 @@ export const JOURNAL_TABS: { id: JournalTabId; label: string }[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'weekly_review', label: 'Weekly Review' },
   { id: 'structure', label: 'Structure' },
+  { id: 'reference', label: 'Reference' },
 ];
 
 export const TASK_CONTEXTS = [

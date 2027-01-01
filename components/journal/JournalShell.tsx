@@ -122,6 +122,9 @@ export default function JournalShell() {
         {!state.loading && tab === 'structure' && (
           <PagesSectionTab section="structure" state={state} />
         )}
+        {!state.loading && tab === 'reference' && (
+          <PagesSectionTab section="reference" state={state} />
+        )}
       </div>
     </main>
   );

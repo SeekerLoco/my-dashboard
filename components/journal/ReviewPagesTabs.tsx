@@ -9,6 +9,7 @@ import {
   formatShortDate,
   getWeekStartMonday,
 } from '@/lib/journal';
+import JournalMarkdown from '@/components/journal/JournalMarkdown';
 import type { JournalState } from '@/components/journal/useJournal';
 import {
   BTN_PRIMARY,
@@ -351,7 +352,7 @@ function EditablePageCard({
   }
 
   return (
-    <PanelBox accent="none">
+    <PanelBox accent="none" className="min-w-0 [overflow-wrap:anywhere]">
       {editing ? (
         <form onSubmit={save} className="grid gap-2">
           <input
@@ -360,7 +361,7 @@ function EditablePageCard({
             onChange={(e) => setTitle(e.target.value)}
           />
           <textarea
-            rows={5}
+            rows={12}
             className={INPUT}
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -396,9 +397,13 @@ function EditablePageCard({
               </button>
             }
           />
-          <div className="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed">
-            {page.content || 'Empty note.'}
-          </div>
+          {page.content ? (
+            <JournalMarkdown content={page.content} />
+          ) : (
+            <div className="text-sm text-slate-200 leading-relaxed">
+              Empty note.
+            </div>
+          )}
         </>
       )}
     </PanelBox>
